@@ -7,13 +7,23 @@
  *    price, taken from the live article „Ile kosztuje odwyk prywatnie”
  *    (/porady/ile-kosztuje-odwyk, as edited in the panel on Nov 11, 2026):
  *    18 000 zł for 4 weeks, ~160 h of therapy (≈112 zł/h), 9 000 zł zadatek,
- *    detox at a partner unit ~4 500 zł / 3 doby, Rodzina PLUS 1 000 zł. The
- *    qualifying psychiatric consultation is 400 zł, counted towards the price
- *    when the patient qualifies, paid as a visit when not (client, Nov 12,
- *    2026; not in the article). How it splits against the zadatek is not
- *    known, so the page never states the remainder as an amount. The
- *    ambulatory programme has no published price, so it reads „wycena
- *    osobno”. When the article's numbers change, change them here too.
+ *    detox at a partner unit ~4 500 zł / 3 doby, Rodzina PLUS 1 000 zł. How
+ *    the consultations split against the zadatek is not known, so the page
+ *    never states the remainder as an amount. The ambulatory programme has no
+ *    published price, so it reads „wycena osobno”. When the article's numbers
+ *    change, change them here too.
+ *
+ *    The consultations come from the client (Nov 25 and 27, 2026), not from
+ *    the article: the consultation for relatives 250 zł for one person and
+ *    300 zł for two, the first consultation 250 zł, both with a
+ *    psychotherapist, on site or online, paid by transfer or on site, usually
+ *    with a date within a week or two. The qualifying psychiatric
+ *    consultation is 450 zł (it was 400 zł until Nov 25) and is credited
+ *    towards the stay when the stay starts within 14 days of it; the first
+ *    consultation is credited too, and the page states the same 14 days for
+ *    it. Psychiatrist hours are scarce, so the psychiatric consultation is
+ *    booked only after a phone call and is never offered as a step of its
+ *    own: it sits in the payment block, not among the consultations.
  *
  *  - `programPrices` (the homepage „Program i ceny” list) are STILL
  *    PLACEHOLDERS, shaped like a Polish ośrodek's price list but never from the
@@ -74,9 +84,9 @@ export const programPrices: ProgramPrice[] = [
     id: "rodzina",
     name: "Konsultacja dla rodziny",
     unit: "bez pacjenta",
-    priceFrom: "bezpłatnie",
-    priceUnit: "pierwsza rozmowa",
-    note: "Pierwsza rozmowa telefoniczna jest bezpłatna i nie zobowiązuje do niczego.",
+    priceFrom: "250 zł",
+    priceUnit: "300 zł dla dwóch osób",
+    note: "Spotkanie z psychoterapeutą na miejscu albo online. Pierwsza rozmowa telefoniczna jest bezpłatna.",
     includes: [
       "Rozmowa z terapeutą uzależnień",
       "Jak rozmawiać z osobą, która nie chce leczenia",
@@ -131,7 +141,7 @@ export const cennikTeaserDefaults: CennikContent = {
   noPriceLabel: "wycena w rozmowie",
   noPriceLead:
     "Kwotę podajemy w pierwszej rozmowie telefonicznej, przed przyjazdem — nie po nim. Rozmowa jest bezpłatna i nie zobowiązuje do przyjazdu.",
-  note: "Nie pobieramy opłaty za konsultację telefoniczną i nie wystawiamy faktur za rozmowę, która nie skończyła się przyjazdem.",
+  note: "Pierwsza rozmowa telefoniczna jest bezpłatna i nie zobowiązuje do przyjazdu.",
 };
 
 /** The cost article /cennik is a short version of. */
@@ -149,6 +159,22 @@ export type CennikExtra = {
   body: string;
 };
 
+/** A paid consultation: a step that costs a fraction of the stay. */
+export type CennikConsultation = {
+  /** Anchor on /cennik; the price list at the top links to it. */
+  id: string;
+  name: string;
+  /** Who leads it and where, under the name. */
+  meta: string;
+  amount: string;
+  amountUnit?: string;
+  /** One line for the price list at the top. */
+  short: string;
+  forWhom: string;
+  during: string;
+  note: string;
+};
+
 /**
  * The /cennik page: a short version of the cost article.
  *
@@ -161,12 +187,12 @@ export type CennikExtra = {
 export const cennikPageDefaults = {
   metaTitle: "Prywatny ośrodek leczenia uzależnień — cennik | Insieme",
   metaDescription:
-    "4 tygodnie terapii w Insieme pod Warszawą kosztują 18 000 zł. W cenie ok. 160 godzin terapii, nocleg, wyżywienie i opieka zespołu przez całą dobę.",
+    "Konsultacja z psychoterapeutą od 250 zł. 4 tygodnie terapii w Insieme pod Warszawą kosztują 18 000 zł: ok. 160 godzin terapii, nocleg, wyżywienie i całodobowa opieka.",
   eyebrow: "Cennik",
   breadcrumbHome: "Strona główna",
   breadcrumbLabel: "Cennik",
   title: "Ile kosztuje leczenie i co obejmuje cena.",
-  lead: "Podajemy cenę wprost, razem z tym, co obejmuje i co jest płatne osobno. Podstawą jest program stacjonarny trwający 4 tygodnie. Jeśli w trakcie terapii wspólnie uznamy, że potrzebny jest dłuższy pobyt lub inna forma leczenia, wszystkie możliwości i koszty omawiamy wcześniej.",
+  lead: "Pobyt w ośrodku kosztuje 18 000 zł za 4 tygodnie. Jeśli nie wiesz jeszcze, czy jest potrzebny, zacznij od konsultacji z psychoterapeutą za 250 zł. Konsultacje są też dla rodziny i bliskich.",
   freeCall:
     "Pierwsza rozmowa telefoniczna jest bezpłatna i nie zobowiązuje do rozpoczęcia terapii.",
   program: {
@@ -181,7 +207,7 @@ export const cennikPageDefaults = {
     includes: [
       "ok. 160 godzin terapii: grupa, psychoedukacja i warsztaty od poniedziałku do soboty, w niedzielę w mniejszym wymiarze",
       "terapeuta prowadzący i co najmniej jedna 50-minutowa sesja indywidualna w tygodniu, a w razie potrzeby sesje interwencyjne",
-      "konsultacja kwalifikacyjna u lekarza psychiatry i kolejne, gdy są potrzebne",
+      "konsultacje u lekarza psychiatry w trakcie pobytu, gdy są potrzebne",
       "całodobowa opieka zespołu terapeutycznego",
       "zakwaterowanie przez 4 tygodnie i pełne wyżywienie",
       "konsultacja z terapeutą dla rodziny lub bliskich",
@@ -190,6 +216,49 @@ export const cennikPageDefaults = {
     ],
     roomsNote:
       "Pokoje są najczęściej trzyosobowe i przestronne. To świadomy wybór: wspólne mieszkanie jest częścią terapii i daje uczestnikom wzajemne wsparcie. Dlatego cena wynika z programu, a nie ze standardu pokoju.",
+    /** For the price list at the top. */
+    priceUnit: "za 4 tygodnie",
+    short: "Ok. 160 godzin terapii, nocleg, wyżywienie i opieka zespołu przez całą dobę.",
+  },
+  overviewTitle: "Cennik w skrócie",
+  overviewMore: "Szczegóły",
+  consultationsId: "konsultacje",
+  consultationsTitle: "Konsultacje przed leczeniem",
+  consultationsLead:
+    "Nie każdy od razu potrzebuje 4 tygodni w ośrodku. Na jednym spotkaniu z psychoterapeutą dowiesz się, jakiej pomocy potrzebujesz Ty albo Twoja bliska osoba.",
+  consultations: [
+    {
+      id: "konsultacja-dla-bliskich",
+      name: "Konsultacja dla bliskich",
+      meta: "z psychoterapeutą, na miejscu albo online",
+      amount: "250 zł",
+      amountUnit: "300 zł dla dwóch osób",
+      short: "Gdy nie wiesz, jak pomóc bliskiej osobie, także jeśli ona nie chce się leczyć.",
+      forWhom:
+        "Dla rodziny i bliskich osoby uzależnionej: gdy nie wiecie, jak reagować na jej zachowanie, jak z nią rozmawiać albo jak poradzić sobie z narastającym kryzysem.",
+      during:
+        "Psychoterapeuta pomaga zrozumieć, jak działa uzależnienie, przyjrzeć się temu, jak reagujecie dotąd, i przygotować rozmowę o leczeniu. Wychodzicie z planem dalszych kroków, który uwzględnia też Wasze bezpieczeństwo.",
+      note: "Możesz przyjść, nawet jeśli bliska osoba nie chce się leczyć.",
+    },
+    {
+      id: "konsultacja-wstepna",
+      name: "Konsultacja wstępna",
+      meta: "z psychoterapeutą, na miejscu albo online",
+      amount: "250 zł",
+      short: "Gdy widzisz u siebie problem i nie wiesz, czy potrzebujesz leczenia w ośrodku.",
+      forWhom:
+        "Dla osoby, która widzi u siebie problem z alkoholem, narkotykami, lekami albo innym nałogiem i nie wie, jakiej pomocy potrzebuje.",
+      during:
+        "Psychoterapeuta wstępnie rozpoznaje problem i wskazuje, jaka forma leczenia będzie odpowiednia. Wychodzisz z zestawem zaleceń, co zrobić dalej.",
+      note: "Nie zobowiązuje do leczenia w Insieme. Jeśli w ciągu 14 dni od konsultacji zaczniesz u nas pobyt, wliczamy 250 zł w jego cenę.",
+    },
+  ] satisfies readonly CennikConsultation[],
+  consultationsFacts:
+    "Płatność przelewem albo na miejscu. Wolny termin jest zwykle jeszcze w tym albo w przyszłym tygodniu.",
+  consultationsForm: {
+    toggle: "Umów konsultację",
+    heading: "Umówimy konsultację",
+    text: "Zostaw numer i wybierz porę. Oddzwonimy i ustalimy termin, na miejscu albo online.",
   },
   compareTitle: "Miesiąc w ośrodku a miesiąc terapii w gabinecie",
   compareLead:
@@ -260,8 +329,8 @@ export const cennikPageDefaults = {
   payments: [
     {
       title: "Konsultacja kwalifikacyjna u psychiatry",
-      amount: "400 zł",
-      body: "Lekarz ocenia, czy program jest dla pacjenta odpowiedni. Jeśli pacjent zostanie zakwalifikowany, te 400 zł wliczamy w cenę pobytu. Jeśli nie, ponosi tylko koszt tej wizyty.",
+      amount: "450 zł",
+      body: "Lekarz ocenia, czy program jest dla pacjenta odpowiedni i czy przed przyjęciem potrzebne są inne kroki, na przykład detoks. Umawiamy ją po rozmowie telefonicznej. Jeśli pobyt zacznie się w ciągu 14 dni od konsultacji, 450 zł wliczamy w jego cenę.",
     },
     {
       title: "Zadatek",
@@ -277,7 +346,7 @@ export const cennikPageDefaults = {
   paymentRulesLink: "Opisujemy je też w artykule o kosztach leczenia",
   closingTitle: "Zanim podejmiesz decyzję, poznasz wszystkie koszty.",
   closingBody:
-    "W pierwszej rozmowie opowiemy, jak przebiega program, podamy najbliższy wolny termin i powiemy, czy przed przyjęciem potrzebne są dodatkowe kroki, na przykład detoks. Nie potrzebujesz skierowania, a gdy jest wolne miejsce, przyjęcie bywa możliwe nawet następnego dnia.",
+    "W pierwszej rozmowie opowiemy, jak przebiega program, podamy najbliższy wolny termin przyjęcia albo konsultacji i powiemy, czy przed przyjęciem potrzebne są dodatkowe kroki, na przykład detoks. Nie potrzebujesz skierowania, a gdy jest wolne miejsce, przyjęcie bywa możliwe nawet następnego dnia.",
   articleEyebrow: "Z poradnika",
   articleBody:
     "Ile kosztuje terapia w innych prywatnych ośrodkach i na NFZ, co zwykle nie jest wliczone w cenę, o co zapytać, zanim wybierzesz ośrodek, i zasady rozliczeń w Insieme.",
