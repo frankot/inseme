@@ -91,6 +91,7 @@ const ext = (href: string, label: string) => `<a href="${href}" target="_blank">
 
 export const kosztOdwykuArticleSeed: ArticleSeed = {
   slug: "ile-kosztuje-odwyk",
+  categories: ["leczenie"],
   title: "Ile kosztuje odwyk prywatnie i od czego zależy cena",
   excerpt:
     "Ile kosztuje 28 dni terapii w prywatnym ośrodku, za co właściwie się płaci, co bywa płatne osobno i o co zapytać, zanim wybierzesz ośrodek.",

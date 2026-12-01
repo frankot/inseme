@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import { articles } from "@/db/schema";
 import { actionError, type ActionResult, type DataResult } from "@/lib/action-result";
+import { sortArticleCategories } from "@/lib/article-categories";
 import { requireAdmin } from "@/lib/auth-guard";
 import { notifyIndexNow } from "@/lib/indexnow";
 import type { SaveMode } from "@/components/admin/save-actions";
@@ -25,6 +26,9 @@ function revalidatePublic(slug?: string) {
   revalidatePath("/");
   revalidatePath("/porady");
   if (slug) revalidatePath(`/porady/${slug}`);
+  // Every category page: an edit can add an article to one, drop it from
+  // another, or change the card both of them show.
+  revalidatePath("/porady/kategoria/[kategoria]", "page");
   revalidatePath("/sitemap.xml");
 }
 
@@ -41,6 +45,7 @@ function articleColumns(data: ArticleInput) {
     excerpt: emptyToNull(data.excerpt),
     body: sanitizeBlocks(data.body),
     sources: data.sources,
+    categories: sortArticleCategories(data.categories),
     authorReviewer: emptyToNull(data.authorReviewer),
     reviewerId: data.reviewerId,
     contributionNote: emptyToNull(data.contributionNote),
@@ -67,6 +72,16 @@ function hasReviewTrail(data: {
 }): boolean {
   return Boolean(data.reviewerId || data.authorReviewer?.trim() || data.contributionNote?.trim());
 }
+
+const CATEGORY_REQUIRED = "Przed publikacją wybierz co najmniej jedną kategorię.";
+
+/** Publishing also needs a category, so no article is missing from every filter. */
+function hasCategory(data: { categories: readonly string[] | null }): boolean {
+  return Boolean(data.categories?.length);
+}
+
+/** /porady/kategoria is the category pages' folder; an article there would hide behind it. */
+const RESERVED_SLUGS = new Set(["kategoria"]);
 
 async function slugTaken(slug: string, id: string | null) {
   const clash = await db.query.articles.findFirst({
@@ -105,6 +120,12 @@ export async function saveArticle(
     }
     if (mode === "publish" && !hasReviewTrail(parsed.data)) {
       return { ok: false, error: REVIEWER_REQUIRED };
+    }
+    if (mode === "publish" && !hasCategory(parsed.data)) {
+      return { ok: false, error: CATEGORY_REQUIRED };
+    }
+    if (RESERVED_SLUGS.has(parsed.data.slug)) {
+      return { ok: false, error: "Ten adres (slug) jest zajęty przez stronę serwisu — wybierz inny." };
     }
     if (await slugTaken(parsed.data.slug, id)) {
       return { ok: false, error: "Artykuł o tym adresie (slug) już istnieje." };
@@ -172,11 +193,18 @@ export async function publishArticle(id: string): Promise<ActionResult> {
   try {
     await requireAdmin();
     const row = await db.query.articles.findFirst({
-      columns: { authorReviewer: true, reviewerId: true, contributionNote: true, slug: true },
+      columns: {
+        authorReviewer: true,
+        reviewerId: true,
+        contributionNote: true,
+        categories: true,
+        slug: true,
+      },
       where: eq(articles.id, id),
     });
     if (!row) return { ok: false, error: "Nie znaleziono artykułu." };
     if (!hasReviewTrail(row)) return { ok: false, error: REVIEWER_REQUIRED };
+    if (!hasCategory(row)) return { ok: false, error: CATEGORY_REQUIRED };
 
     await db
       .update(articles)
@@ -207,6 +235,12 @@ export async function publishArticleChanges(id: string): Promise<ActionResult> {
     }
     if (!hasReviewTrail(parsed.data)) {
       return { ok: false, error: REVIEWER_REQUIRED };
+    }
+    if (!hasCategory(parsed.data)) {
+      return { ok: false, error: CATEGORY_REQUIRED };
+    }
+    if (RESERVED_SLUGS.has(parsed.data.slug)) {
+      return { ok: false, error: "Ten adres (slug) jest zajęty przez stronę serwisu — wybierz inny." };
     }
     if (isProtectedArticle(row.slug) && parsed.data.slug !== row.slug) {
       return { ok: false, error: "To stały artykuł — jego adresu (slug) nie można zmienić." };

@@ -20,6 +20,7 @@ import { config as loadEnv } from "dotenv";
 
 // Type-only: erased at compile time, so it does not pull in the env validation
 // that the runtime imports below deliberately defer until dotenv has run.
+import type { ArticleCategory } from "../src/lib/article-categories";
 import type { Block } from "../src/lib/blocks";
 // Plain data, no env access — safe to import before dotenv.
 import { nfzArticleSeed as nfz } from "../src/content/artykul-nfz";
@@ -133,6 +134,8 @@ async function main() {
       { ...createBlock("cta"), type: "cta" as const, ...nfz.cta },
     ] satisfies Block[],
     authorReviewer: nfz.reviewer,
+    // Publishing needs a category; see `src/lib/article-categories.ts`.
+    categories: ["leczenie", "prawo"] satisfies ArticleCategory[],
     status: "published" as const,
     publishedAt: now,
     updatedAt: now,

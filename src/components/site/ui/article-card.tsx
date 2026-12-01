@@ -4,6 +4,7 @@ import { Cta } from "@/components/site/ui/cta";
 import { Reveal } from "@/components/site/ui/reveal";
 import { SiteImage } from "@/components/site/ui/site-image";
 import { formatArticleDate } from "@/content/artykuly";
+import { articleCategoryInfo } from "@/lib/article-categories";
 import type { ArticleCardData } from "@/lib/queries/articles";
 import { cn } from "@/lib/utils";
 
@@ -51,6 +52,19 @@ export function ArticleCard({
             <span className="mb-2.5 text-eyebrow uppercase tracking-[0.18em] text-clay-600">
               {date}
             </span>
+          )}
+          {article.categories.length > 0 && (
+            // Text, not links: the whole card is already one link to the article.
+            // A marker before every name rather than dots between them, so a
+            // wrapped line starts the same way as the first.
+            <p className="-mt-1 mb-3 flex flex-wrap gap-x-3 gap-y-1.5 text-eyebrow uppercase leading-none tracking-[0.16em] text-ink-400">
+              {article.categories.map((value) => (
+                <span key={value} className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span aria-hidden className="size-[4px] shrink-0 bg-clay-400" />
+                  {articleCategoryInfo(value)?.label ?? value}
+                </span>
+              ))}
+            </p>
           )}
 
           <h3 className="font-heading text-[clamp(18px,1.5vw,22px)] leading-[1.28] tracking-[-0.025em] text-ink-900">

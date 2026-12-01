@@ -4,6 +4,11 @@ import { and, desc, eq, ne } from "drizzle-orm";
 
 import { db } from "@/db";
 import { articles, type ArticleSource, type TeamMember } from "@/db/schema";
+import {
+  ARTICLE_CATEGORY_VALUES,
+  sortArticleCategories,
+  type ArticleCategory,
+} from "@/lib/article-categories";
 import type { Block } from "@/lib/blocks";
 import { toMediaSummary } from "@/lib/media-summary";
 import type { MediaSummary } from "@/lib/media-types";
@@ -24,6 +29,8 @@ export type ArticleCardData = {
   excerpt: string | null;
   publishedAt: string | null;
   cover: MediaSummary | null;
+  /** Known values only, in the list's order. */
+  categories: ArticleCategory[];
 };
 
 /** The team member who reviewed an article, as the byline shows them. */
@@ -75,6 +82,7 @@ function toCard(row: Row): ArticleCardData {
     // Dates cross the server → client boundary as ISO strings, like media rows.
     publishedAt: row.publishedAt?.toISOString() ?? null,
     cover: row.coverImage ? toMediaSummary(row.coverImage) : null,
+    categories: sortArticleCategories(row.categories),
   };
 }
 
@@ -173,6 +181,38 @@ export async function getArticleSlugs(): Promise<string[]> {
     .where(publishedOnly)
     .orderBy(...newestFirst);
   return rows.map((row) => row.slug);
+}
+
+/**
+ * How many published articles each category has, in the list's order, empty
+ * ones left out — the filter row shows only categories that lead somewhere.
+ */
+export function countCategories(
+  cards: readonly Pick<ArticleCardData, "categories">[],
+): { value: ArticleCategory; count: number }[] {
+  return ARTICLE_CATEGORY_VALUES.map((value) => ({
+    value,
+    count: cards.filter((card) => card.categories.includes(value)).length,
+  })).filter((entry) => entry.count > 0);
+}
+
+/** Per category: how many published articles, and the newest edit among them (sitemap). */
+export async function getCategorySitemapEntries(): Promise<
+  { value: ArticleCategory; count: number; updatedAt: Date }[]
+> {
+  const rows = await db
+    .select({ categories: articles.categories, updatedAt: articles.updatedAt })
+    .from(articles)
+    .where(publishedOnly);
+  return ARTICLE_CATEGORY_VALUES.flatMap((value) => {
+    const inCategory = rows.filter((row) => row.categories.includes(value));
+    if (inCategory.length === 0) return [];
+    const updatedAt = inCategory.reduce(
+      (max, row) => (row.updatedAt > max ? row.updatedAt : max),
+      inCategory[0].updatedAt,
+    );
+    return [{ value, count: inCategory.length, updatedAt }];
+  });
 }
 
 /** Slug and last edit, for the sitemap. */

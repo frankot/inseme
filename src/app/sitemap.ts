@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
-import { getArticleSitemapEntries } from "@/lib/queries/articles";
+import { articleCategoryHref, CATEGORY_INDEX_MIN } from "@/lib/article-categories";
+import { getArticleSitemapEntries, getCategorySitemapEntries } from "@/lib/queries/articles";
 import { getScreeningSitemapEntries } from "@/lib/queries/screening";
 import { getTeamSitemapEntries } from "@/lib/queries/team";
 import { absoluteUrl } from "@/lib/site-url";
@@ -33,14 +34,19 @@ const STATIC_ROUTES = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [articles, team, tests] = await Promise.all([
+  const [articles, categories, team, tests] = await Promise.all([
     getArticleSitemapEntries(),
+    getCategorySitemapEntries(),
     getTeamSitemapEntries(),
     getScreeningSitemapEntries(),
   ]);
 
   const dynamic = [
     ...articles.map((row) => ({ path: `/porady/${row.slug}`, updatedAt: row.updatedAt })),
+    // Only the indexable ones: a noindex page in the sitemap is a mixed signal.
+    ...categories
+      .filter((row) => row.count >= CATEGORY_INDEX_MIN)
+      .map((row) => ({ path: articleCategoryHref(row.value), updatedAt: row.updatedAt })),
     ...team.map((row) => ({ path: `/zespol/${row.slug}`, updatedAt: row.updatedAt })),
     ...tests.map((row) => ({ path: `/testy/${row.slug}`, updatedAt: row.updatedAt })),
   ];

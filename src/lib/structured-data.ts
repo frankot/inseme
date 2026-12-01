@@ -6,6 +6,7 @@ import {
   type SiteContact,
 } from "@/content/home";
 import type { SocialLinks } from "@/content/settings";
+import { articleCategoryInfo } from "@/lib/article-categories";
 import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/site-url";
 
 /**
@@ -168,7 +169,12 @@ export function articleJsonLd(article: {
   cover: { url: string } | null;
   reviewer: { name: string; slug: string | null } | null;
   sources: { title: string; url: string }[];
+  categories?: readonly string[];
 }) {
+  const sections = (article.categories ?? []).flatMap((value) => {
+    const label = articleCategoryInfo(value)?.label;
+    return label ? [label] : [];
+  });
   // A published team member is the same Person their /zespol page declares;
   // otherwise the clinic stands as author.
   const author = article.reviewer?.slug
@@ -190,6 +196,7 @@ export function articleJsonLd(article: {
     ...(article.cover && { image: absoluteUrl(article.cover.url) }),
     ...(article.publishedAt && { datePublished: article.publishedAt }),
     dateModified: article.updatedAt,
+    ...(sections.length > 0 && { articleSection: sections.length === 1 ? sections[0] : sections }),
     author,
     publisher: { "@id": CLINIC_ID },
     // What the text rests on — the same list the reader sees under it.
@@ -198,6 +205,32 @@ export function articleJsonLd(article: {
         source.url ? { "@type": "CreativeWork", name: source.title, url: source.url } : source.title,
       ),
     }),
+  };
+}
+
+/** A category page: what it is about, and the articles it lists, in order. */
+export function categoryPageJsonLd(page: {
+  path: string;
+  heading: string;
+  description: string;
+  articles: { slug: string; title: string }[];
+}) {
+  return {
+    "@type": "CollectionPage",
+    name: page.heading,
+    url: absoluteUrl(page.path),
+    description: page.description,
+    inLanguage: "pl-PL",
+    publisher: { "@id": CLINIC_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: page.articles.map((article, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: absoluteUrl(`/porady/${article.slug}`),
+        name: article.title,
+      })),
+    },
   };
 }
 

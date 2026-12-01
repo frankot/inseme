@@ -1,3 +1,5 @@
+import type { ArticleCategory } from "@/lib/article-categories";
+
 /**
  * The shape of an article written in code and seeded into the panel
  * (`npm run seed:article:<name>`, `scripts/seed-client-article.ts`). Each
@@ -12,6 +14,8 @@ export type ArticleSeed = {
   metaDescription: string;
   /** Listed under the article; omitted means none. */
   sources?: { title: string; url: string }[];
+  /** At least one is needed to publish; see `lib/article-categories.ts`. */
+  categories?: ArticleCategory[];
   sections: (
     | { kind: "text"; html: string }
     | { kind: "steps"; heading: string; steps: { title: string; description: string }[] }

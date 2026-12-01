@@ -17,6 +17,7 @@ import type { ArticleSeed } from "./article-seed";
 
 export const jakPrzekonacArticleSeed: ArticleSeed = {
   slug: "jak-przekonac-osobe-uzalezniona-do-leczenia",
+  categories: ["dla-bliskich"],
   title: "Jak przekonać osobę uzależnioną do podjęcia leczenia?",
   excerpt:
     "Widzisz problem uzależnienia u bliskiej osoby i nie wiesz, jak z nią o tym rozmawiać? 15 wskazówek, które pomogą przygotować i przeprowadzić tę rozmowę.",

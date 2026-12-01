@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Plus, Trash2 } from "lucide-react";
+import { Check, Plus, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Controller, FormProvider, useFieldArray, useForm, type UseFormReturn } from "react-hook-form";
@@ -30,6 +30,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  ARTICLE_CATEGORIES,
+  sortArticleCategories,
+  type ArticleCategory,
+} from "@/lib/article-categories";
 import type { MediaSummary } from "@/lib/media-types";
 import { slugify } from "@/lib/slug";
 import { articleSchema, type ArticleInput } from "@/lib/validations/content";
@@ -46,6 +51,15 @@ function beforeSources(value: unknown) {
   return list.length
     ? list.map((source) => (source.url ? `${source.title} — ${source.url}` : source.title)).join("\n")
     : <em>(brak)</em>;
+}
+
+/** The published categories, by name, as the change note's "before". */
+function beforeCategories(value: unknown) {
+  const list = Array.isArray(value) ? (value as string[]) : [];
+  const labels = ARTICLE_CATEGORIES.filter((category) => list.includes(category.value)).map(
+    (category) => category.label,
+  );
+  return labels.length ? labels.join(", ") : <em>(brak)</em>;
 }
 
 export function ArticleForm({
@@ -188,6 +202,22 @@ export function ArticleForm({
                   </Field>
                 </TrackedField>
               </div>
+
+              <TrackedField name="categories" before={beforeCategories}>
+                <Field
+                  label="Kategorie"
+                  hint="Co najmniej jedna przed publikacją, można kilka. Artykuł pojawi się w filtrze każdej z nich, a kategorie zobaczy czytelnik nad tytułem."
+                  error={errors.categories?.message ?? errors.categories?.root?.message}
+                >
+                  <Controller
+                    control={control}
+                    name="categories"
+                    render={({ field }) => (
+                      <CategoryPicker value={field.value} onChange={field.onChange} />
+                    )}
+                  />
+                </Field>
+              </TrackedField>
 
               <TrackedField name="excerpt">
                 <Field
@@ -350,6 +380,46 @@ export function ArticleForm({
         </form>
       </PublishedProvider>
     </FormProvider>
+  );
+}
+
+/**
+ * One toggle per category; pressed ones are the article's. The value is kept
+ * in the list's order, so the same set picked in a different order is no change.
+ */
+function CategoryPicker({
+  value,
+  onChange,
+}: {
+  value: ArticleCategory[];
+  onChange: (next: ArticleCategory[]) => void;
+}) {
+  return (
+    <div role="group" aria-label="Kategorie" className="flex flex-wrap gap-2">
+      {ARTICLE_CATEGORIES.map((category) => {
+        const on = value.includes(category.value);
+        return (
+          <Button
+            key={category.value}
+            type="button"
+            size="sm"
+            variant={on ? "default" : "outline"}
+            aria-pressed={on}
+            title={category.hint}
+            onClick={() =>
+              onChange(
+                sortArticleCategories(
+                  on ? value.filter((item) => item !== category.value) : [...value, category.value],
+                ),
+              )
+            }
+          >
+            {on ? <Check className="size-3.5" aria-hidden /> : null}
+            {category.label}
+          </Button>
+        );
+      })}
+    </div>
   );
 }
 

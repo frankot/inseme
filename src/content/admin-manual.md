@@ -210,6 +210,7 @@ Artykuły na stronie **/porady**.
 |---|---|
 | **Tytuł** | |
 | **Adres (slug)** | `/porady/<adres>`; nie zmieniać po publikacji |
+| **Kategorie** | **co najmniej jedna wymagana do publikacji**, można kilka: Alkohol, Narkotyki, Leki, Hazard, Dla bliskich, Leczenie, Prawo i formalności, Po leczeniu. Artykuł trafia do filtra każdej z nich (`/porady/kategoria/<kategoria>`); kategorie widać nad tytułem i na karcie. Kategoria bez artykułów nie pokazuje się na stronie; z jednym artykułem jest widoczna, ale Google jej nie indeksuje. Nowa kategoria wymaga zmiany w kodzie |
 | **Wstęp (zajawka)** | kilka zdań pod tytułem, przed treścią; także na karcie artykułu, w sekcji „Z poradnika” na stronie głównej i w Google, gdy **Opis meta** jest pusty; do 400 znaków |
 | **Osoba weryfikująca z zespołu** | **wymagana do publikacji** (albo jedno z dwóch pól niżej); artykuł pokazuje jej zdjęcie, funkcję i link do biogramu |
 | **Osoba spoza zespołu** | imię, nazwisko, funkcja — gdy weryfikował ktoś spoza zespołu |

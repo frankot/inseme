@@ -106,6 +106,7 @@ async function main() {
     metaDescription: seed.metaDescription,
     body,
     sources: seed.sources ?? [],
+    categories: seed.categories ?? [],
     status: "draft" as const,
     updatedAt: new Date(),
   };

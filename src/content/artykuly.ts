@@ -75,6 +75,13 @@ export type ArticlesPageContent = {
   readingTime: (minutes: number) => string;
   callTitle: string;
   callText: string;
+  /** The category filter over the list: its name for screen readers, and the first button. */
+  filterLabel: string;
+  filterAll: string;
+  /** Over the badges above an article's title, for screen readers. */
+  categoriesLabel: string;
+  /** A category page's <title>, from its heading. */
+  categoryMetaTitle: (heading: string) => string;
 };
 
 export const artykulyPageDefaults: ArticlesPageContent = {
@@ -98,6 +105,10 @@ export const artykulyPageDefaults: ArticlesPageContent = {
   readingTime: (minutes) => `${minutes} min czytania`,
   callTitle: "Wolisz porozmawiać?",
   callText: "Odbiera terapeuta z ośrodka. Rozmowa nie zobowiązuje do przyjazdu.",
+  filterLabel: "Kategorie artykułów",
+  filterAll: "Wszystkie",
+  categoriesLabel: "Kategorie",
+  categoryMetaTitle: (heading) => `${heading}: artykuły — Insieme`,
 };
 
 /**

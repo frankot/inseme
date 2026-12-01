@@ -34,6 +34,7 @@ const ext = (href: string, label: string) => `<a href="${href}" target="_blank">
 
 export const wszywkaArticleSeed: ArticleSeed = {
   slug: "wszywka-alkoholowa-esperal",
+  categories: ["alkohol", "leczenie"],
   title: "Wszywka alkoholowa (Esperal) niedostępna — co zamiast niej?",
   excerpt:
     "Wszywki z disulfiramem, potocznie Esperalu, nie ma już w Polsce w obrocie. Wyjaśniamy, dlaczego zniknęła, czy wróci i jakie są inne możliwości leczenia.",

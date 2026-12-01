@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Fragment } from "react";
 
+import { CategoryBadges } from "@/components/site/article/category-filter";
 import { SubpageLayout } from "@/components/site/chrome/subpage-layout";
 import { ArticleCard } from "@/components/site/ui/article-card";
 import { BlockRenderer } from "@/components/site/ui/block-renderer";
@@ -72,6 +73,10 @@ export function ArticleView({
           )}
         >
           <Reveal>
+            <CategoryBadges
+              categories={article.categories}
+              className="mb-[clamp(16px,1.8vw,24px)]"
+            />
             <h1 className="max-w-[16em] text-pretty font-heading text-display text-ink-900">
               {article.title}
             </h1>

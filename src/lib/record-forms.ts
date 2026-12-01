@@ -1,4 +1,5 @@
 import type { Article, TeamMember } from "@/db/schema";
+import { sortArticleCategories } from "@/lib/article-categories";
 import type { ArticleInput, TeamMemberInput } from "@/lib/validations/content";
 
 /**
@@ -34,6 +35,7 @@ type ArticleContent = Pick<
   | "excerpt"
   | "body"
   | "sources"
+  | "categories"
   | "authorReviewer"
   | "reviewerId"
   | "contributionNote"
@@ -49,6 +51,8 @@ export function articleFormOf(row: ArticleContent): ArticleInput {
     excerpt: row.excerpt ?? "",
     body: row.body,
     sources: row.sources.map((source) => ({ title: source.title, url: source.url })),
+    // In the list's order, so picking the same set in another order is no change.
+    categories: sortArticleCategories(row.categories ?? []),
     authorReviewer: row.authorReviewer ?? "",
     reviewerId: row.reviewerId,
     contributionNote: row.contributionNote ?? "",

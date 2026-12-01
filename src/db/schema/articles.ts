@@ -1,5 +1,7 @@
+import { sql } from "drizzle-orm";
 import { json, jsonb, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
 
+import type { ArticleCategory } from "@/lib/article-categories";
 import type { Block } from "@/lib/blocks";
 import type { ArticleInput } from "@/lib/validations/content";
 import { contentStatus } from "./enums";
@@ -17,6 +19,12 @@ export const articles = pgTable("articles", {
   body: json("body").$type<Block[]>().notNull().default([]),
   /** Optional; shown as a compact list at the foot of the article. */
   sources: jsonb("sources").$type<ArticleSource[]>().notNull().default([]),
+  /**
+   * Values from `lib/article-categories.ts` — at least one to publish. Plain
+   * text rather than an enum, so adding a category needs no migration; the
+   * form's schema is what keeps unknown values out.
+   */
+  categories: text("categories").array().$type<ArticleCategory[]>().notNull().default(sql`'{}'::text[]`),
   /** Named person who reviewed the medical/factual content before publishing. */
   authorReviewer: text("author_reviewer"),
   /**

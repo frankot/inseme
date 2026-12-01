@@ -32,6 +32,7 @@ export default async function NewArticlePage() {
           excerpt: "",
           body: [],
           sources: [],
+          categories: [],
           authorReviewer: "",
           reviewerId: null,
           contributionNote: "",

@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { ARTICLE_CATEGORY_VALUES } from "@/lib/article-categories";
 import { blocksSchema } from "@/lib/blocks";
 import { FAQ_CATEGORY_VALUES } from "@/lib/faq-categories";
 import { slugPattern } from "@/lib/slug";
@@ -95,6 +96,11 @@ export const articleSchema = z.object({
   excerpt: z.string().trim().max(400, "Maksymalnie 400 znaków.").optional(),
   body: blocksSchema,
   sources: z.array(articleSourceSchema).max(30, "Maksymalnie 30 źródeł."),
+  /** Optional while drafting; publishing needs at least one (see the article actions). */
+  categories: z
+    .array(z.enum(ARTICLE_CATEGORY_VALUES, { message: "Nieznana kategoria." }))
+    .max(ARTICLE_CATEGORY_VALUES.length)
+    .refine((list) => new Set(list).size === list.length, "Kategoria powtarza się."),
   authorReviewer: optionalText,
   reviewerId: z.uuid().nullable(),
   contributionNote: optionalText,

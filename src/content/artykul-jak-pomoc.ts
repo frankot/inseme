@@ -18,6 +18,7 @@ import type { ArticleSeed } from "./article-seed";
 
 export const jakPomocArticleSeed: ArticleSeed = {
   slug: "jak-pomoc-osobie-uzaleznionej",
+  categories: ["dla-bliskich"],
   title: "Jak pomóc osobie uzależnionej — i dlaczego niektóre formy pomocy szkodzą",
   excerpt:
     "Prosisz, tłumaczysz, ratujesz — a bliska osoba dalej pije lub bierze? Dlaczego część pomocy oddala decyzję o leczeniu i co możesz zrobić zamiast tego.",

@@ -120,6 +120,13 @@
       "when": 1795001311133,
       "tag": "0016_article_contribution_note",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796118478645,
+      "tag": "0017_article_categories",
+      "breakpoints": true
     }
   ]
 }

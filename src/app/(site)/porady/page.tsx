@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 
+import { CategoryFilter } from "@/components/site/article/category-filter";
 import { SubpageLayout } from "@/components/site/chrome/subpage-layout";
 import { ArticleCard } from "@/components/site/ui/article-card";
 import { Container } from "@/components/site/ui/container";
 import { artykulyPageDefaults as copy } from "@/content/artykuly";
-import { getPublishedArticles } from "@/lib/queries/articles";
+import { countCategories, getPublishedArticles } from "@/lib/queries/articles";
 
 export const metadata: Metadata = {
   title: copy.metaTitle,
@@ -31,16 +32,23 @@ export default async function ArtykulyPage() {
             {copy.emptyNote}
           </p>
         ) : (
-          <div className="grid gap-gap [grid-template-columns:repeat(auto-fit,minmax(248px,1fr))]">
-            {articles.map((article, i) => (
-              <ArticleCard
-                key={article.id}
-                article={article}
-                delay={(i % 4) * 70}
-                sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 25vw"
-              />
-            ))}
-          </div>
+          <>
+            <CategoryFilter
+              categories={countCategories(articles)}
+              total={articles.length}
+              className="mb-[clamp(28px,3.4vw,48px)]"
+            />
+            <div className="grid gap-gap [grid-template-columns:repeat(auto-fit,minmax(248px,1fr))]">
+              {articles.map((article, i) => (
+                <ArticleCard
+                  key={article.id}
+                  article={article}
+                  delay={(i % 4) * 70}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                />
+              ))}
+            </div>
+          </>
         )}
       </Container>
     </SubpageLayout>
