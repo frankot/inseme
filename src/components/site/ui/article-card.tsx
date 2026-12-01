@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fragment } from "react";
 
 import { Cta } from "@/components/site/ui/cta";
 import { Reveal } from "@/components/site/ui/reveal";
@@ -47,22 +48,25 @@ export function ArticleCard({
           )}
         </div>
 
+        {/*
+          Topic, title, summary, then date and action — each in its own place
+          and its own type, so nothing small reads like anything else: the
+          topic in the accent colour above the title, the date in grey beside
+          the arrow at the foot.
+        */}
         <div className="flex flex-auto flex-col p-[clamp(18px,1.8vw,26px)]">
-          {date && (
-            <span className="mb-2.5 text-eyebrow uppercase tracking-[0.18em] text-clay-600">
-              {date}
-            </span>
-          )}
           {article.categories.length > 0 && (
             // Text, not links: the whole card is already one link to the article.
-            // A marker before every name rather than dots between them, so a
-            // wrapped line starts the same way as the first.
-            <p className="-mt-1 mb-3 flex flex-wrap gap-x-3 gap-y-1.5 text-eyebrow uppercase leading-none tracking-[0.16em] text-ink-400">
-              {article.categories.map((value) => (
-                <span key={value} className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                  <span aria-hidden className="size-[4px] shrink-0 bg-clay-400" />
-                  {articleCategoryInfo(value)?.label ?? value}
-                </span>
+            // Each name stays whole; a line only breaks after a comma.
+            <p className="mb-2.5 text-meta leading-[1.45] text-clay-600">
+              {article.categories.map((value, i) => (
+                <Fragment key={value}>
+                  {i > 0 && " "}
+                  <span className="whitespace-nowrap">
+                    {articleCategoryInfo(value)?.label ?? value}
+                    {i < article.categories.length - 1 && ","}
+                  </span>
+                </Fragment>
               ))}
             </p>
           )}
@@ -75,9 +79,18 @@ export function ArticleCard({
             <p className="mt-3 line-clamp-5 text-meta text-ink-400">{article.excerpt}</p>
           )}
 
-          <Cta as="span" className="mt-auto pt-5">
-            Czytaj
-          </Cta>
+          <div className="mt-auto pt-5">
+            <div className="flex items-center justify-between gap-4 border-t border-line pt-4">
+              {date && article.publishedAt && (
+                <time dateTime={article.publishedAt} className="text-meta tabular-nums text-ink-300">
+                  {date}
+                </time>
+              )}
+              <Cta as="span" className="ml-auto">
+                Czytaj
+              </Cta>
+            </div>
+          </div>
         </div>
       </Link>
     </Reveal>
