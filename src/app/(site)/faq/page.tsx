@@ -45,7 +45,7 @@ export default async function PytaniaPage() {
           </p>
         ) : (
           <div className="max-w-[52em] border-t border-line-strong">
-            <FaqList items={items} />
+            <FaqList items={items} headingLevel={2} />
           </div>
         )}
 

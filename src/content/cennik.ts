@@ -191,7 +191,7 @@ export const cennikPageDefaults = {
   eyebrow: "Cennik",
   breadcrumbHome: "Strona główna",
   breadcrumbLabel: "Cennik",
-  title: "Ile kosztuje leczenie i co obejmuje cena.",
+  title: "Ile kosztuje prywatny ośrodek leczenia uzależnień.",
   lead: "Pobyt w ośrodku kosztuje 18 000 zł za 4 tygodnie. Jeśli nie wiesz jeszcze, czy jest potrzebny, zacznij od konsultacji z psychoterapeutą za 250 zł. Konsultacje są też dla rodziny i bliskich.",
   freeCall:
     "Pierwsza rozmowa telefoniczna jest bezpłatna i nie zobowiązuje do rozpoczęcia terapii.",
