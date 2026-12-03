@@ -3,6 +3,7 @@ import {
   detoksIKwalifikacjaPage,
   dlaRodzinyPage,
   leczenieAlkoholizmuPage,
+  leczenieLekomaniiPage,
   leczenieNarkomaniiPage,
 } from "./pages/intent";
 import { landingPage } from "./pages/landing";
@@ -20,6 +21,7 @@ export const cmsPageList: PageDef[] = [
   osrodekPage,
   leczenieAlkoholizmuPage,
   leczenieNarkomaniiPage,
+  leczenieLekomaniiPage,
   dlaRodzinyPage,
   detoksIKwalifikacjaPage,
 ];

@@ -7,7 +7,7 @@
  *   alkohol    /leczenie-alkoholizmu
  *   narkotyki  /leczenie-narkomanii
  *   rodzina    /dla-rodziny
- *   detoks     /detoks-i-kwalifikacja
+ *   detoks     /detoks-i-kwalifikacja and /leczenie-lekomanii
  *   nfz        the article „Odwyk na NFZ”
  *
  * Plain data, no imports: read by the DB schema (drizzle-kit), the admin forms
@@ -30,7 +30,11 @@ export const FAQ_CATEGORIES: { value: FaqCategory; label: string; where: string 
   { value: "alkohol", label: "Alkohol", where: "także na stronie Leczenie alkoholizmu" },
   { value: "narkotyki", label: "Narkotyki", where: "także na stronie Leczenie narkomanii" },
   { value: "rodzina", label: "Rodzina", where: "także na stronie Dla rodziny" },
-  { value: "detoks", label: "Detoks", where: "także na stronie Detoks i kwalifikacja" },
+  {
+    value: "detoks",
+    label: "Detoks",
+    where: "także na stronach Detoks i kwalifikacja oraz Leczenie lekomanii",
+  },
   { value: "nfz", label: "NFZ", where: "także w artykule o odwyku na NFZ" },
 ];
 

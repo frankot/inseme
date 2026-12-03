@@ -113,8 +113,8 @@ export type PomagamyContent = {
  * It is a statement of scope, not a pitch (art. 14 ustawy o działalności
  * leczniczej): no superlatives, no promised results.
  *
- * Leki and hazard have no page yet, so their rows carry no link; the editor
- * adds one in the CMS once /leczenie-lekomanii and /leczenie-hazardu exist.
+ * Hazard has no page yet, so its row carries no link; the editor adds one in
+ * the CMS once /leczenie-hazardu exists.
  */
 export const pomagamyDefaults: PomagamyContent = {
   index: "01",
@@ -136,6 +136,7 @@ export const pomagamyDefaults: PomagamyContent = {
     {
       title: "Uzależnienie od leków",
       body: "Pomagamy osobom uzależnionym od leków uspokajających, nasennych i przeciwbólowych. Łączymy psychoterapię ze wsparciem psychiatrycznym, gdy jest potrzebne.",
+      link: { label: "Leczenie lekomanii", href: "/leczenie-lekomanii" },
     },
     {
       title: "Hazard i inne uzależnienia behawioralne",
@@ -655,6 +656,7 @@ export const footerDefaults: FooterContent = {
   helpLinks: [
     { label: "Leczenie alkoholizmu", href: "/leczenie-alkoholizmu" },
     { label: "Leczenie narkomanii", href: "/leczenie-narkomanii" },
+    { label: "Leczenie lekomanii", href: "/leczenie-lekomanii" },
     { label: "Dla rodziny", href: "/dla-rodziny" },
     { label: "Detoks i kwalifikacja", href: "/detoks-i-kwalifikacja" },
     { label: "Odwyk na NFZ", href: NFZ_ARTICLE_HREF },

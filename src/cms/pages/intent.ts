@@ -4,6 +4,7 @@ import { FAQ_CATEGORIES } from "@/lib/faq-categories";
 import { detoksIKwalifikacjaDefaults } from "@/content/intent/detoks-i-kwalifikacja";
 import { dlaRodzinyDefaults } from "@/content/intent/dla-rodziny";
 import { leczenieAlkoholizmuDefaults } from "@/content/intent/leczenie-alkoholizmu";
+import { leczenieLekomaniiDefaults } from "@/content/intent/leczenie-lekomanii";
 import { leczenieNarkomaniiDefaults } from "@/content/intent/leczenie-narkomanii";
 import type { IntentPageContent } from "@/content/intent/types";
 
@@ -196,6 +197,11 @@ export const leczenieNarkomaniiPage = intentPage(
   "leczenie-narkomanii",
   "Leczenie narkomanii",
   leczenieNarkomaniiDefaults,
+);
+export const leczenieLekomaniiPage = intentPage(
+  "leczenie-lekomanii",
+  "Leczenie lekomanii",
+  leczenieLekomaniiDefaults,
 );
 export const dlaRodzinyPage = intentPage("dla-rodziny", "Dla rodziny", dlaRodzinyDefaults);
 export const detoksIKwalifikacjaPage = intentPage(

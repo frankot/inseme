@@ -122,7 +122,13 @@ export function contentGroup(pathname: string): string {
   const first = pathname.split("/")[1] ?? "";
   if (first === "") return "home";
   if (
-    ["leczenie-alkoholizmu", "leczenie-narkomanii", "detoks-i-kwalifikacja", "dla-rodziny"].includes(first)
+    [
+      "leczenie-alkoholizmu",
+      "leczenie-narkomanii",
+      "leczenie-lekomanii",
+      "detoks-i-kwalifikacja",
+      "dla-rodziny",
+    ].includes(first)
   ) {
     return "oferta";
   }
