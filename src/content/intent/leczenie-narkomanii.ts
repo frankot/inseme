@@ -19,14 +19,14 @@ import type { IntentPageContent } from "./types";
  */
 export const leczenieNarkomaniiDefaults: IntentPageContent = {
   path: "/leczenie-narkomanii",
-  metaTitle: "Odwyk narkotykowy pod Warszawą — leczenie narkomanii | Insieme",
+  metaTitle: "Odwyk narkotykowy pod Warszawą — prywatny ośrodek | Insieme",
   metaDescription:
-    "Leczenie uzależnienia od narkotyków i dopalaczy: objawy, kwalifikacja, detoks, terapia stacjonarna w małej grupie. Ośrodek Insieme w Magdalence pod Warszawą.",
+    "Odwyk narkotykowy w Magdalence pod Warszawą: 4 tygodnie terapii stacjonarnej za 18 000 zł, nocleg, wyżywienie i całodobowa opieka. Konsultacja od 250 zł.",
   breadcrumbHome: "Strona główna",
   breadcrumbLabel: "Leczenie narkomanii",
 
   intro: {
-    title: "Odwyk narkotykowy — jak wygląda leczenie uzależnienia od narkotyków",
+    title: "Odwyk narkotykowy w prywatnym ośrodku pod Warszawą",
     lead: [
       "Przyznanie przed sobą, że potrzebujesz pomocy, to ogromny krok. Uzależnienie od narkotyków jest chorobą — ma swoje objawy, przebieg i metody leczenia, a podstawą jest psychoterapia uzależnień.",
       "Wyjaśniamy, po czym poznać uzależnienie, od czego zaczyna się leczenie i jak wygląda odwyk narkotykowy w ośrodku Insieme w Magdalence pod Warszawą.",

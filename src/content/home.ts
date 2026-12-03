@@ -612,8 +612,8 @@ export const kontaktDefaults: KontaktContent = {
   travelNote:
     "Dokładnych wskazówek udzielamy przez telefon. Wjazd jest osłonięty od drogi — nikt z zewnątrz nie widzi, kto przyjeżdża.",
   mapsLabel: "Otwórz w mapach",
-  mapsHref:
-    "https://www.google.com/maps/search/?api=1&query=Świerkowa+13,+05-506+Magdalenka",
+  // The Business Profile itself, so a tap counts on the profile and shows reviews and directions.
+  mapsHref: GOOGLE_BUSINESS_PROFILE_URL,
   map: {
     lat: 52.09229,
     lon: 20.89459,

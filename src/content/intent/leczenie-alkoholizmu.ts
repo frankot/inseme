@@ -21,14 +21,14 @@ import type { IntentPageContent } from "./types";
  */
 export const leczenieAlkoholizmuDefaults: IntentPageContent = {
   path: "/leczenie-alkoholizmu",
-  metaTitle: "Odwyk alkoholowy pod Warszawą — leczenie alkoholizmu | Insieme",
+  metaTitle: "Odwyk alkoholowy pod Warszawą — prywatny ośrodek | Insieme",
   metaDescription:
-    "Po czym poznać uzależnienie od alkoholu, z czego składa się leczenie, co mogą leki i Esperal, jak wybrać ośrodek. Terapia stacjonarna w Magdalence.",
+    "Odwyk alkoholowy w Magdalence pod Warszawą: 4 tygodnie terapii stacjonarnej za 18 000 zł, nocleg, wyżywienie i całodobowa opieka. Konsultacja od 250 zł.",
   breadcrumbHome: "Strona główna",
   breadcrumbLabel: "Leczenie alkoholizmu",
 
   intro: {
-    title: "Leczenie alkoholizmu — jak rozpoznać problem i jak wygląda terapia",
+    title: "Prywatny ośrodek leczenia alkoholizmu pod Warszawą",
     lead: [
       "Uzależnienie od alkoholu to choroba, a nie brak silnej woli. Ma swoje objawy, przebieg i metody leczenia — podstawą jest psychoterapia uzależnień, czasem wspierana leczeniem farmakologicznym.",
       "Wyjaśniamy, po czym poznać, że picie przestało być wyborem, z czego składa się leczenie, jak wygląda odwyk alkoholowy w ośrodku pod Warszawą i o co zapytać, zanim wybierzesz miejsce terapii.",

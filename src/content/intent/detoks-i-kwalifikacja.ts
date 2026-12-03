@@ -18,14 +18,14 @@ import type { IntentPageContent } from "./types";
  */
 export const detoksIKwalifikacjaDefaults: IntentPageContent = {
   path: "/detoks-i-kwalifikacja",
-  metaTitle: "Detoks i kwalifikacja do terapii uzależnień | Insieme",
+  metaTitle: "Detoks alkoholowy (odtrucie) Warszawa — prywatnie i na NFZ",
   metaDescription:
-    "Kiedy przed terapią potrzebny jest detoks, dlaczego odstawienie alkoholu lub leków na własną rękę bywa groźne i jak wygląda kwalifikacja lekarska.",
+    "Detoks alkoholowy (odtrucie) w Warszawie: kiedy jest potrzebny, czy trzeba mieć skierowanie, ile kosztuje prywatnie i gdzie zrobić go na NFZ.",
   breadcrumbHome: "Strona główna",
   breadcrumbLabel: "Detoks i kwalifikacja",
 
   intro: {
-    title: "Detoks i kwalifikacja — co dzieje się przed terapią",
+    title: "Detoks alkoholowy (odtrucie) w Warszawie — kiedy jest potrzebny i jak go zorganizować",
     lead: [
       "Zanim zacznie się terapia, trzeba sprawdzić, czy można ją rozpocząć bezpiecznie. Czasem wystarczy rozmowa i ocena lekarska, a czasem najpierw potrzebny jest detoks.",
       "Wyjaśniamy, kiedy detoks jest konieczny, dlaczego nie warto odstawiać na własną rękę i jak wygląda droga od pierwszego telefonu do dnia przyjęcia.",
