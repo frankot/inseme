@@ -32,6 +32,39 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
+/**
+ * The name and the first role ("superwizor ośrodka · psychoterapeuta · …" →
+ * "superwizor ośrodka", without a bracketed aside), with the brand only while
+ * the whole stays within the ~60 characters Google shows.
+ */
+function memberTitle(name: string, role: string | null): string {
+  const firstRole = role?.split("·")[0].replace(/\s*\(.*?\)/g, "").trim();
+  if (!firstRole) return `${name} | Zespół Insieme`;
+  const options = [
+    `${name} — ${firstRole} | Zespół Insieme`,
+    `${name} — ${firstRole} | Insieme`,
+    `${name} — ${firstRole}`,
+  ];
+  return options.find((option) => option.length <= TITLE_MAX) ?? `${name} | Zespół Insieme`;
+}
+
+const TITLE_MAX = 60;
+const DESCRIPTION_MAX = 160;
+
+/** Whole sentences that fit; failing that, whole words and an ellipsis. */
+function clampDescription(text: string): string {
+  if (text.length <= DESCRIPTION_MAX) return text;
+  const sentences = text.match(/[^.!?]+[.!?]+/g) ?? [];
+  let out = "";
+  for (const sentence of sentences) {
+    if ((out + sentence).trim().length > DESCRIPTION_MAX) break;
+    out += sentence;
+  }
+  if (out.trim().length >= 70) return out.trim();
+  const cut = text.slice(0, DESCRIPTION_MAX - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:—–-]$/, "")}…`;
+}
+
 export async function generateMetadata(
   props: PageProps<"/zespol/[slug]">,
 ): Promise<Metadata> {
@@ -39,13 +72,11 @@ export async function generateMetadata(
   const member = await getTeamMemberBySlug(slug);
   if (!member) return { title: copy.notFoundTitle };
 
-  const title = member.role
-    ? `${member.name} — ${member.role} | Zespół Insieme`
-    : `${member.name} | Zespół Insieme`;
-
   return {
-    title,
-    description: member.shortBio ?? teamPageDefaults.metaDescription,
+    title: memberTitle(member.name, member.role),
+    description: member.shortBio
+      ? clampDescription(member.shortBio)
+      : teamPageDefaults.metaDescription,
     alternates: { canonical: `/zespol/${member.slug}` },
   };
 }
@@ -118,6 +149,9 @@ export default async function TeamMemberPage(props: PageProps<"/zespol/[slug]">)
           </Reveal>
 
           <Reveal delay={70}>
+            {/* The bio's own headings ("Czym się zajmuję") are h3, written in the
+                admin; this keeps the outline from jumping h1 → h3. */}
+            <h2 className="sr-only">{copy.bioHeading}</h2>
             {member.shortBio && (
               <p className="mb-[clamp(22px,2.4vw,34px)] max-w-[32em] text-pretty font-heading text-[clamp(19px,1.8vw,25px)] leading-[1.4] tracking-[-0.022em] font-light text-ink-900">
                 {member.shortBio}

@@ -17,6 +17,7 @@ export function TeamCard({
   sizes = "(max-width: 1023px) 100vw, 33vw",
   eager = false,
   className,
+  headingLevel = 3,
 }: {
   member: TeamCardData;
   delay?: number;
@@ -24,7 +25,10 @@ export function TeamCard({
   /** Load the photo at once — for cards in the first visible row, where it is the LCP. */
   eager?: boolean;
   className?: string;
+  /** h3 under a section heading; 2 on /zespol, where the cards sit right under the h1. */
+  headingLevel?: 2 | 3;
 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <Reveal as="article" delay={delay} className={cn("min-w-0", className)}>
       <Link
@@ -44,7 +48,7 @@ export function TeamCard({
             {member.role}
           </span>
 
-          <h3 className="font-heading text-heading text-ink-900">{member.name}</h3>
+          <Heading className="font-heading text-heading text-ink-900">{member.name}</Heading>
 
           <p className="mt-2.5 line-clamp-3 min-h-[3lh] text-meta text-ink-400">
             {member.shortBio}

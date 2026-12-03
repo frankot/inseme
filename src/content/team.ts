@@ -55,6 +55,7 @@ export const teamMemberPageDefaults = {
   eyebrow: "Zespół",
   breadcrumbHome: "Strona główna",
   breadcrumbTeam: "Zespół",
+  bioHeading: "Biografia",
   qualificationsLabel: "Kwalifikacje",
   licensesLabel: "Licencje i certyfikaty",
   licenseNumberPrefix: "nr",

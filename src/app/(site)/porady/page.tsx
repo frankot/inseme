@@ -45,6 +45,7 @@ export default async function ArtykulyPage() {
                   article={article}
                   delay={(i % 4) * 70}
                   sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                  headingLevel={2}
                 />
               ))}
             </div>

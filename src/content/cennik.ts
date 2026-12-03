@@ -187,7 +187,7 @@ export type CennikConsultation = {
 export const cennikPageDefaults = {
   metaTitle: "Prywatny ośrodek leczenia uzależnień — cennik | Insieme",
   metaDescription:
-    "Konsultacja z psychoterapeutą od 250 zł. 4 tygodnie terapii w Insieme pod Warszawą kosztują 18 000 zł: ok. 160 godzin terapii, nocleg, wyżywienie i całodobowa opieka.",
+    "Konsultacja z psychoterapeutą od 250 zł. 4 tygodnie terapii pod Warszawą kosztują 18 000 zł: ok. 160 godzin terapii, nocleg, wyżywienie i całodobowa opieka.",
   eyebrow: "Cennik",
   breadcrumbHome: "Strona główna",
   breadcrumbLabel: "Cennik",

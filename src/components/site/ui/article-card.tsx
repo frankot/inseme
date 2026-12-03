@@ -19,13 +19,17 @@ export function ArticleCard({
   delay = 0,
   sizes = "(max-width: 1023px) 100vw, 25vw",
   className,
+  headingLevel = 3,
 }: {
   article: ArticleCardData;
   delay?: number;
   sizes?: string;
   className?: string;
+  /** h3 under a section heading; 2 on /porady, where the cards sit right under the h1. */
+  headingLevel?: 2 | 3;
 }) {
   const date = formatArticleDate(article.publishedAt);
+  const Heading = headingLevel === 2 ? "h2" : "h3";
 
   return (
     <Reveal as="article" delay={delay} className={cn("min-w-0", className)}>
@@ -71,9 +75,9 @@ export function ArticleCard({
             </p>
           )}
 
-          <h3 className="font-heading text-[clamp(18px,1.5vw,22px)] leading-[1.28] tracking-[-0.025em] text-ink-900">
+          <Heading className="font-heading text-[clamp(18px,1.5vw,22px)] leading-[1.28] tracking-[-0.025em] text-ink-900">
             {article.title}
-          </h3>
+          </Heading>
 
           {article.excerpt && (
             <p className="mt-3 line-clamp-5 text-meta text-ink-400">{article.excerpt}</p>

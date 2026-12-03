@@ -50,6 +50,7 @@ export default async function ZespolPage() {
                 sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 25vw"
                 // The first row is on screen at load — at most four across.
                 eager={i < 4}
+                headingLevel={2}
               />
             ))}
           </div>

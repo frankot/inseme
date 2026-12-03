@@ -42,9 +42,10 @@ export function ProgramStageCard({
           </span>
           <span className="text-clay-600">{stage.cardMeta}</span>
         </p>
-        <h3 className="text-pretty font-heading text-[clamp(19px,1.6vw,23px)] leading-[1.25] tracking-[-0.025em] text-ink-900">
+        {/* h2: the overview sits right under the page's h1 (its only use). */}
+        <h2 className="text-pretty font-heading text-[clamp(19px,1.6vw,23px)] leading-[1.25] tracking-[-0.025em] text-ink-900">
           {stage.cardTitle}
-        </h3>
+        </h2>
         <p className="text-pretty text-meta text-ink-500">{stage.summary}</p>
         <Cta as="span" className="mt-auto pt-2">
           {linkLabel}
