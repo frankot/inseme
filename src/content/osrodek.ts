@@ -52,6 +52,12 @@ export type OsrodekPageContent = {
   amenitiesTitle: string;
   amenitiesLead: string;
   amenities: OsrodekAmenity[];
+  /** "Czy to ośrodek zamknięty?": the question as the heading, the answer beside it. */
+  closedEyebrow: string;
+  closedTitle: string;
+  /** The first paragraph is the answer; the rest explain it. */
+  closedLead: string[];
+  closedLink: { label: string; href: string };
   arrivalEyebrow: string;
   arrivalTitle: string;
   arrivalLead: string[];
@@ -210,6 +216,25 @@ export const osrodekPageDefaults: OsrodekPageContent = {
       ],
     },
   ],
+
+  /*
+   * The owner's answer (3.12.2026), and what the site already says about it:
+   * the NFZ article ("Czy odwyk na NFZ jest dobrowolny i „zamknięty”?"), the
+   * przymusowe leczenie article (art. 21 ust. 2; nobody held by force, after
+   * KCPU) and art. 23 ust. 1 ustawy o ochronie zdrowia psychicznego (Dz.U.
+   * 2022 poz. 2123), checked against the Sejm's consolidated text.
+   */
+  closedEyebrow: "Zasady pobytu",
+  closedTitle: "Czy to ośrodek zamknięty?",
+  closedLead: [
+    "Nie. Zamkniętych ośrodków leczenia uzależnień nie ma — także wśród publicznych. To ośrodki stacjonarne: pacjent przebywa w nich, bo wyraził na to zgodę, i w każdej chwili może się wypisać.",
+    "Tak stanowią przepisy: leczenie uzależnienia jest dobrowolne. Wyjątkiem jest zobowiązanie do leczenia przez sąd, ale i wtedy nikogo nie można przetrzymywać w placówce siłą.",
+    "Zamknięty może być tylko szpital psychiatryczny. Bez zgody przyjmuje on wyłącznie w sytuacjach opisanych w ustawie o ochronie zdrowia psychicznego: gdy ktoś z powodu choroby psychicznej bezpośrednio zagraża swojemu życiu albo życiu lub zdrowiu innych osób.",
+  ],
+  closedLink: {
+    label: "Czy można zmusić kogoś do leczenia",
+    href: "/porady/przymusowe-leczenie-alkoholika",
+  },
 
   arrivalEyebrow: "Przyjazd",
   arrivalTitle: "Przygotowanie do przyjazdu",

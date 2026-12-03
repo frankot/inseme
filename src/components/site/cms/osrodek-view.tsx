@@ -63,6 +63,7 @@ function copyFrom(page: CmsPage): OsrodekPageContent {
       alt: space.image.alt,
     })),
     ...(s.udogodnienia.data as Partial<OsrodekPageContent>),
+    ...(s.zamkniety.data as Partial<OsrodekPageContent>),
     ...(s.przyjazd.data as Partial<OsrodekPageContent>),
   };
 }
@@ -308,6 +309,23 @@ export async function OsrodekView({ page }: { page: CmsPage }) {
               </Reveal>
             ))}
           </div>
+        </Section>
+      </CmsSlot>
+
+      {/* One question people search for ("zamknięty ośrodek…"), answered on
+          the same warm ground as the amenities: the masthead alone, question
+          on the left, the answer opposite, a link to the court procedure. */}
+      <CmsSlot page={page} id="zamkniety">
+        <Section
+          id="czy-to-osrodek-zamkniety"
+          tone="tinted"
+          raised={false}
+          label={copy.closedEyebrow}
+          title={copy.closedTitle}
+          lead={<Paragraphs lines={copy.closedLead} />}
+          action={<Cta href={copy.closedLink.href}>{copy.closedLink.label}</Cta>}
+        >
+          {null}
         </Section>
       </CmsSlot>
 

@@ -97,6 +97,16 @@ export const osrodekPage = definePage({
       }),
     }),
     defineSection({
+      id: "zamkniety",
+      label: "Czy to ośrodek zamknięty?",
+      fields: f.group("Czy to ośrodek zamknięty?", {
+        closedEyebrow: text("Nadtytuł", 40),
+        closedTitle: text("Pytanie (nagłówek)"),
+        closedLead: paragraphs("Odpowiedź", 1, 4, "Pierwszy akapit to odpowiedź, kolejne ją wyjaśniają."),
+        closedLink: f.link("Link"),
+      }),
+    }),
+    defineSection({
       id: "przyjazd",
       label: "Przyjazd",
       fields: f.group("Przyjazd", {
@@ -152,6 +162,10 @@ export const osrodekPage = definePage({
       udogodnienia: {
         enabled: true,
         data: pick(copy, ["amenitiesEyebrow", "amenitiesTitle", "amenitiesLead", "amenities"]),
+      },
+      zamkniety: {
+        enabled: true,
+        data: pick(copy, ["closedEyebrow", "closedTitle", "closedLead", "closedLink"]),
       },
       przyjazd: {
         enabled: true,
