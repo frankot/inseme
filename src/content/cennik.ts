@@ -9,9 +9,12 @@
  *    18 000 zł for 4 weeks, ~160 h of therapy (≈112 zł/h), 9 000 zł zadatek,
  *    detox at a partner unit ~4 500 zł / 3 doby, Rodzina PLUS 1 000 zł. How
  *    the consultations split against the zadatek is not known, so the page
- *    never states the remainder as an amount. The ambulatory programme has no
- *    published price, so it reads „wycena osobno”. When the article's numbers
- *    change, change them here too.
+ *    never states the remainder as an amount. The ambulatory programme
+ *    („terapia ambulatoryjna”, Insieme's name for terapia podstawowa) costs
+ *    ok. 1 700–2 200 zł a month depending on the number of individual
+ *    sessions — the owner's figure, given on Dec 5, 2026 in her edit of the
+ *    „Co po wyjściu z ośrodka?” article. When the article's numbers change,
+ *    change them here too.
  *
  *    The consultations come from the client (Nov 25 and 27, 2026), not from
  *    the article: the consultation for relatives 250 zł for one person and
@@ -310,9 +313,10 @@ export const cennikPageDefaults = {
       body: "Rozszerzone wsparcie dla bliskich. Jedna konsultacja z terapeutą dla rodziny jest już w cenie pobytu.",
     },
     {
-      title: "Program ambulatoryjny po pobycie",
-      noAmount: "wycena osobno",
-      body: "Kolejny etap leczenia, zwykle 10–12 miesięcy: cotygodniowa terapia grupowa i co najmniej dwie sesje indywidualne w miesiącu.",
+      title: "Terapia ambulatoryjna po pobycie",
+      amount: "ok. 1 700–2 200 zł",
+      amountUnit: "miesięcznie",
+      body: "Program dalszego zdrowienia po pobycie, czyli terapia podstawowa, którą w Insieme prowadzimy jako terapię ambulatoryjną. Zwykle 10–12 miesięcy: cotygodniowa terapia grupowa i co najmniej dwie sesje indywidualne w miesiącu. Cena zależy od liczby konsultacji indywidualnych.",
     },
     {
       title: "Przedłużenie pobytu",
