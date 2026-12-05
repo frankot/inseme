@@ -7,7 +7,7 @@
  *   npm run seed:article:koszt                # src/content/artykul-ile-kosztuje-odwyk.ts
  *   npm run seed:article:zwolnienie           # src/content/artykul-zwolnienie-na-odwyk.ts
  *   npm run seed:article:po-osrodku           # src/content/artykul-co-po-wyjsciu-z-osrodka.ts
- *   npm run seed:article:swieta               # src/content/artykul-swieta-z-osoba-ktora-pije.ts
+ *   npm run seed:article:swieta               # src/content/artykul-swieta-z-osoba-uzalezniona.ts
  *   npm run seed:article:pomoc -- --reset     # overwrite edits made in the panel
  *
  * Kept apart from `seed:articles`, which re-upserts every example article: this
@@ -24,7 +24,7 @@ import { coPoWyjsciuArticleSeed } from "../src/content/artykul-co-po-wyjsciu-z-o
 import { kosztOdwykuArticleSeed } from "../src/content/artykul-ile-kosztuje-odwyk";
 import { jakPomocArticleSeed } from "../src/content/artykul-jak-pomoc";
 import { jakPrzekonacArticleSeed } from "../src/content/artykul-jak-przekonac";
-import { swietaArticleSeed } from "../src/content/artykul-swieta-z-osoba-ktora-pije";
+import { swietaArticleSeed } from "../src/content/artykul-swieta-z-osoba-uzalezniona";
 import { wszywkaArticleSeed } from "../src/content/artykul-wszywka";
 import { zwolnienieNaOdwykArticleSeed } from "../src/content/artykul-zwolnienie-na-odwyk";
 import type { Block } from "../src/lib/blocks";
