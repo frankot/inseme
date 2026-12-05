@@ -513,6 +513,11 @@
     letter-spacing: -0.025em;
     line-height: 1.18;
   }
+  /* Headings carry ids (lib/heading-anchors.ts): a jump stops below the sticky nav. */
+  & h2,
+  & h3 {
+    scroll-margin-top: calc(var(--nav-h-sticky) + 16px);
+  }
   & h2 {
     font-size: clamp(21px, 1.9vw, 26px);
   }

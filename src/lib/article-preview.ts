@@ -1,4 +1,5 @@
 import type { Block } from "@/lib/blocks";
+import { createHeadingIds } from "@/lib/heading-anchors";
 
 /**
  * A taste of an article for the homepage: its opening paragraphs, and a short
@@ -14,6 +15,12 @@ export type ArticlePreview = {
   opening: string[];
   /** Plain-text points — the article's headings, or failing that its steps. */
   points: string[];
+  /**
+   * Beside each point, the id its heading carries on the article page (see
+   * `lib/heading-anchors.ts`), when it is a rich-text heading; otherwise
+   * undefined. Lets the article's outline link to its sections.
+   */
+  pointIds: (string | undefined)[];
 };
 
 /** Roughly five lines at the rich-text size, before the text fades out. */
@@ -31,14 +38,16 @@ export function getArticlePreview(blocks: Block[]): ArticlePreview {
   const opening: string[] = [];
   let openingLength = 0;
 
-  const headings: string[] = [];
+  const headings: { text: string; id?: string }[] = [];
   const items: string[] = [];
+  // Same order and rules as the anchors BlockRenderer puts on rich-text headings.
+  const idFor = createHeadingIds();
 
   for (const block of blocks) {
     switch (block.type) {
       case "richtext":
       case "image_text": {
-        if (block.type === "image_text" && block.heading) headings.push(block.heading);
+        if (block.type === "image_text" && block.heading) headings.push({ text: block.heading });
 
         // Paragraphs inside lists and quotes are not the text's opening.
         const prose = block.html.replace(BLOCK_LEVEL_WRAPPERS, "");
@@ -50,7 +59,10 @@ export function getArticlePreview(blocks: Block[]): ArticlePreview {
           openingLength += length;
         }
 
-        for (const [, inner] of block.html.matchAll(HEADING)) headings.push(toText(inner));
+        for (const [, inner] of block.html.matchAll(HEADING)) {
+          const text = toText(inner);
+          headings.push(block.type === "richtext" ? { text, id: idFor(text) } : { text });
+        }
         for (const [, inner] of block.html.matchAll(LIST_ITEM)) items.push(toText(inner));
         break;
       }
@@ -58,11 +70,11 @@ export function getArticlePreview(blocks: Block[]): ArticlePreview {
         items.push(...block.steps.map((step) => step.title));
         break;
       case "card_list":
-        if (block.heading) headings.push(block.heading);
+        if (block.heading) headings.push({ text: block.heading });
         items.push(...block.cards.map((card) => card.title));
         break;
       case "faq_embed":
-        if (block.heading) headings.push(block.heading);
+        if (block.heading) headings.push({ text: block.heading });
         break;
       case "cta":
       case "callback_form":
@@ -71,10 +83,15 @@ export function getArticlePreview(blocks: Block[]): ArticlePreview {
   }
 
   // Three headings make an outline; fewer and the steps or bullets say more.
-  const source = headings.length >= 3 ? headings : items.length > 0 ? items : headings;
-  const points = source.filter(Boolean).slice(0, POINTS_MAX).map(clip);
+  const source: { text: string; id?: string }[] =
+    headings.length >= 3 ? headings : items.length > 0 ? items.map((text) => ({ text })) : headings;
+  const picked = source.filter((point) => Boolean(point.text)).slice(0, POINTS_MAX);
 
-  return { opening, points };
+  return {
+    opening,
+    points: picked.map((point) => clip(point.text)),
+    pointIds: picked.map((point) => point.id),
+  };
 }
 
 /** Minutes to read, at ~200 words a minute — about right for Polish prose. */

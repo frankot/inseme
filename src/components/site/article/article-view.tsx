@@ -43,7 +43,7 @@ export function ArticleView({
 }) {
   const date = formatArticleDate(article.publishedAt);
   const minutes = getReadingMinutes(article.body);
-  const { points } = getArticlePreview(article.body);
+  const { points, pointIds } = getArticlePreview(article.body);
 
   return (
     <SubpageLayout intro={false}>
@@ -203,9 +203,19 @@ export function ArticleView({
                       <span className="shrink-0 pt-[3px] text-eyebrow tabular-nums tracking-[0.18em] text-clay-400">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="font-heading text-[clamp(15.5px,1.1vw,17px)] leading-[1.35] tracking-[-0.02em] text-ink-900">
-                        {point}
-                      </span>
+                      {/* A heading point jumps to its section (ids: lib/heading-anchors.ts). */}
+                      {pointIds[i] ? (
+                        <a
+                          href={`#${pointIds[i]}`}
+                          className="font-heading text-[clamp(15.5px,1.1vw,17px)] leading-[1.35] tracking-[-0.02em] text-ink-900 transition-colors hover:text-sage-600"
+                        >
+                          {point}
+                        </a>
+                      ) : (
+                        <span className="font-heading text-[clamp(15.5px,1.1vw,17px)] leading-[1.35] tracking-[-0.02em] text-ink-900">
+                          {point}
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ol>

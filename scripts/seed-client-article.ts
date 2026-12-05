@@ -58,12 +58,19 @@ async function main() {
     throw new Error(`Podaj artykuł: ${Object.keys(SEEDS).join(", ")}`);
   }
   const existing = await db.query.articles.findFirst({
-    columns: { id: true },
+    columns: { id: true, status: true },
     where: eq(articles.slug, seed.slug),
   });
   if (existing && !reset) {
     console.log(`✓ „${seed.title}” już istnieje — pomijam. Użyj --reset, żeby nadpisać.`);
     return;
+  }
+  // A reset writes status "draft": on a live article that would unpublish it
+  // and skip the site refresh the panel does. Live text is edited in the panel.
+  if (existing?.status === "published") {
+    throw new Error(
+      `„${seed.title}” jest opublikowany — zmiany wprowadź w /admin/articles („Opublikuj zmiany”), nie przez --reset.`,
+    );
   }
 
   const body: Block[] = seed.sections.map((section) => {

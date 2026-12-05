@@ -22,6 +22,13 @@
  *    the consultation for relatives on /cennik; the court procedure
  *    (/porady/przymusowe-leczenie-alkoholika);
  *  - a closing phone box, worded like the other articles'.
+ * Added on Dec 5 at the user's request, the only new wording: a short answer
+ * before her introduction (bold lead, what can be decided, 112 with a jump
+ * to the emergency section), drawn from her own sections. Her list of six
+ * questions at the top was removed the same day: the page's „W tym tekście”
+ * outline beside the text lists and links the sections. The „#kiedy-…” id
+ * comes from lib/heading-anchors.ts at render time — rename that heading and
+ * the link has to follow.
  *
  * Checked against sources already verified for the earlier draft (Dec 4,
  * 2026), listed under the article:
@@ -109,14 +116,7 @@ export const swietaArticleSeed: ArticleSeed = {
     {
       kind: "text",
       html: `
-        <ul>
-          <li>Jak spędzać święta z osobą, która pije i nie chce się leczyć?</li>
-          <li>Jak postawić granice osobie uzależnionej od alkoholu?</li>
-          <li>Jak chronić dzieci przed skutkami picia bliskiej osoby?</li>
-          <li>Jak wykorzystać święta, aby zmotywować osobę uzależnioną do podjęcia leczenia?</li>
-          <li>Jak wspierać zdrowienie bliskiej osoby podczas pierwszych świąt po terapii?</li>
-          <li>Jak zadbać o siebie, gdy bliska osoba nie chce się leczyć?</li>
-        </ul>
+        <p><strong>Jeżeli bliska osoba pije i nie leczy się, nawet najlepiej zaplanowane święta zwykle nie rozwiążą problemu. Nie zmieni tego ani zakaz alkoholu przy stole, ani pilnowanie jej kieliszka.</strong> Można natomiast zdecydować, w czym nie chce się już uczestniczyć: porozmawiać o leczeniu jeszcze przed świętami, postawić jasne granice i zapewnić dzieciom spokojne, bezpieczne miejsce. W razie przemocy albo objawów zatrucia alkoholem trzeba dzwonić pod <a href="tel:112">112</a> (<a href="#kiedy-konieczna-jest-natychmiastowa-interwencja">kiedy reagować natychmiast</a>).</p>
         <p>Święta Bożego Narodzenia to czas, z którym wiążą się oczekiwania dotyczące bliskości, spokoju i wspólnego spędzania czasu. Przygotowaniom do nich zazwyczaj towarzyszą radość, ekscytacja i przyjemność związana z pielęgnowaniem rodzinnych tradycji, a wspólne chwile sprzyjają budowaniu poczucia bezpieczeństwa, przynależności i wzajemnej bliskości.</p>
         <p>W rodzinach, w których obecny jest problem uzależnienia od alkoholu, perspektywa świąt często budzi jednak zupełnie inne emocje – napięcie, niepokój, lęk, złość, bezradność czy poczucie osamotnienia. Nadzieja na to, że tym razem będzie inaczej, przeplata się z obawą przed kolejnym rozczarowaniem. Zamiast radości pojawia się wzmożona czujność i potrzeba kontrolowania sytuacji. Już na etapie przygotowań pojawiają się pytania: czy tym razem uda się uniknąć awantury? Czy bliska osoba dotrzyma obietnicy, że nie będzie piła? Czy dzieci kolejny raz będą świadkami nieprzyjemnych sytuacji? Nierzadko największą ulgę przynosi po prostu zakończenie świąt.</p>
         <p>Warto jednak zastanowić się, o czym świadczy sama konieczność zadawania sobie takich pytań. Czy rzeczywiście problemem jest organizacja świąt, czy raczej sposób, w jaki funkcjonuje cała rodzina w związku z uzależnieniem jednej z bliskich osób?</p>

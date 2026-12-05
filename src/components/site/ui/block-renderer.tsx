@@ -11,6 +11,7 @@ import type {
   ImageTextBlock,
   StepListBlock,
 } from "@/lib/blocks";
+import { createHeadingAnchors } from "@/lib/heading-anchors";
 import { getPublishedFaq, type FaqEntry } from "@/lib/queries/faq";
 import { getMediaByIds } from "@/lib/queries/media";
 import type { MediaSummary } from "@/lib/media-types";
@@ -39,6 +40,8 @@ export async function BlockRenderer({ blocks }: { blocks: Block[] }) {
     Promise.all(faqCategories.map((category) => getPublishedFaq(category || undefined))),
   ]);
   const faqByCategory = new Map(faqCategories.map((category, i) => [category, faqGroups[i]]));
+  // Section headings get ids, unique across the page, so text can link to them.
+  const withAnchors = createHeadingAnchors();
 
   return (
     <div className="flex flex-col gap-[clamp(36px,4.4vw,68px)]">
@@ -50,7 +53,7 @@ export async function BlockRenderer({ blocks }: { blocks: Block[] }) {
                 {/* Sanitised on write by `sanitizeBlocks` in the save action. */}
                 <div
                   className="rich-text max-w-[38em]"
-                  dangerouslySetInnerHTML={{ __html: block.html }}
+                  dangerouslySetInnerHTML={{ __html: withAnchors(block.html) }}
                 />
               </Reveal>
             );
