@@ -51,15 +51,24 @@
  * the centre's doctor issues the sick note for the stay at no extra charge;
  * the stay lasts 4 weeks.
  *
- * Before publishing:
- *  1. Lawyer (plan: T+P): the code C question above; whether art. 92 KP pay
- *     covers art. 6 ust. 2 stays (we say yes — rp.pl 17.06.2011 agrees);
- *     poz. 1046; the JDG/zlecenie answer.
- *  2. Ask the centre: does its doctor put code C on alcohol patients' notes,
+ * Legal review: Kancelaria Prawna 5M Legal, comments dated 02.12.2026
+ * („20261202_komentarze do artykulu.docx”). Every recommended wording was
+ * applied as given (Dec 4, 2026), with a dash or two set as „–”. Three more
+ * lines were brought in line with the same comments: the meta description
+ * („możesz dostać L4”, not „należy się”), „Co do zasady bez twojej zgody…”
+ * in the body (as in the FAQ answer) and „Co do zasady chroni przed
+ * wypowiedzeniem” on the sick-leave card. The firm asked for „Z praktyki
+ * ośrodka” to be filled in; with no therapist text yet, the placeholder was
+ * removed so the article could go live. Published with the contribution note
+ * „Artykuł sporządzony przy udziale Kancelarii Prawnej 5M Legal”.
+ *
+ * Still open:
+ *  1. Ask the centre: does its doctor put code C on alcohol patients' notes,
  *     and which address appears as „adres miejsca udzielania świadczeń”?
  *     If the answer changes anything, adjust „Kod C” and „Co widzi pracodawca”.
- *  3. The „Z praktyki ośrodka” placeholder is replaced by the therapist's own
- *     words, and a reviewer is set in /admin/articles.
+ *  2. „Z praktyki ośrodka”: 3–5 sentences from a therapist (how worry about
+ *     work delays the decision, how patients arrange the absence), added in
+ *     the panel and published with „Opublikuj zmiany”.
  */
 import type { ArticleSeed } from "./article-seed";
 
@@ -82,12 +91,13 @@ const ext = (href: string, label: string) => `<a href="${href}" target="_blank">
 export const zwolnienieNaOdwykArticleSeed: ArticleSeed = {
   slug: "zwolnienie-lekarskie-na-odwyk",
   categories: ["prawo", "leczenie"],
+  contributionNote: "Artykuł sporządzony przy udziale Kancelarii Prawnej 5M Legal",
   title: "Odwyk a praca: zwolnienie lekarskie, kod na L4, czy pracodawca się dowie",
   excerpt:
-    "Pobyt w ośrodku leczenia uzależnień prawo traktuje jak chorobę, więc należy ci się zwolnienie lekarskie. Wyjaśniamy, co z niego widzi pracodawca, co oznacza kod C i jak chronią cię przepisy.",
+    "Pobyt w odpowiedniej placówce stacjonarnej w celu leczenia uzależnienia od alkoholu lub narkotyków może być na mocy prawa traktowany na równi z niezdolnością do pracy z powodu choroby. Wyjaśniamy, kiedy przysługuje L4, jakie informacje widzi pracodawca, co oznacza kod C i jak chronią cię przepisy.",
   metaTitle: "Zwolnienie lekarskie na odwyk: czy pracodawca się dowie?",
   metaDescription:
-    "Na czas odwyku należy się L4. Pracodawca nie zobaczy diagnozy, ale widzi m.in. kod C, adres lekarza i twój adres pobytu. Przepisy, stan na listopad 2026.",
+    "Na czas odwyku w ośrodku stacjonarnym możesz dostać L4. Pracodawca nie zobaczy diagnozy, ale widzi m.in. kod C, adres lekarza i twój adres pobytu.",
   sources: [
     {
       title: "Ustawa z 25 czerwca 1999 r. o świadczeniach pieniężnych z ubezpieczenia społecznego w razie choroby i macierzyństwa (Dz.U. 2026 poz. 854)",
@@ -112,31 +122,31 @@ export const zwolnienieNaOdwykArticleSeed: ArticleSeed = {
     {
       kind: "text",
       html: `
-        <p><strong>Na czas leczenia w ośrodku stacjonarnym należy ci się zwolnienie lekarskie, bo prawo traktuje pobyt na terapii uzależnienia tak samo jak chorobę.</strong> Pracodawca nie zobaczy na L4 rozpoznania, bo kod choroby do niego nie trafia. Widzi natomiast daty, ewentualny kod literowy (np. C), nazwisko lekarza z adresem, pod którym przyjmuje, i adres, pod którym przebywasz w czasie zwolnienia. Z tych danych czasem da się czegoś domyślić, ale pytać o diagnozę pracodawcy nie wolno.</p>
+        <p><strong>Na czas leczenia w ośrodku stacjonarnym możesz otrzymać zwolnienie lekarskie, ponieważ w określonych przypadkach prawo traktuje pobyt na terapii uzależnienia na równi z niezdolnością do pracy z powodu choroby.</strong> Pracodawca nie zobaczy na L4 rozpoznania, bo kod choroby do niego nie trafia. Widzi natomiast daty, ewentualny kod literowy (np. C), nazwisko lekarza z adresem, pod którym przyjmuje, i adres, pod którym przebywasz w czasie zwolnienia. Z tych danych czasem da się czegoś domyślić, ale żądać od ciebie podania diagnozy pracodawcy nie wolno.</p>
         <p><strong>W skrócie:</strong></p>
         <ul>
-          <li>Pobyt w stacjonarnym ośrodku leczenia uzależnienia od alkoholu albo narkotyków ustawa traktuje na równi z chorobą. Dostajesz zwolnienie i co do zasady 80% wynagrodzenia.</li>
+          <li>Pobyt w stacjonarnym ośrodku leczenia uzależnienia od alkoholu albo narkotyków, prowadzonym przez podmiot leczniczy, ustawa traktuje na równi z chorobą. Dostajesz zwolnienie i co do zasady 80% wynagrodzenia, jeśli masz za sobą co najmniej 30 dni nieprzerwanego ubezpieczenia chorobowego.</li>
           <li>Pracodawca nie widzi kodu choroby. Widzi okres zwolnienia, kod literowy, dane lekarza z adresem placówki i twój adres pobytu.</li>
           <li>Kod C oznacza niezdolność do pracy spowodowaną nadużyciem alkoholu: za pierwsze 5 dni nie dostajesz pieniędzy. Nie możesz poprosić lekarza, żeby go pominął. Kod nie dotyczy narkotyków, leków ani hazardu.</li>
-          <li>W czasie zwolnienia pracodawca nie może wypowiedzieć ci umowy o pracę.</li>
+          <li>W czasie zwolnienia pracodawca co do zasady nie może wypowiedzieć ci umowy o pracę, ale umowa na czas określony kończy się w ustalonym terminie.</li>
         </ul>
         <p>Stan prawny na 21 listopada 2026 r. Jeśli przepisy się zmienią, zaktualizujemy ten tekst.</p>
 
         <h2>Czy na odwyk dostanę zwolnienie lekarskie?</h2>
-        <p>Tak, jeśli leczysz się w ośrodku stacjonarnym. Ustawa zasiłkowa traktuje „na równi z niezdolnością do pracy z powodu choroby” pobyt w stacjonarnym zakładzie lecznictwa odwykowego w celu leczenia uzależnienia od alkoholu oraz pobyt w szpitalu albo całodobowym zakładzie leczniczym w celu leczenia uzależnienia od narkotyków lub leków psychotropowych (${ext(ZASILKOWA, "art. 6 ust. 2 pkt 2 ustawy zasiłkowej")}). Masz więc takie same prawa jak przy każdym innym L4. Leczenia uzależnienia od hazardu ten przepis nie wymienia. Wtedy lekarz wystawia zwolnienie na zwykłych zasadach, jeśli stwierdzi niezdolność do pracy.</p>
+        <p>Tak, jeśli leczysz się w ośrodku stacjonarnym prowadzonym przez podmiot leczniczy. Ustawa zasiłkowa traktuje „na równi z niezdolnością do pracy z powodu choroby” niemożność wykonywania pracy z powodu pobytu w stacjonarnym zakładzie lecznictwa odwykowego w celu leczenia uzależnienia od alkoholu oraz pobytu w szpitalu albo innym zakładzie leczniczym udzielającym stacjonarnych i całodobowych świadczeń zdrowotnych w celu leczenia uzależnienia od środków odurzających lub substancji psychotropowych (${ext(ZASILKOWA, "art. 6 ust. 2 pkt 2 lit. a i b ustawy zasiłkowej")}). Masz więc takie same prawa jak przy każdym innym L4, również ten sam warunek: pieniądze za czas zwolnienia przysługują po 30 dniach nieprzerwanego ubezpieczenia chorobowego (art. 4 ust. 1 pkt 1 ustawy zasiłkowej, art. 92 § 3 pkt 2 Kodeksu pracy). Leczenia uzależnienia od hazardu ten przepis nie wymienia. Wtedy lekarz wystawia zwolnienie na zwykłych zasadach, jeśli stwierdzi niezdolność do pracy.</p>
         <p>Zwolnienie wystawia lekarz po bezpośrednim badaniu (art. 55 ust. 4). Może to być lekarz prywatnego ośrodka, bo L4 nie zależy od tego, czy leczysz się na NFZ. W Insieme zwolnienie lekarskie na czas pobytu wystawia lekarz, bez dodatkowej opłaty.</p>
         <p>Inaczej jest przy terapii ambulatoryjnej, czyli spotkaniach w poradni, między którymi chodzisz do pracy. Tam zwolnienie nie należy się z samego faktu leczenia. Lekarz wystawia je tylko wtedy, gdy stwierdzi niezdolność do pracy. Jak wybrać formę leczenia i ile się na nie czeka, opisujemy w tekście <a href="/porady/odwyk-na-nfz">o odwyku na NFZ</a>.</p>
 
         <h2>Ile zapłacą mi za czas odwyku?</h2>
-        <p>Co do zasady 80% wynagrodzenia. Przez pierwsze 33 dni zwolnień w roku kalendarzowym płaci pracodawca jako wynagrodzenie chorobowe. Od roku następującego po tym, w którym kończysz 50 lat, jest to 14 dni. Potem dostajesz zasiłek chorobowy, również w wysokości 80% (${ext(KP, "art. 92 Kodeksu pracy")}, art. 11 ustawy zasiłkowej). Za część płaconą przez pracodawcę jego wewnętrzne przepisy mogą przewidywać więcej.</p>
+        <p>Co do zasady 80% wynagrodzenia. Jeśli pracujesz na umowie o pracę, przez pierwsze 33 dni zwolnień w roku kalendarzowym płaci pracodawca jako wynagrodzenie chorobowe. Od roku następującego po tym, w którym kończysz 50 lat, jest to 14 dni. Potem dostajesz zasiłek chorobowy, również w wysokości 80% (${ext(KP, "art. 92 Kodeksu pracy")}, art. 11 ustawy zasiłkowej). Za część płaconą przez pracodawcę jego wewnętrzne przepisy mogą przewidywać więcej.</p>
         <p>Zasiłek przysługuje najdłużej przez 182 dni (art. 8), a pobyt w ośrodku trwa zwykle kilka tygodni. W Insieme są to 4 tygodnie, więc limit nie stanowi tu problemu.</p>
         <p>Wyjątkiem jest kod C. Jeśli lekarz go wpisze, za pierwsze 5 dni zwolnienia nie dostaniesz ani wynagrodzenia chorobowego, ani zasiłku (art. 16 ustawy zasiłkowej, art. 92 § 3 Kodeksu pracy). Za kolejne dni pieniądze przysługują normalnie.</p>
 
         <h2>Co pracodawca widzi na zwolnieniu?</h2>
         <p>Lekarz wysyła e-ZLA do ZUS, a ZUS udostępnia je pracodawcy najpóźniej następnego dnia (art. 58 ust. 1). Pracodawca dostaje wszystkie dane z zaświadczenia oprócz jednej rzeczy, numeru statystycznego choroby, czyli kodu rozpoznania. ZUS potwierdza to wprost: „E-ZLA dla płatnika składek nie zawiera numeru statystycznego choroby” (${ext(ZUS_FAQ, "ZUS, pytania o e-ZLA")}).</p>
-        <p>Pracodawca widzi więc (art. 55 ust. 3 ustawy zasiłkowej):</p>
+        <p>Pracodawca widzi więc (art. 55 ust. 3 w zw. z art. 58 ust. 1 ustawy zasiłkowej):</p>
         <ul>
-          <li>okres zwolnienia;</li>
+          <li>okres zwolnienia, a jeśli leczysz się w szpitalu – także okres pobytu w szpitalu;</li>
           <li>kod literowy, jeśli lekarz go wpisał (A, B, C, D albo E);</li>
           <li>wskazanie „chory powinien leżeć” albo „chory może chodzić”;</li>
           <li>imię i nazwisko lekarza, numer jego prawa wykonywania zawodu i adres miejsca, w którym przyjmuje;</li>
@@ -149,15 +159,15 @@ export const zwolnienieNaOdwykArticleSeed: ArticleSeed = {
         <p><strong>Nie możesz poprosić, żeby lekarz go pominął.</strong> Na pisemny wniosek pacjenta lekarz nie wpisuje tylko kodów B (ciąża) i D (gruźlica) (art. 57 ust. 2). ZUS określa wypełnienie pola z kodem C jako obowiązkowe.</p>
         <p><strong>Czy kod C trafi na zwolnienie na czas terapii w ośrodku?</strong> Przepisy nie rozstrzygają tego wprost. Pobyt w stacjonarnym zakładzie lecznictwa odwykowego ustawa wymienia osobno, jako sytuację traktowaną na równi z chorobą, a kod C opisuje niezdolność do pracy „spowodowaną nadużyciem alkoholu”. Ocenę w konkretnym przypadku przepisy zostawiają lekarzowi. Jeśli to dla ciebie ważne, zapytaj go przed wystawieniem zwolnienia, jaki kod wpisze.</p>
         <p>Dane ZUS pokazują, że kod C nie pojawia się na każdym zwolnieniu związanym z alkoholem. W 2025 r. wystawiono 10 tys. zaświadczeń z kodem C, czyli 0,04% wszystkich, łącznie na 99,6 tys. dni. W tym samym roku pobyty w szpitalu z powodu zaburzeń spowodowanych alkoholem trwały łącznie ponad 370 tys. dni, a u mężczyzn dały więcej dni zwolnień szpitalnych niż jakakolwiek inna przyczyna (${ext(ZUS_RAPORT, "ZUS, Absencja chorobowa w 2025 r.")}). Nie jesteś więc jedyną osobą w takiej sytuacji.</p>
-        <p><strong>Narkotyki, leki i hazard nie mają swojego kodu.</strong> Kod C dotyczy wyłącznie alkoholu, a pozostałe kody oznaczają ciążę, gruźlicę, inne choroby zakaźne i ponowną niezdolność do pracy z tej samej przyczyny. Zwolnienie na czas leczenia innego uzależnienia wygląda więc dla pracodawcy jak każde inne, poza adresami, o których mowa wyżej.</p>
+        <p><strong>Narkotyki, leki i hazard nie mają swojego kodu.</strong> Kod C dotyczy wyłącznie alkoholu, a pozostałe kody oznaczają ciążę, gruźlicę, chorobę zakaźną o okresie wylęgania dłuższym niż 14 dni lub inną chorobę, której objawy ujawniają się po ponad 14 dniach, oraz ponowną niezdolność do pracy z powodu tej samej choroby po przerwie nie dłuższej niż 60 dni. Zwolnienie na czas leczenia innego uzależnienia wygląda więc dla pracodawcy jak każde inne, poza adresami, o których mowa wyżej.</p>
 
         <h2>Czy muszę powiedzieć pracodawcy, dlaczego mnie nie ma?</h2>
-        <p>Musisz zgłosić nieobecność i jej przewidywany czas, najpóźniej drugiego dnia (${ext(USPRAWIEDLIWIANIE, "§ 2 rozporządzenia w sprawie usprawiedliwiania nieobecności")}). Wystarczy, że powiesz, że jesteś na zwolnieniu lekarskim i do kiedy. Jeśli z góry wiesz o terminie przyjęcia do ośrodka, uprzedź o nieobecności wcześniej.</p>
-        <p>Nie musisz mówić, na co chorujesz. Kodeks pracy nie pozwala pracodawcy żądać danych o zdrowiu, a może je przetwarzać tylko wtedy, gdy przekażesz je z własnej inicjatywy (art. 22¹b § 1). Lekarz i inne osoby wykonujące zawód medyczny muszą zachować w tajemnicy informacje o twoim zdrowiu (${ext(PRAWA_PACJENTA, "art. 13–14 ustawy o prawach pacjenta")}, ${ext(ZAWOD_LEKARZA, "art. 40 ustawy o zawodach lekarza")}). Bez twojej zgody nie potwierdzą pracodawcy, że się u nich leczysz.</p>
+        <p>Musisz zgłosić nieobecność i jej przewidywany czas niezwłocznie, najpóźniej drugiego dnia (${ext(USPRAWIEDLIWIANIE, "§ 2 ust. 2 rozporządzenia w sprawie usprawiedliwiania nieobecności")}). Wystarczy, że powiesz, że jesteś na zwolnieniu lekarskim i do kiedy. Jeśli z góry wiesz o terminie przyjęcia do ośrodka, masz obowiązek uprzedzić o nieobecności wcześniej (§ 2 ust. 1 rozporządzenia).</p>
+        <p>Nie musisz mówić, na co chorujesz. Kodeks pracy nie pozwala pracodawcy żądać danych o zdrowiu (art. 22¹ § 1 i § 3), a na podstawie twojej zgody może je przetwarzać tylko wtedy, gdy przekażesz je z własnej inicjatywy (art. 22¹b § 1). Lekarz i inne osoby wykonujące zawód medyczny muszą zachować w tajemnicy informacje o twoim zdrowiu (${ext(PRAWA_PACJENTA, "art. 13–14 ustawy o prawach pacjenta")}, ${ext(ZAWOD_LEKARZA, "art. 40 ustawy o zawodach lekarza")}). Co do zasady bez twojej zgody nie potwierdzą pracodawcy, że się u nich leczysz.</p>
 
         <h2>Czy mogą mnie zwolnić z pracy, bo idę na odwyk?</h2>
         <p>W czasie zwolnienia lekarskiego pracodawca nie może wypowiedzieć ci umowy o pracę (art. 41 Kodeksu pracy). Rozwiązać ją bez wypowiedzenia z powodu długiej choroby może dopiero po długim czasie. Jeśli pracujesz u niego krócej niż 6 miesięcy, musi to być ponad 3 miesiące nieobecności. Przy dłuższym stażu musi minąć cały okres wynagrodzenia i zasiłku oraz pierwsze 3 miesiące świadczenia rehabilitacyjnego (art. 53 § 1). Kilkutygodniowy pobyt w ośrodku jest daleko od tych granic.</p>
-        <p>Ta ochrona dotyczy wypowiedzenia. Nie chroni przed rozwiązaniem umowy bez wypowiedzenia z winy pracownika, np. za ciężkie naruszenie obowiązków (art. 52 § 1).</p>
+        <p>Ta ochrona dotyczy wypowiedzenia. Nie chroni przed rozwiązaniem umowy bez wypowiedzenia z winy pracownika, np. za ciężkie naruszenie podstawowych obowiązków (art. 52 § 1 pkt 1), nie przedłuża umowy na czas określony, która kończy się w ustalonym terminie (art. 30 § 1 pkt 4), i nie obowiązuje w razie upadłości lub likwidacji pracodawcy (art. 41¹ § 1).</p>
 
         <h2>Po powrocie: badania kontrolne</h2>
         <p>Jeśli zwolnienie trwało dłużej niż 30 dni, przed powrotem do pracy czekają cię kontrolne badania lekarskie u lekarza medycyny pracy (art. 229 § 2 Kodeksu pracy). Pracodawca dostaje z nich orzeczenie, czy możesz wykonywać pracę na swoim stanowisku. Lekarza medycyny pracy obowiązuje tajemnica lekarska tak samo jak każdego innego lekarza.</p>
@@ -173,12 +183,12 @@ export const zwolnienieNaOdwykArticleSeed: ArticleSeed = {
         {
           title: "Zwolnienie lekarskie",
           description:
-            "Co do zasady 80% wynagrodzenia, przy kodzie C bez pieniędzy za pierwsze 5 dni. Chroni przed wypowiedzeniem. Pracodawca widzi okres, kod literowy, dane lekarza i twój adres pobytu, ale nie rozpoznanie.",
+            "Co do zasady 80% wynagrodzenia, przy kodzie C bez pieniędzy za pierwsze 5 dni. Co do zasady chroni przed wypowiedzeniem. Pracodawca widzi okres, kod literowy, dane lekarza i twój adres pobytu, ale nie rozpoznanie.",
         },
         {
           title: "Urlop wypoczynkowy",
           description:
-            "Pełne wynagrodzenie i żadnych danych o zdrowiu po stronie pracodawcy. Wykorzystujesz jednak dni urlopu, a kilkutygodniowy pobyt może pochłonąć większość rocznej puli.",
+            "Pełne wynagrodzenie, ochrona przed wypowiedzeniem i żadnych danych o zdrowiu po stronie pracodawcy, o ile ośrodek nie wystawi ci w tym czasie zwolnienia – wtedy pracodawca je otrzyma, a niewykorzystaną część urlopu dostaniesz później. Wykorzystujesz jednak dni urlopu, a kilkutygodniowy pobyt może pochłonąć większość rocznej puli.",
         },
         {
           title: "Urlop bezpłatny",
@@ -190,13 +200,10 @@ export const zwolnienieNaOdwykArticleSeed: ArticleSeed = {
     {
       kind: "text",
       html: `
-        <p>Leczenie nie musi czekać na dobry moment w pracy. Najczęściej najprościej jest wziąć zwolnienie, bo po to ono jest. Jeśli zastanawiasz się, ile kosztuje sama terapia, przeczytaj, <a href="/porady/ile-kosztuje-odwyk">ile kosztuje odwyk prywatnie</a>.</p>
+        <p>Leczenie nie musi czekać na dobry moment w pracy. Zwolnienie lekarskie jest przewidziane właśnie na czas leczenia, a o jego wystawieniu decyduje lekarz. Jeśli zastanawiasz się, ile kosztuje sama terapia, przeczytaj, <a href="/porady/ile-kosztuje-odwyk">ile kosztuje odwyk prywatnie</a>.</p>
 
         <h2>Kiedy natychmiast szukać pomocy</h2>
         <p>Nagłe odstawienie alkoholu po długim, codziennym piciu, np. w ostatnich dniach przed przyjęciem do ośrodka, wymaga pilnej pomocy lekarza. Mogą wtedy wystąpić drgawki albo majaczenie alkoholowe. Przy drgawkach albo utracie przytomności dzwoń pod <a href="tel:112">112</a>. Więcej o tym, <a href="/detoks-i-kwalifikacja">kiedy potrzebny jest detoks</a>.</p>
-
-        <h2>Z praktyki ośrodka</h2>
-        <p>[DO UZUPEŁNIENIA PRZEZ TERAPEUTĘ PRZED PUBLIKACJĄ: 3–5 zdań własnymi słowami. Jak często obawa o pracę i o to, co powie szef, odkłada decyzję o leczeniu, i jak pacjenci w praktyce załatwiają nieobecność.]</p>
       `,
     },
     {
@@ -211,7 +218,7 @@ export const zwolnienieNaOdwykArticleSeed: ArticleSeed = {
         {
           title: "Zgłoś nieobecność w pracy",
           description:
-            "Najpóźniej drugiego dnia nieobecności poinformuj pracodawcę, że jesteś na zwolnieniu lekarskim i do kiedy. Nie musisz podawać rozpoznania.",
+            "Niezwłocznie, najpóźniej drugiego dnia nieobecności, poinformuj pracodawcę, że jesteś na zwolnieniu lekarskim i do kiedy, a jeśli znasz termin przyjęcia do ośrodka – uprzedź go wcześniej. Nie musisz podawać rozpoznania.",
         },
         {
           title: "Podaj prawdziwy adres pobytu",
@@ -236,11 +243,11 @@ export const zwolnienieNaOdwykArticleSeed: ArticleSeed = {
         <h3>Czy w czasie odwyku mogę pracować zdalnie, żeby nikt się nie dowiedział?</h3>
         <p>Nie, jeśli jesteś na zwolnieniu. Praca zarobkowa w czasie L4 oznacza utratę pieniędzy za cały okres zwolnienia. Wyjątkiem są tylko pojedyncze czynności wymuszone istotnymi okolicznościami, a polecenie pracodawcy taką okolicznością nie jest (${ext(ZASILKOWA, "art. 17 ustawy zasiłkowej")} w brzmieniu od 13 kwietnia 2026 r., ${ext(ZUS_ZMIANY, "wyjaśnienie ZUS")}). W ośrodku stacjonarnym terapia i tak wypełnia większość dnia.</p>
         <h3>Czy ośrodek może potwierdzić pracodawcy, że się w nim leczę?</h3>
-        <p>Nie bez twojej zgody. Informacje o pacjencie i jego zdrowiu są objęte tajemnicą, a wyjątki dotyczą m.in. zgody pacjenta, zagrożenia życia albo przepisów szczególnych (art. 14 ustawy o prawach pacjenta).</p>
+        <p>Co do zasady nie bez twojej zgody. Informacje o pacjencie i jego zdrowiu są objęte tajemnicą, a wyjątki dotyczą m.in. zgody pacjenta, niebezpieczeństwa dla życia lub zdrowia pacjenta lub innych osób albo przepisów szczególnych (art. 14 ust. 2 ustawy o prawach pacjenta).</p>
         <h3>Czy pracodawca dowie się o leczeniu nakazanym przez sąd?</h3>
         <p>Może. Jeśli sąd zobowiązał kogoś do leczenia odwykowego i ustanowił nadzór kuratora, kurator w razie potrzeby współdziała z pracodawcą (${ext(TRZEZWOSC, "art. 31 ust. 6 ustawy o wychowaniu w trzeźwości")}). Przy leczeniu podjętym z własnej woli żaden przepis nie przewiduje zawiadamiania pracodawcy. Jak wygląda procedura sądowa, opisujemy w tekście o <a href="/porady/przymusowe-leczenie-alkoholika">przymusowym leczeniu</a>.</p>
         <h3>Prowadzę firmę albo pracuję na zleceniu. Czy dostanę zasiłek?</h3>
-        <p>Tak, jeśli opłacasz dobrowolne ubezpieczenie chorobowe i trwa ono bez przerwy co najmniej 90 dni (art. 4 ust. 1 ustawy zasiłkowej). Kod C działa tak samo: za pierwsze 5 dni zasiłku nie ma.</p>
+        <p>Tak, jeśli opłacasz dobrowolne ubezpieczenie chorobowe i trwa ono bez przerwy co najmniej 90 dni (art. 4 ust. 1 pkt 2 ustawy zasiłkowej). Jeśli prowadzisz firmę i w dniu powstania prawa do zasiłku masz zaległości składkowe przekraczające 1% minimalnego wynagrodzenia, zasiłek dostaniesz dopiero po spłacie całego zadłużenia, a jeśli nie spłacisz go w ciągu 6 miesięcy, prawo do zasiłku się przedawni (art. 2a ust. 1 i 2 ustawy zasiłkowej). Kod C działa tak samo: za pierwsze 5 dni zasiłku nie ma.</p>
       `,
     },
     {

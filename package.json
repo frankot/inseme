@@ -24,6 +24,7 @@
     "seed:article:koszt": "tsx scripts/seed-client-article.ts koszt",
     "seed:article:zwolnienie": "tsx scripts/seed-client-article.ts zwolnienie",
     "seed:article:po-osrodku": "tsx scripts/seed-client-article.ts po-osrodku",
+    "seed:article:swieta": "tsx scripts/seed-client-article.ts swieta",
     "redirects:generate": "tsx scripts/generate-redirect-map.ts",
     "redirects:check": "tsx scripts/check-redirects.ts",
     "brand:build": "tsx scripts/build-brand.ts",

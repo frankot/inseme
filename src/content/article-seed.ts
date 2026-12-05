@@ -16,6 +16,8 @@ export type ArticleSeed = {
   sources?: { title: string; url: string }[];
   /** At least one is needed to publish; see `lib/article-categories.ts`. */
   categories?: ArticleCategory[];
+  /** Credit for an outside party, e.g. a law firm; counts as the review at publishing. */
+  contributionNote?: string;
   sections: (
     | { kind: "text"; html: string }
     | { kind: "steps"; heading: string; steps: { title: string; description: string }[] }
