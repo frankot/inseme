@@ -54,6 +54,7 @@ export function CallbackForm({
   headingLevel = 2,
   collapsed = false,
   toggleLabel = CALLBACK_DEFAULTS.toggle,
+  submitLabel = CALLBACK_DEFAULTS.submit,
   className,
 }: {
   placement: string;
@@ -64,6 +65,8 @@ export function CallbackForm({
   headingLevel?: 2 | 3;
   collapsed?: boolean;
   toggleLabel?: string;
+  /** The button's words — „Zapisz się” where the request is a sign-up. */
+  submitLabel?: string;
   className?: string;
 }) {
   const contact = useSiteContact();
@@ -259,7 +262,7 @@ export function CallbackForm({
             dark ? "bg-bone text-ink-900 hover:bg-mist" : "bg-ink-900 text-bone hover:bg-ink-700",
           )}
         >
-          <span>{form.formState.isSubmitting ? "Wysyłanie…" : CALLBACK_DEFAULTS.submit}</span>
+          <span>{form.formState.isSubmitting ? "Wysyłanie…" : submitLabel}</span>
           <span aria-hidden>→</span>
         </button>
         <a

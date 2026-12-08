@@ -1,0 +1,573 @@
+/**
+ * Every offer, with its price, in one place: /cennik shows each as a short
+ * card and /cennik/<slug> gives each its own page (Dec 8, 2026, at the user's
+ * request: a simple price list, details one click away).
+ *
+ * Where the text comes from:
+ *  - stationary programme, the two consultations, the psychiatric
+ *    consultation, detox, Rodzina PLUS, extending the stay, medicines, the
+ *    deposit: the wording that was live on /cennik (client-approved prices:
+ *    the cost article, Nov 11, and the client's consultation offer, Nov 25
+ *    and 27, 2026);
+ *  - outpatient therapy: the owner's price (Dec 5, 2026), the length unified
+ *    to 10–12 months, the user's answer that people treated elsewhere can
+ *    join after a qualifying conversation, and the owner's own wording from
+ *    the „Co po wyjściu z ośrodka?” article;
+ *  - the day ward: the client's text (Dec 8, 2026), the start „w lutym 2027”
+ *    with the date depending on sign-ups, first come first served, a free
+ *    qualifying conversation, 10 000 zł, every weekend, in Magdalenka (the
+ *    user's answers). Its closing slogan was left out (art. 14: informing,
+ *    not advertising); „Profesjonalny zespół” became „Kto prowadzi program”;
+ *  - detox and the qualifying consultation: the live /detoks-i-kwalifikacja
+ *    page and the old payment block. The psychiatric consultation is still
+ *    booked only after a phone call, as the client asked.
+ *
+ * The anchors (`anchor`) are the ids the old one-page /cennik used, so links
+ * like /cennik#konsultacja-dla-bliskich still land on the right card.
+ */
+
+export type OfferLink = { label: string; href: string };
+
+/** One tariff line: what, the amount on the right, one sentence under it. */
+export type PriceItem = {
+  title: string;
+  amount?: string;
+  amountUnit?: string;
+  /** Instead of an amount, e.g. „pacjent wykupuje sam”. */
+  noAmount?: string;
+  body: string;
+  link?: OfferLink;
+};
+
+export type OfferSection =
+  | { kind: "text"; id?: string; title: string; paragraphs: string[]; links?: OfferLink[] }
+  | { kind: "points"; id?: string; title: string; lead?: string; items: { title: string; body: string }[] }
+  | { kind: "prices"; id?: string; title: string; lead?: string; items: PriceItem[]; note?: string }
+  | {
+      kind: "table";
+      id?: string;
+      title: string;
+      lead?: string;
+      columns: [string, string];
+      rows: { label: string; values: [string, string] }[];
+      note?: string;
+    };
+
+export type OfferGroup = "leczenie" | "konsultacje" | "inne";
+
+export type Offer = {
+  slug: string;
+  group: OfferGroup;
+  /** The old /cennik anchor, kept on the card. */
+  anchor: string;
+  /** On the card and in the breadcrumb. */
+  name: string;
+  /** A short note over the card, e.g. the start date of a new programme. */
+  badge?: string;
+  price: { amount: string; unit?: string; note?: string };
+  /** One line on the /cennik card. */
+  short: string;
+  metaTitle: string;
+  metaDescription: string;
+  /** The page's h1. */
+  title: string;
+  lead: string;
+  facts: { label: string; value: string }[];
+  includesTitle: string;
+  includes: string[];
+  includesNote?: string;
+  sections: OfferSection[];
+  booking: {
+    title: string;
+    body: string;
+    /** The callback form's placement: how the inbox tells requests apart. */
+    placement: string;
+    formHeading?: string;
+    formText?: string;
+    /** The form button, when „Poproś o telefon” is the wrong word. */
+    submitLabel?: string;
+  };
+  related: string[];
+};
+
+const MAGDALENKA = "ośrodek Insieme, Świerkowa 13, Magdalenka pod Warszawą";
+
+export const OFFERS: readonly Offer[] = [
+  {
+    slug: "program-stacjonarny",
+    group: "leczenie",
+    anchor: "terapia",
+    name: "Program stacjonarny",
+    price: {
+      amount: "18 000 zł",
+      unit: "za 4 tygodnie (28 dni)",
+      note: "Około 112 zł za godzinę terapii, razem z noclegiem, wyżywieniem i opieką zespołu przez całą dobę.",
+    },
+    short: "Ok. 160 godzin terapii, nocleg, wyżywienie i opieka zespołu przez całą dobę.",
+    metaTitle: "Program stacjonarny: 28 dni terapii, 18 000 zł | Insieme",
+    metaDescription:
+      "28 dni terapii uzależnień w ośrodku pod Warszawą za 18 000 zł: ok. 160 godzin terapii, nocleg, wyżywienie i opieka zespołu przez całą dobę.",
+    title: "Program stacjonarny: 28 dni terapii w ośrodku pod Warszawą",
+    lead: "Cztery tygodnie intensywnej terapii uzależnienia w Magdalence pod Warszawą, z noclegiem, wyżywieniem i opieką zespołu przez całą dobę. Po pobycie leczenie można kontynuować w terapii ambulatoryjnej.",
+    facts: [
+      { label: "Czas trwania", value: "28 dni" },
+      { label: "Terapia", value: "ok. 160 godzin" },
+      { label: "Miejsce", value: MAGDALENKA },
+      { label: "Skierowanie", value: "nie jest potrzebne" },
+    ],
+    includesTitle: "W cenie pobytu",
+    includes: [
+      "ok. 160 godzin terapii: grupa, psychoedukacja i warsztaty od poniedziałku do soboty, w niedzielę w mniejszym wymiarze",
+      "terapeuta prowadzący i co najmniej jedna 50-minutowa sesja indywidualna w tygodniu, a w razie potrzeby sesje interwencyjne",
+      "konsultacje u lekarza psychiatry w trakcie pobytu, gdy są potrzebne",
+      "całodobowa opieka zespołu terapeutycznego",
+      "zakwaterowanie przez 4 tygodnie i pełne wyżywienie",
+      "konsultacja z terapeutą dla rodziny lub bliskich",
+      "zwolnienie lekarskie, zaświadczenie o leczeniu i pisemne podsumowanie terapii z zaleceniami",
+      "sauna, siłownia, ogród i leśne otoczenie",
+    ],
+    includesNote:
+      "Pokoje są najczęściej trzyosobowe i przestronne. To świadomy wybór: wspólne mieszkanie jest częścią terapii i daje uczestnikom wzajemne wsparcie. Dlatego cena wynika z programu, a nie ze standardu pokoju.",
+    sections: [
+      {
+        kind: "prices",
+        id: "przed-przyjeciem",
+        title: "Przed przyjęciem",
+        lead: "Nie każdy przechodzi przez wszystkie kroki. Kolejność ustalamy w pierwszej rozmowie.",
+        items: [
+          {
+            title: "Rozmowa telefoniczna",
+            noAmount: "bezpłatnie",
+            body: "Opowiemy, jak przebiega program, podamy najbliższy wolny termin i powiemy, czy przed przyjęciem potrzebne są dodatkowe kroki.",
+          },
+          {
+            title: "Konsultacja kwalifikacyjna u psychiatry",
+            amount: "450 zł",
+            body: "Lekarz ocenia, czy program jest dla pacjenta odpowiedni i czy przed przyjęciem potrzebny jest detoks. Jeśli pobyt zacznie się w ciągu 14 dni od konsultacji, 450 zł wliczamy w jego cenę.",
+            link: { label: "Więcej o konsultacji", href: "/cennik/konsultacja-psychiatryczna" },
+          },
+          {
+            title: "Detoks, jeśli jest potrzebny",
+            amount: "ok. 4 500 zł",
+            amountUnit: "za 3 doby",
+            body: "Krok opcjonalny, przed programem. Nie prowadzimy go w Insieme: pomagamy go zorganizować we współpracującej placówce, która ustala jego zakres i koszt.",
+            link: { label: "Więcej o detoksie", href: "/cennik/detoks" },
+          },
+          {
+            title: "Zadatek",
+            amount: "9 000 zł",
+            amountUnit: "połowa ceny",
+            body: "Rezerwuje termin przyjęcia. Pozostałą kwotę rozliczamy zgodnie z ustaleniami przed rozpoczęciem terapii.",
+          },
+        ],
+        note: "W ośrodku prywatnym szybki termin przyjęcia jest często najważniejszą różnicą wobec kilkutygodniowego czekania na NFZ. Zadatek zabezpiecza ten termin dla konkretnego pacjenta, a gdy terapia się zaczyna, jest po prostu częścią ceny. Zasady zwrotu, także gdy pobyt kończy się wcześniej, przedstawiamy przed rezerwacją.",
+      },
+      {
+        kind: "table",
+        title: "Miesiąc w ośrodku a miesiąc terapii w gabinecie",
+        lead: "W prywatnym gabinecie jedna sesja z psychoterapeutą uzależnień kosztuje zwykle 250–300 zł. Przy jednym spotkaniu w tygodniu to około 4 godziny terapii w miesiącu.",
+        columns: ["Gabinet, raz w tygodniu", "Insieme, 4 tygodnie"],
+        rows: [
+          { label: "Godziny terapii", values: ["ok. 4", "ok. 160"] },
+          { label: "Koszt miesiąca", values: ["ok. 1–1,2 tys. zł", "18 000 zł"] },
+          { label: "Godzina terapii", values: ["250–300 zł", "ok. 112 zł"] },
+          { label: "Nocleg i wyżywienie", values: ["—", "w cenie"] },
+          { label: "Terapeuci poza sesjami", values: ["—", "przez całą dobę"] },
+        ],
+        note: "To nie znaczy, że terapia w gabinecie jest gorsza. To inna intensywność, dobrana do innej sytuacji, a po pobycie w ośrodku zwykle następny krok.",
+      },
+      {
+        kind: "points",
+        title: "Za co płacisz",
+        lead: "Część ceny to sam pobyt: miesiąc zakwaterowania z pełnym wyżywieniem. Drugą częścią jest praca zespołu, w dużej mierze niewidoczna dla pacjenta, choć to od niej zależy jakość terapii.",
+        items: [
+          {
+            title: "Zespół przez całą dobę",
+            body: "Terapeuci są w ośrodku także poza zajęciami: przy posiłkach, w czasie wolnym i wieczorem. Gdy dzieje się coś trudnego, mogą od razu zareagować, bez czekania na kolejne zajęcia.",
+          },
+          {
+            title: "Terapeuta prowadzący",
+            body: "Jedna osoba odpowiada za cały proces pacjenta: zbiera obserwacje zespołu, wyznacza cele, sprawdza postępy i zmienia plan, gdy trzeba. Ta praca trwa także między sesjami.",
+          },
+          {
+            title: "Kwalifikacje i superwizja",
+            body: "Terapię prowadzą specjaliści psychoterapii uzależnień i instruktorzy terapii uzależnień z certyfikatem albo w trakcie szkolenia. Zespół regularnie omawia każdego pacjenta, a zewnętrzny superwizor sprawdza, czy terapia idzie we właściwym kierunku.",
+          },
+          {
+            title: "Kameralna grupa",
+            body: "W małej grupie każdy pacjent dostaje więcej uwagi. Koszt pracy zespołu rozkłada się wtedy na mniej osób, co widać w cenie.",
+          },
+        ],
+      },
+      {
+        kind: "prices",
+        id: "rodzina-plus",
+        title: "Rozszerzenie dla rodziny",
+        items: [
+          {
+            title: "Rodzina PLUS",
+            amount: "1 000 zł",
+            body: "Rozszerzone wsparcie dla bliskich osoby, która jest w programie. Jedna konsultacja z terapeutą dla rodziny jest już w cenie pobytu.",
+          },
+        ],
+      },
+      {
+        kind: "prices",
+        title: "Co jest płatne osobno",
+        items: [
+          {
+            title: "Przedłużenie pobytu",
+            noAmount: "koszt podajemy wcześniej",
+            body: "Jeśli przebieg terapii wskaże, że warto zostać dłużej, decydujemy o tym wspólnie z pacjentem.",
+          },
+          {
+            title: "Leki",
+            noAmount: "pacjent wykupuje sam",
+            body: "Leki zalecone przez psychiatrę i świadczenia medyczne spoza programu.",
+          },
+        ],
+      },
+      {
+        kind: "text",
+        id: "po-pobycie",
+        title: "Po pobycie",
+        paragraphs: [
+          "28 dni w ośrodku to pierwszy, intensywny etap leczenia. Jego naturalną kontynuacją jest terapia ambulatoryjna: spotkania w grupie raz w tygodniu i sesje indywidualne, zwykle przez 10–12 miesięcy.",
+        ],
+        links: [
+          { label: "Terapia ambulatoryjna", href: "/cennik/terapia-ambulatoryjna" },
+          { label: "Jak wygląda program terapii", href: "/program" },
+        ],
+      },
+    ],
+    booking: {
+      title: "Zanim podejmiesz decyzję, poznasz wszystkie koszty.",
+      body: "W pierwszej rozmowie opowiemy, jak przebiega program, podamy najbliższy wolny termin przyjęcia albo konsultacji i powiemy, czy przed przyjęciem potrzebne są dodatkowe kroki, na przykład detoks. Nie potrzebujesz skierowania, a gdy jest wolne miejsce, przyjęcie bywa możliwe nawet następnego dnia.",
+      placement: "cennik-program-stacjonarny",
+    },
+    related: ["terapia-ambulatoryjna", "oddzial-dzienny", "konsultacja-wstepna"],
+  },
+  {
+    slug: "oddzial-dzienny",
+    group: "leczenie",
+    anchor: "oddzial-dzienny",
+    name: "Oddział dzienny (weekendowy)",
+    badge: "Start: luty 2027",
+    price: { amount: "10 000 zł", unit: "za cały program (3 miesiące)" },
+    short: "Trzymiesięczny program terapii ze spotkaniami w soboty i niedziele. Rusza w lutym 2027 r.",
+    metaTitle: "Oddział dzienny terapii uzależnień w weekendy | Insieme",
+    metaDescription:
+      "Prywatny oddział dzienny terapii uzależnień pod Warszawą: 3 miesiące, spotkania w soboty i niedziele, 10 000 zł. Start w lutym 2027 r., zapisy trwają.",
+    title: "Prywatny oddział dzienny terapii uzależnień",
+    lead: "Trzymiesięczny program terapeutyczny ze spotkaniami w soboty i niedziele. Tworzymy przestrzeń do profesjonalnej pomocy osobom zmagającym się z uzależnieniem, także tym, którym trudno pogodzić terapię z pracą lub innymi obowiązkami w ciągu tygodnia.",
+    facts: [
+      { label: "Czas trwania", value: "3 miesiące" },
+      { label: "Spotkania", value: "w każdy weekend, w soboty i niedziele" },
+      { label: "Miejsce", value: MAGDALENKA },
+      { label: "Start", value: "luty 2027 r." },
+      { label: "Kwalifikacja", value: "bezpłatna rozmowa kwalifikacyjna" },
+    ],
+    includesTitle: "Co obejmuje program",
+    includes: [
+      "psychoterapia grupowa: regularna praca nad mechanizmami uzależnienia, emocjami, relacjami, motywacją do zmiany i zapobieganiem nawrotom",
+      "psychoedukacja: wiedza o mechanizmach uzależnienia, głodzie substancji i zachowań nałogowych, rozpoznawaniu sytuacji ryzyka, regulacji emocji oraz strategiach wspierających zdrowienie",
+      "sesja psychoterapii indywidualnej: możliwość przyjrzenia się osobistej sytuacji, doświadczeniom i potrzebom terapeutycznym",
+      "konsultacja psychiatryczna w razie wskazań klinicznych: ocena stanu psychicznego i ustalenie dalszych zaleceń",
+    ],
+    includesNote:
+      "Program opiera się przede wszystkim na psychoterapii grupowej, psychoedukacji i indywidualnym podejściu do potrzeb pacjentów. Celem psychoedukacji jest lepsze rozumienie własnych trudności i rozwijanie umiejętności potrzebnych do utrzymania zmiany.",
+    sections: [
+      {
+        kind: "text",
+        id: "start-i-zapisy",
+        title: "Start programu i zapisy",
+        paragraphs: [
+          "Program rusza w lutym 2027 r. Dokładny termin rozpoczęcia zależy od liczby zgłoszeń.",
+          "Liczy się kolejność zgłoszeń, a warunkiem przyjęcia jest kwalifikacja: bezpłatna rozmowa kwalifikacyjna. Godziny spotkań podamy przy zapisie.",
+        ],
+      },
+      {
+        kind: "text",
+        title: "Kto prowadzi program",
+        paragraphs: [
+          "Opiekę nad pacjentami sprawuje zespół psychoterapeutów oraz specjalistów psychoterapii uzależnień. W razie wskazań proces terapeutyczny może zostać uzupełniony konsultacją psychiatryczną.",
+          "Łączymy pracę terapeutyczną z rzetelną wiedzą o uzależnieniu, pomagając pacjentom lepiej rozumieć siebie, rozpoznawać destrukcyjne schematy i rozwijać zdrowsze sposoby radzenia sobie z trudnościami.",
+        ],
+      },
+      {
+        kind: "text",
+        title: "Dlaczego trzy miesiące?",
+        paragraphs: [
+          "Trzymiesięczny program zapewnia określone ramy czasowe i możliwość regularnej, skoncentrowanej pracy nad uzależnieniem oraz jego konsekwencjami. Psychoterapia grupowa, psychoedukacja i indywidualne podejście pozwalają rozwijać samoświadomość, wzmacniać motywację i przygotowywać się do dalszego procesu zdrowienia.",
+        ],
+      },
+      {
+        kind: "text",
+        title: "Weekendowa forma terapii",
+        paragraphs: [
+          "Spotkania odbywają się w soboty i niedziele, co umożliwia udział w programie osobom, którym trudno pogodzić terapię z pracą lub innymi obowiązkami w ciągu tygodnia.",
+        ],
+        links: [{ label: "Program stacjonarny: 28 dni w ośrodku", href: "/cennik/program-stacjonarny" }],
+      },
+    ],
+    booking: {
+      title: "Zapisz się na listę",
+      body: "Osoby zainteresowane programem zapraszamy do kontaktu w celu uzyskania informacji o terminach, zasadach kwalifikacji i warunkach uczestnictwa. Zostaw numer telefonu: oddzwonimy i umówimy bezpłatną rozmowę kwalifikacyjną. O miejscu na liście decyduje kolejność zgłoszeń.",
+      placement: "oddzial-dzienny",
+      formHeading: "Zapis na oddział dzienny",
+      formText: "Podaj numer i porę, o której możemy zadzwonić.",
+      submitLabel: "Zapisz się",
+    },
+    related: ["program-stacjonarny", "terapia-ambulatoryjna", "konsultacja-wstepna"],
+  },
+  {
+    slug: "terapia-ambulatoryjna",
+    group: "leczenie",
+    anchor: "po-pobycie",
+    name: "Terapia ambulatoryjna",
+    price: { amount: "1 700–2 200 zł", unit: "miesięcznie" },
+    short: "Program dalszego zdrowienia: grupa raz w tygodniu i co najmniej dwie sesje indywidualne w miesiącu.",
+    metaTitle: "Terapia ambulatoryjna uzależnień po ośrodku: cena | Insieme",
+    metaDescription:
+      "Terapia ambulatoryjna po pobycie w ośrodku: grupa raz w tygodniu i co najmniej dwie sesje indywidualne w miesiącu, 1 700–2 200 zł miesięcznie.",
+    title: "Terapia ambulatoryjna: program dalszego zdrowienia",
+    lead: "Po pobycie w ośrodku leczenie trwa dalej. Terapia ambulatoryjna to w Insieme program dalszego zdrowienia, czyli terapia podstawowa: spotkania w grupie raz w tygodniu i sesje indywidualne, zwykle przez 10–12 miesięcy.",
+    facts: [
+      { label: "Czas trwania", value: "zwykle 10–12 miesięcy" },
+      { label: "Grupa", value: "raz w tygodniu" },
+      { label: "Sesje indywidualne", value: "co najmniej dwie w miesiącu" },
+      { label: "Dla kogo", value: "po pobycie w Insieme albo w innym ośrodku, po rozmowie kwalifikacyjnej" },
+    ],
+    includesTitle: "Program obejmuje",
+    includes: [
+      "cotygodniową terapię grupową",
+      "co najmniej dwie sesje indywidualne w miesiącu",
+      "pracę nad sytuacjami ryzyka i zapobieganiem złamaniu abstynencji",
+    ],
+    includesNote: "Cena zależy od liczby konsultacji indywidualnych.",
+    sections: [
+      {
+        kind: "text",
+        title: "Dla kogo",
+        paragraphs: [
+          "Dla osób po pobycie w Insieme, a także po leczeniu stacjonarnym w innym ośrodku. O przyjęciu decyduje rozmowa kwalifikacyjna.",
+          "W wielu poradniach ten etap nazywa się terapią pogłębioną. W Insieme to terapia podstawowa, prowadzona jako terapia ambulatoryjna.",
+        ],
+      },
+      {
+        kind: "text",
+        title: "Co daje kontynuacja terapii",
+        paragraphs: [
+          "Kontynuacja terapii po zakończeniu pobytu w ośrodku pozwala rozwijać i utrwalać umiejętności zdobyte podczas leczenia stacjonarnego. Spotkania grupowe dają możliwość wymiany doświadczeń z osobami będącymi na podobnym etapie zdrowienia oraz bieżącego omawiania trudności pojawiających się w codziennym życiu.",
+          "Regularny kontakt z terapeutą pomaga odpowiednio wcześnie rozpoznawać sygnały ostrzegawcze i podejmować działania, które pozwalają zapobiec złamaniu abstynencji.",
+        ],
+        links: [
+          { label: "Program stacjonarny", href: "/cennik/program-stacjonarny" },
+          { label: "Jak wygląda program terapii", href: "/program" },
+        ],
+      },
+    ],
+    booking: {
+      title: "Chcesz kontynuować terapię?",
+      body: "Zadzwoń albo zostaw numer. Opowiemy o programie i umówimy rozmowę kwalifikacyjną.",
+      placement: "cennik-terapia-ambulatoryjna",
+    },
+    related: ["program-stacjonarny", "oddzial-dzienny", "konsultacja-wstepna"],
+  },
+  {
+    slug: "konsultacja-wstepna",
+    group: "konsultacje",
+    anchor: "konsultacja-wstepna",
+    name: "Konsultacja wstępna",
+    price: { amount: "250 zł", unit: "z psychoterapeutą, na miejscu albo online" },
+    short: "Gdy widzisz u siebie problem i nie wiesz, czy potrzebujesz leczenia w ośrodku.",
+    metaTitle: "Konsultacja z psychoterapeutą uzależnień: 250 zł | Insieme",
+    metaDescription:
+      "Konsultacja wstępna z psychoterapeutą uzależnień w Insieme: 250 zł, na miejscu pod Warszawą albo online. Dowiesz się, jakiej pomocy potrzebujesz.",
+    title: "Konsultacja wstępna z psychoterapeutą uzależnień",
+    lead: "Dla osoby, która widzi u siebie problem z alkoholem, narkotykami, lekami albo innym nałogiem i nie wie, jakiej pomocy potrzebuje.",
+    facts: [
+      { label: "Z kim", value: "psychoterapeuta" },
+      { label: "Forma", value: "na miejscu albo online" },
+      { label: "Termin", value: "zwykle w tym albo w przyszłym tygodniu" },
+      { label: "Płatność", value: "przelewem albo na miejscu" },
+    ],
+    includesTitle: "Na konsultacji",
+    includes: [
+      "psychoterapeuta wstępnie rozpoznaje problem",
+      "wskazuje, jaka forma leczenia będzie odpowiednia",
+      "wychodzisz z zestawem zaleceń, co zrobić dalej",
+    ],
+    includesNote:
+      "Nie zobowiązuje do leczenia w Insieme. Jeśli w ciągu 14 dni od konsultacji zaczniesz u nas pobyt, wliczamy 250 zł w jego cenę.",
+    sections: [
+      {
+        kind: "text",
+        title: "Co dalej po konsultacji",
+        paragraphs: [
+          "Jeśli zalecana jest terapia w ośrodku, kolejnym krokiem jest konsultacja kwalifikacyjna u psychiatry. Możesz też wybrać inną formę pomocy, na przykład oddział dzienny w weekendy albo terapię ambulatoryjną.",
+        ],
+        links: [
+          { label: "Program stacjonarny", href: "/cennik/program-stacjonarny" },
+          { label: "Oddział dzienny", href: "/cennik/oddzial-dzienny" },
+        ],
+      },
+    ],
+    booking: {
+      title: "Umówimy konsultację",
+      body: "Zostaw numer i wybierz porę. Oddzwonimy i ustalimy termin, na miejscu albo online.",
+      placement: "cennik-konsultacja-wstepna",
+    },
+    related: ["konsultacja-dla-bliskich", "program-stacjonarny", "oddzial-dzienny"],
+  },
+  {
+    slug: "konsultacja-dla-bliskich",
+    group: "konsultacje",
+    anchor: "konsultacja-dla-bliskich",
+    name: "Konsultacja dla bliskich",
+    price: { amount: "250 zł", unit: "300 zł dla dwóch osób" },
+    short: "Gdy nie wiesz, jak pomóc bliskiej osobie, także jeśli ona nie chce się leczyć.",
+    metaTitle: "Konsultacja dla bliskich osoby uzależnionej: 250 zł | Insieme",
+    metaDescription:
+      "Konsultacja z psychoterapeutą dla rodziny i bliskich osoby uzależnionej: 250 zł, 300 zł dla dwóch osób, na miejscu albo online. Także gdy nie chce się leczyć.",
+    title: "Konsultacja dla bliskich osoby uzależnionej",
+    lead: "Dla rodziny i bliskich osoby uzależnionej: gdy nie wiecie, jak reagować na jej zachowanie, jak z nią rozmawiać albo jak poradzić sobie z narastającym kryzysem.",
+    facts: [
+      { label: "Z kim", value: "psychoterapeuta" },
+      { label: "Forma", value: "na miejscu albo online" },
+      { label: "Dla kogo", value: "jedna albo dwie osoby" },
+      { label: "Termin", value: "zwykle w tym albo w przyszłym tygodniu" },
+    ],
+    includesTitle: "Na konsultacji",
+    includes: [
+      "zrozumienie, jak działa uzależnienie",
+      "przyjrzenie się temu, jak reagujecie dotąd",
+      "przygotowanie rozmowy o leczeniu",
+      "plan dalszych kroków, który uwzględnia też wasze bezpieczeństwo",
+    ],
+    includesNote:
+      "Możesz przyjść, nawet jeśli bliska osoba nie chce się leczyć. Do własnej konsultacji nie potrzebujesz jej zgody.",
+    sections: [
+      {
+        kind: "text",
+        title: "Gdy bliska osoba zacznie leczenie",
+        paragraphs: [
+          "Jeśli bliska osoba rozpocznie pobyt w Insieme, jedna konsultacja z terapeutą dla rodziny jest już w cenie pobytu. Szersze wsparcie dla bliskich daje pakiet Rodzina PLUS.",
+        ],
+        links: [
+          { label: "Rodzina PLUS", href: "/cennik/program-stacjonarny#rodzina-plus" },
+          { label: "Pomoc dla rodziny", href: "/dla-rodziny" },
+          { label: "Jak pomóc osobie uzależnionej", href: "/porady/jak-pomoc-osobie-uzaleznionej" },
+        ],
+      },
+    ],
+    booking: {
+      title: "Umówimy konsultację",
+      body: "Zostaw numer i wybierz porę. Oddzwonimy i ustalimy termin, na miejscu albo online.",
+      placement: "cennik-konsultacja-dla-bliskich",
+    },
+    related: ["konsultacja-wstepna", "program-stacjonarny", "oddzial-dzienny"],
+  },
+  {
+    slug: "konsultacja-psychiatryczna",
+    group: "inne",
+    anchor: "konsultacja-psychiatryczna",
+    name: "Konsultacja u psychiatry",
+    price: { amount: "450 zł", unit: "kwalifikacja do programu stacjonarnego" },
+    short: "Lekarz ocenia, czy program jest dla pacjenta odpowiedni. Umawiamy ją po rozmowie telefonicznej.",
+    metaTitle: "Konsultacja psychiatryczna przed odwykiem: 450 zł | Insieme",
+    metaDescription:
+      "Konsultacja kwalifikacyjna u lekarza psychiatry przed leczeniem w ośrodku: 450 zł. Lekarz ocenia, czy program jest odpowiedni i czy potrzebny jest detoks.",
+    title: "Konsultacja kwalifikacyjna u psychiatry",
+    lead: "Lekarz psychiatra ocenia, czy program stacjonarny jest dla pacjenta odpowiedni i czy przed przyjęciem potrzebne są inne kroki, na przykład detoks.",
+    facts: [
+      { label: "Z kim", value: "lekarz psychiatra" },
+      { label: "Kiedy", value: "przed przyjęciem do ośrodka" },
+      { label: "Jak umówić", value: "po rozmowie telefonicznej" },
+    ],
+    includesTitle: "Na konsultacji",
+    includes: [
+      "ocena stanu zdrowia i ryzyka powikłań odstawienia",
+      "decyzja, czy potrzebny jest detoks, czy można od razu zacząć terapię",
+      "kwalifikacja do programu stacjonarnego",
+    ],
+    includesNote: "Jeśli pobyt zacznie się w ciągu 14 dni od konsultacji, 450 zł wliczamy w jego cenę.",
+    sections: [
+      {
+        kind: "text",
+        title: "Najpierw rozmowa telefoniczna",
+        paragraphs: [
+          "Konsultację u psychiatry umawiamy po rozmowie telefonicznej: najpierw ustalamy, czy i kiedy jest potrzebna. Rozmowa jest bezpłatna i nie zobowiązuje do rozpoczęcia terapii.",
+        ],
+        links: [
+          { label: "Program stacjonarny", href: "/cennik/program-stacjonarny" },
+          { label: "Detoks i kwalifikacja", href: "/detoks-i-kwalifikacja" },
+        ],
+      },
+    ],
+    booking: {
+      title: "Zacznij od rozmowy",
+      body: "Zadzwoń albo zostaw numer. Po rozmowie umówimy konsultację u psychiatry, jeśli będzie potrzebna.",
+      placement: "cennik-konsultacja-psychiatryczna",
+    },
+    related: ["program-stacjonarny", "detoks", "konsultacja-wstepna"],
+  },
+  {
+    slug: "detoks",
+    group: "inne",
+    anchor: "detoks",
+    name: "Detoks u partnera",
+    price: { amount: "ok. 4 500 zł", unit: "za 3 doby" },
+    short: "Nie prowadzimy go w Insieme. Pomagamy go zorganizować we współpracującej placówce.",
+    metaTitle: "Ile kosztuje detoks przed odwykiem? Ok. 4 500 zł | Insieme",
+    metaDescription:
+      "Detoks przed terapią w ośrodku: ok. 4 500 zł za 3 doby we współpracującej placówce. Insieme pomaga go zorganizować, a o potrzebie decyduje lekarz.",
+    title: "Detoks przed terapią: koszt i organizacja",
+    lead: "Detoks to leczenie objawów odstawienia pod nadzorem medycznym. Nie zastępuje terapii, tylko do niej przygotowuje. Nie prowadzimy go w Insieme: pomagamy go zorganizować we współpracującej placówce.",
+    facts: [
+      { label: "Koszt", value: "ok. 4 500 zł za 3 doby" },
+      { label: "Gdzie", value: "we współpracującej placówce" },
+      { label: "Kto decyduje", value: "lekarz psychiatra" },
+      { label: "Po detoksie", value: "przyjęcie na program stacjonarny" },
+    ],
+    includesTitle: "Dobrze wiedzieć",
+    includes: [
+      "nie każdy potrzebuje detoksu: jeśli picie było okresowe, a po przerwie nie pojawiają się objawy odstawienia, terapię często można zacząć bez niego",
+      "o tym, czy detoks jest potrzebny, decyduje lekarz psychiatra w konsultacji kwalifikacyjnej",
+      "zakres i koszt detoksu ustala placówka, która go prowadzi",
+      "nagłe przerwanie długotrwałego picia albo przyjmowania leków uspokajających może grozić drgawkami i majaczeniem",
+    ],
+    sections: [
+      {
+        kind: "text",
+        title: "Kiedy dzwonić pod 112",
+        paragraphs: [
+          "Jeśli w trakcie odstawienia pojawiają się drgawki, omamy, splątanie albo ból w klatce piersiowej, dzwoń pod 112.",
+        ],
+        links: [
+          { label: "Detoks i kwalifikacja: objawy, przeciwwskazania, przebieg", href: "/detoks-i-kwalifikacja" },
+          { label: "Program stacjonarny", href: "/cennik/program-stacjonarny" },
+        ],
+      },
+    ],
+    booking: {
+      title: "Pomożemy zorganizować detoks",
+      body: "Zadzwoń albo zostaw numer. Powiemy, jak wygląda kwalifikacja i organizacja detoksu przed przyjęciem do ośrodka.",
+      placement: "cennik-detoks",
+    },
+    related: ["program-stacjonarny", "konsultacja-psychiatryczna"],
+  },
+];
+
+/** Card groups on /cennik, in this order. */
+export const OFFER_GROUPS: readonly { id: OfferGroup; title: string }[] = [
+  { id: "leczenie", title: "Leczenie" },
+  { id: "konsultacje", title: "Konsultacje" },
+  { id: "inne", title: "Przed przyjęciem do ośrodka" },
+];
+
+export const offerHref = (slug: string) => `/cennik/${slug}`;
+
+export function getOffer(slug: string): Offer | undefined {
+  return OFFERS.find((offer) => offer.slug === slug);
+}

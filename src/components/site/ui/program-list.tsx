@@ -2,6 +2,14 @@ import Link from "next/link";
 
 import { Reveal } from "@/components/site/ui/reveal";
 import { priceFor } from "@/content/cennik";
+
+/** The homepage programme cards open the matching offer page (Dec 8, 2026). */
+const PROGRAM_CARD_HREF: Record<string, string> = {
+  detoks: "/cennik/detoks",
+  terapia: "/cennik/program-stacjonarny",
+  rodzina: "/cennik/konsultacja-dla-bliskich",
+  "po-pobycie": "/cennik/terapia-ambulatoryjna",
+};
 import type { ProgramCard } from "@/content/home";
 
 /**
@@ -56,7 +64,7 @@ function Row({
       className="border-b border-line-strong scroll-mt-[calc(var(--nav-h-sticky)+12px)]"
     >
       <Link
-        href={`/cennik#${card.id}`}
+        href={PROGRAM_CARD_HREF[card.id] ?? `/cennik#${card.id}`}
         // Four columns so the duration and the price each get their own, rather
         // than stacking in one narrow block with a void beside it. The bleed
         // lets the hover tint run past the text to the column edge.

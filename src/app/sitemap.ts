@@ -4,6 +4,7 @@ import { articleCategoryHref, CATEGORY_INDEX_MIN } from "@/lib/article-categorie
 import { getArticleSitemapEntries, getCategorySitemapEntries } from "@/lib/queries/articles";
 import { getScreeningSitemapEntries } from "@/lib/queries/screening";
 import { getTeamSitemapEntries } from "@/lib/queries/team";
+import { OFFERS, offerHref } from "@/content/oferty";
 import { absoluteUrl } from "@/lib/site-url";
 
 /**
@@ -20,6 +21,7 @@ const STATIC_ROUTES = [
   "/osrodek",
   "/program",
   "/cennik",
+  ...OFFERS.map((offer) => offerHref(offer.slug)),
   "/leczenie-alkoholizmu",
   "/leczenie-narkomanii",
   "/leczenie-lekomanii",

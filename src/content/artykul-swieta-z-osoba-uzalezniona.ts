@@ -264,7 +264,7 @@ export const swietaArticleSeed: ArticleSeed = {
 
         <h2>Konsultacja dla bliskich w Insieme</h2>
         <p>Nie zawsze łatwo jest samodzielnie ocenić, jakie działania wobec osoby uzależnionej będą pomocne, a które mogą przyczyniać się do podtrzymywania dotychczasowego sposobu funkcjonowania.</p>
-        <p>W Insieme istnieje możliwość skorzystania z <a href="/cennik#konsultacja-dla-bliskich">konsultacji z psychoterapeutą</a> zajmującym się leczeniem uzależnień, niezależnie od tego, czy bliska osoba dostrzega swój problem i jest gotowa na podjęcie leczenia.</p>
+        <p>W Insieme istnieje możliwość skorzystania z <a href="/cennik/konsultacja-dla-bliskich">konsultacji z psychoterapeutą</a> zajmującym się leczeniem uzależnień, niezależnie od tego, czy bliska osoba dostrzega swój problem i jest gotowa na podjęcie leczenia.</p>
         <p>Podczas konsultacji możliwe jest:</p>
         <ul>
           <li>lepsze zrozumienie mechanizmów uzależnienia i ich wpływu na funkcjonowanie rodziny;</li>

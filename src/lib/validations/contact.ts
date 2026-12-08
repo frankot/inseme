@@ -54,6 +54,15 @@ export type CallbackTime = keyof typeof CALLBACK_TIMES;
 export const CALLBACK_MESSAGE_PREFIX = "Prośba o telefon";
 
 /**
+ * Placements whose callback is a sign-up, not just "call me back": the purpose
+ * goes into the inbox message and the e-mail subject, so the team sees what it
+ * is and, by date, in what order people signed up.
+ */
+export const CALLBACK_PURPOSES: Record<string, string> = {
+  "oddzial-dzienny": "Zapis na listę: oddział dzienny (start w lutym 2027)",
+};
+
+/**
  * "Poproś o telefon": a number, a time of day and consent. No message field on
  * purpose — nobody should have to describe their health to get a call back.
  */

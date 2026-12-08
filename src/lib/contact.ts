@@ -11,6 +11,7 @@ import { getNotifyEmail, getSiteContact } from "@/lib/queries/settings";
 import { allowRequest } from "@/lib/rate-limit";
 import {
   CALLBACK_MESSAGE_PREFIX,
+  CALLBACK_PURPOSES,
   CALLBACK_TIMES,
   callbackRequestSchema,
   contactFormSchema,
@@ -118,7 +119,12 @@ export async function submitCallbackRequest(input: CallbackRequestInput): Promis
   try {
     const data = parsed.data;
     const when = CALLBACK_TIMES[data.time];
-    const message = [`${CALLBACK_MESSAGE_PREFIX} — ${when}.`, `Wysłano z: ${data.page} (${data.placement})`].join("\n");
+    const purpose = CALLBACK_PURPOSES[data.placement];
+    const message = [
+      `${CALLBACK_MESSAGE_PREFIX} — ${when}.`,
+      ...(purpose ? [`Cel: ${purpose}`] : []),
+      `Wysłano z: ${data.page} (${data.placement})`,
+    ].join("\n");
 
     await db.insert(contactSubmissions).values({
       name: emptyToNull(data.name),
@@ -135,13 +141,14 @@ export async function submitCallbackRequest(input: CallbackRequestInput): Promis
         ["Imię", data.name?.trim() || "—"],
         ["Telefon", data.phone.trim()],
         ["Kiedy", when],
+        ...(purpose ? ([["Cel", purpose]] as [string, string][]) : []),
         ["Strona", `${data.page} (${data.placement})`],
       ];
       await sendEmail({
         to,
-        subject: `Prośba o telefon — ${when}`,
+        subject: `${purpose ?? "Prośba o telefon"} — ${when}`,
         html: emailLayout({
-          heading: "Ktoś prosi o telefon",
+          heading: purpose ?? "Ktoś prosi o telefon",
           body: `
             <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0;font-size:14px;">
               ${rows

@@ -81,7 +81,7 @@ export const coPoWyjsciuArticleSeed: ArticleSeed = {
       heading: "Konsultacja dla bliskich",
       text: "Gdy bliska osoba wraca z leczenia albo jeszcze go nie zaczęła, a ty nie wiesz, jak się zachować: spotkanie z psychoterapeutą Insieme, na miejscu albo online, 250 zł dla jednej osoby, 300 zł dla dwóch. Pomaga zrozumieć, co się dzieje, i ułożyć plan dalszych kroków.",
       buttonLabel: "Szczegóły konsultacji",
-      buttonHref: "/cennik#konsultacja-dla-bliskich",
+      buttonHref: "/cennik/konsultacja-dla-bliskich",
     },
     {
       kind: "text",
