@@ -31,21 +31,6 @@ export function Zespol({
       lead={content.lead}
       action={<Cta href={content.href}>{content.linkLabel}</Cta>}
     >
-      {/* Who is behind the faces, in one line: the qualifications a caller checks for. */}
-      {content.credentials && (
-        <ul className="m-0 mb-gap flex list-none flex-wrap gap-x-[clamp(18px,2.2vw,32px)] gap-y-2 p-0 text-meta text-ink-500">
-          {content.credentials
-            .split("·")
-            .map((item) => item.trim())
-            .filter(Boolean)
-            .map((item) => (
-              <li key={item} className="flex items-center gap-2.5">
-                <span aria-hidden className="block size-[5px] shrink-0 bg-sage-600" />
-                {item}
-              </li>
-            ))}
-        </ul>
-      )}
       <div className="grid gap-gap [grid-template-columns:repeat(auto-fit,minmax(248px,1fr))]">
         {members.map((member, i) => (
           <TeamCard
@@ -59,6 +44,29 @@ export function Zespol({
           />
         ))}
       </div>
+      {/*
+        Who is behind the faces: the qualifications a caller checks for, under
+        the cards (Dec 8, 2026), as a band of equal cells under hairlines, like
+        the Ośrodek numbers. One row on a desktop however long each item is (it
+        wraps inside its cell, not onto a second row); two columns below that,
+        an odd last item taking the full width.
+      */}
+      {content.credentials && (
+        <ul className="m-0 mt-[clamp(32px,3.6vw,52px)] grid list-none grid-cols-2 gap-x-[clamp(20px,3vw,56px)] gap-y-6 p-0 desk:auto-cols-fr desk:grid-flow-col desk:grid-cols-none">
+          {content.credentials
+            .split("·")
+            .map((item) => item.trim())
+            .filter(Boolean)
+            .map((item) => (
+              <li
+                key={item}
+                className="border-t border-line-warm pt-[14px] font-heading text-[clamp(17px,1.35vw,20px)] leading-[1.3] tracking-[-0.015em] text-pretty text-ink-900 last:odd:col-span-2 desk:last:odd:col-span-1"
+              >
+                {item.charAt(0).toUpperCase() + item.slice(1)}
+              </li>
+            ))}
+        </ul>
+      )}
     </Section>
   );
 }
