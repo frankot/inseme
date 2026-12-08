@@ -351,8 +351,10 @@ export const pierwszyKontaktDefaults: PierwszyKontaktContent = {
         {
           index: "05",
           title: "Detoks, jeśli jest potrzebny",
-          when: "3 doby przed terapią",
-          body: "Potrzebę detoksu ocenia lekarz. Pomagamy go zorganizować w placówce partnera, a po nim od razu zaczynasz terapię w Insieme.",
+          // The owner, Dec 8, 2026: 3 days is the minimum for alcohol; other
+          // substances can take up to several weeks.
+          when: "od 3 dób, zależnie od substancji",
+          body: "Potrzebę detoksu ocenia lekarz. Pomagamy go zorganizować w placówce partnera. Przy alkoholu trwa zwykle co najmniej 3 doby, przy narkotykach i lekach uspokajających bywa dłuższy, nawet kilka tygodni. Po nim zaczynasz terapię w Insieme.",
         },
       ],
       note: "Nie musisz podejmować decyzji od razu.",

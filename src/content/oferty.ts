@@ -589,7 +589,7 @@ export const OFFERS: readonly Offer[] = [
     includes: [
       "nie każdy potrzebuje detoksu: jeśli picie było okresowe, a po przerwie nie pojawiają się objawy odstawienia, terapię często można zacząć bez niego",
       "o tym, czy detoks jest potrzebny, decyduje lekarz psychiatra w konsultacji wstępnej",
-      "zakres i koszt detoksu ustala placówka, która go prowadzi",
+      "zakres i koszt detoksu ustala placówka, która go prowadzi; ok. 4 500 zł to koszt 3 dób, zwykle wystarczających przy alkoholu, a przy narkotykach i lekach uspokajających detoks bywa dłuższy, nawet kilka tygodni",
       "nagłe przerwanie długotrwałego picia albo przyjmowania leków uspokajających może grozić drgawkami i majaczeniem",
     ],
     sections: [
