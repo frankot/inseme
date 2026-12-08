@@ -2,7 +2,9 @@ import { definePage, defineSection } from "@/cms/define";
 import { f } from "@/cms/fields";
 import {
   faqDefaults,
+  familyOfferDefaults,
   heroDefaults,
+  kosztDefaults,
   osrodekDefaults,
   pierwszyKontaktDefaults,
   pomagamyDefaults,
@@ -106,6 +108,40 @@ export const landingPage = definePage({
       }),
     }),
     defineSection({
+      id: "koszt",
+      label: "Koszt i terminy",
+      numbered: true,
+      fields: f.group("Koszt i terminy", {
+        eyebrow: f.text("Nadtytuł", { max: 40 }),
+        title: f.textarea("Tytuł", { max: 90 }),
+        lead: f.textarea("Wstęp", { max: 400 }),
+        link: f.link("Link przy wstępie", { hint: "np. /cennik" }),
+        steps: f.list(
+          "Kroki z ceną",
+          f.group("Krok", {
+            title: f.text("Tytuł", { max: 60 }),
+            price: f.text("Cena", { max: 30, hint: "np. „250 zł” albo „bezpłatnie”" }),
+            priceNote: f.text("Pod ceną", { max: 60, optional: true }),
+            body: f.textarea("Opis", { max: 400 }),
+            link: f.link("Link", { optional: true, hint: "np. /cennik/konsultacja-wstepna" }),
+          }),
+          { min: 2, max: 4, titleKey: "title" },
+        ),
+        compareTitle: f.text("Tytuł porównania", { max: 60 }),
+        compare: f.list(
+          "Porównanie NFZ i Insieme",
+          f.group("Wiersz", {
+            label: f.text("Co porównujemy", { max: 40 }),
+            nfz: f.text("NFZ", { max: 80 }),
+            insieme: f.text("Insieme", { max: 80 }),
+          }),
+          { min: 2, max: 6, titleKey: "label", hint: "Same fakty, bez „lepiej” (art. 14)." },
+        ),
+        compareNote: f.textarea("Pod porównaniem", { max: 300, optional: true }),
+        nfzLink: f.link("Link do artykułu o NFZ"),
+      }),
+    }),
+    defineSection({
       id: "osrodek",
       label: "Ośrodek",
       numbered: true,
@@ -145,6 +181,18 @@ export const landingPage = definePage({
           max: 2,
           fixedLabels: ["Dla siebie", "Dla bliskiej osoby"],
         }),
+        familyOffer: f.group(
+          "Karta konsultacji dla bliskich",
+          {
+            title: f.text("Tytuł", { max: 60 }),
+            price: f.text("Cena", { max: 30 }),
+            priceNote: f.text("Pod ceną", { max: 80 }),
+            body: f.textarea("Opis", { max: 300 }),
+            link: f.link("Link", { hint: "np. /cennik/konsultacja-dla-bliskich" }),
+            callbackLabel: f.text("Przycisk prośby o telefon", { max: 40 }),
+          },
+          { hint: "Widoczna tylko w ścieżce „Dla bliskiej osoby”, pod krokami." },
+        ),
       }),
     }),
     defineSection({
@@ -226,6 +274,20 @@ export const landingPage = definePage({
           items: pomagamyDefaults.items,
         },
       },
+      koszt: {
+        enabled: true,
+        data: {
+          eyebrow: kosztDefaults.eyebrow,
+          title: kosztDefaults.title,
+          lead: kosztDefaults.lead,
+          link: kosztDefaults.link,
+          steps: kosztDefaults.steps.map((step) => ({ ...step })),
+          compareTitle: kosztDefaults.compareTitle,
+          compare: kosztDefaults.compare.map((row) => ({ ...row })),
+          compareNote: kosztDefaults.compareNote,
+          nfzLink: kosztDefaults.nfzLink,
+        },
+      },
       kontakt: {
         enabled: true,
         data: {
@@ -244,6 +306,7 @@ export const landingPage = definePage({
             ctaLabel: path.ctaLabel,
             secondary: { label: path.secondaryLabel, href: path.secondaryHref },
           })),
+          familyOffer: { ...familyOfferDefaults },
         },
       },
       test: { enabled: true, data: { testId: null } },

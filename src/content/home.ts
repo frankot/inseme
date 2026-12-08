@@ -256,10 +256,34 @@ export type ContactPath = {
   secondaryHref: string;
 };
 
+/**
+ * The consultation for relatives, shown as a small card in the „Dla bliskiej
+ * osoby” path (Dec 8, 2026). Prices as on /cennik.
+ */
+export type FamilyOffer = {
+  title: string;
+  price: string;
+  priceNote: string;
+  body: string;
+  link: { label: string; href: string };
+  callbackLabel: string;
+};
+
+export const familyOfferDefaults: FamilyOffer = {
+  title: "Konsultacja dla bliskich",
+  price: "250 zł",
+  priceNote: "300 zł dla dwóch osób · na miejscu albo online",
+  body: "Spotkanie z psychoterapeutą, gdy nie wiesz, jak reagować i jak rozmawiać o leczeniu. Możesz przyjść, nawet jeśli bliska osoba nie chce się leczyć.",
+  link: { label: "Szczegóły konsultacji", href: "/cennik/konsultacja-dla-bliskich" },
+  callbackLabel: "Poproś o telefon",
+};
+
 export type PierwszyKontaktContent = {
   index: string;
   eyebrow: string;
   paths: ContactPath[];
+  /** Shown in the „family” path only. */
+  familyOffer?: FamilyOffer;
 };
 
 export const pierwszyKontaktDefaults: PierwszyKontaktContent = {
@@ -370,6 +394,72 @@ export const pierwszyKontaktDefaults: PierwszyKontaktContent = {
       secondaryHref: "/dla-rodziny",
     },
   ],
+};
+
+/* --------------------------------------------------------- koszt i terminy */
+
+/**
+ * „Koszt i terminy” on the homepage (Dec 8, 2026, plans/INSIEME_ZMIANY_
+ * STRON_2026-12-03.md, sections 2 and 3): the price in three steps and a
+ * short NFZ / Insieme table. Prices as on /cennik; the NFZ figures are the
+ * published NFZ article's (Mazowieckie, end of October 2026). The user
+ * approved the 14-day credit, the „nawet następnego dnia” line and the
+ * consultation slot „w tym albo w przyszłym tygodniu” for this section.
+ */
+export type KosztContent = {
+  index: string;
+  eyebrow: string;
+  title: string;
+  lead: string;
+  steps: { title: string; price: string; priceNote?: string; body: string; link?: { label: string; href: string } }[];
+  compareTitle: string;
+  compare: { label: string; nfz: string; insieme: string }[];
+  compareNote?: string;
+  /** The section's own link, beside the lead: the full price list. */
+  link: { label: string; href: string };
+  nfzLink: { label: string; href: string };
+};
+
+export const kosztDefaults: Omit<KosztContent, "index"> = {
+  eyebrow: "Koszt i terminy",
+  title: "Ile kosztuje leczenie i jak szybko można zacząć.",
+  lead: "Pierwszy krok nic nie kosztuje. Jeśli nie wiesz jeszcze, czy potrzebny jest pobyt w ośrodku, zacznij od konsultacji: wolny termin jest zwykle w tym albo w przyszłym tygodniu.",
+  steps: [
+    {
+      title: "Rozmowa telefoniczna",
+      price: "bezpłatnie",
+      body: "Opowiesz, co się dzieje, a my powiemy, jaka forma pomocy będzie odpowiednia. Nie musisz podawać nazwiska.",
+    },
+    {
+      title: "Konsultacja z psychoterapeutą",
+      price: "250 zł",
+      priceNote: "na miejscu albo online",
+      body: "Dowiesz się, jakiej pomocy potrzebujesz. Jeśli w ciągu 14 dni zaczniesz u nas pobyt, wliczamy 250 zł w jego cenę.",
+      link: { label: "Konsultacja wstępna", href: "/cennik/konsultacja-wstepna" },
+    },
+    {
+      title: "Program stacjonarny",
+      price: "18 000 zł",
+      priceNote: "za 28 dni",
+      body: "Ok. 160 godzin terapii, nocleg, wyżywienie i opieka zespołu przez całą dobę. Jeśli jest wolne miejsce, przyjęcie bywa możliwe nawet następnego dnia. Gdy potrzebny jest detoks, pomagamy go zorganizować u partnera (ok. 4 500 zł za 3 doby).",
+      link: { label: "Program stacjonarny", href: "/cennik/program-stacjonarny" },
+    },
+  ],
+  compareTitle: "NFZ i Insieme w skrócie",
+  compare: [
+    { label: "Skierowanie", nfz: "na oddział potrzebne", insieme: "nie jest potrzebne" },
+    {
+      label: "Czas oczekiwania",
+      nfz: "na oddział stacjonarny zwykle do ok. 5 tygodni",
+      insieme: "termin ustalasz w jednej rozmowie",
+    },
+    { label: "Długość pobytu", nfz: "zwykle 6–8 tygodni", insieme: "28 dni, potem terapia ambulatoryjna" },
+    { label: "Koszt", nfz: "bezpłatnie", insieme: "18 000 zł" },
+  ],
+  compareNote:
+    "Kolejki NFZ w województwie mazowieckim, stan na koniec października 2026 r. Obie ścieżki opierają się na psychoterapii uzależnień.",
+  link: { label: "Pełny cennik", href: "/cennik" },
+  nfzLink: { label: "Odwyk na NFZ: jak zacząć", href: NFZ_ARTICLE_HREF },
 };
 
 /* ----------------------------------------------------------------- program */

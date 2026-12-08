@@ -12,16 +12,20 @@ import { cn } from "@/lib/utils";
  * dimmed, blurred page, so the hero never changes height. It fades and lifts
  * in, closes on ×, Escape or a click on the backdrop, locks the page scroll
  * while open, moves focus into the form and back to the button on close.
- * Requests are tagged „hero”.
+ * Requests are tagged by `placement` („hero” by default). Also used by the
+ * family card in „Pierwszy kontakt”.
  *
  * The modal is portalled to <body> and mounted only after the first click, so
  * the server render and hydration never include it.
  */
 export function HeroCallback({
   label = "Poproś o telefon",
+  placement = "hero",
   className,
 }: {
   label?: string;
+  /** How the inbox tells these requests apart, e.g. „hero”. */
+  placement?: string;
   /** Overrides the trigger's type size and colour. */
   className?: string;
 }) {
@@ -123,7 +127,7 @@ export function HeroCallback({
               >
                 <span aria-hidden>×</span>
               </button>
-              <CallbackForm placement="hero" tone="dark" headingLevel={2} className="w-full" />
+              <CallbackForm placement={placement} tone="dark" headingLevel={2} className="w-full" />
             </div>
           </div>,
           document.body,

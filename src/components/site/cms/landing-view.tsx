@@ -2,6 +2,7 @@ import { CmsSlot } from "@/components/site/cms/cms-slot";
 import { Faq } from "@/components/site/sections/faq";
 import { Hero } from "@/components/site/sections/hero";
 import { Kontakt } from "@/components/site/sections/kontakt";
+import { Koszt } from "@/components/site/sections/koszt";
 import { Opinie } from "@/components/site/sections/opinie";
 import { Osrodek } from "@/components/site/sections/osrodek";
 import { PierwszyKontakt } from "@/components/site/sections/pierwszy-kontakt";
@@ -14,14 +15,18 @@ import { ContactPathProvider } from "@/components/site/ui/contact-path";
 import { latestArticleDefaults } from "@/content/artykuly";
 import {
   faqDefaults,
+  familyOfferDefaults,
   heroDefaults,
+  kosztDefaults,
   kontaktDefaults,
   osrodekDefaults,
   pierwszyKontaktDefaults,
   programDefaults,
   testDefaults,
   type ContactPath,
+  type FamilyOffer,
   type HeroContent,
+  type KosztContent,
   type OsrodekContent,
   type PomagamyContent,
 } from "@/content/home";
@@ -42,7 +47,8 @@ type PathData = Omit<ContactPath, "id" | "steps" | "note" | "secondaryLabel" | "
   note?: string;
   secondary: { label: string; href: string };
 };
-type KontaktData = { eyebrow: string; paths: PathData[] };
+type KontaktData = { eyebrow: string; paths: PathData[]; familyOffer?: FamilyOffer };
+type KosztData = Omit<KosztContent, "index">;
 type OsrodekData = Pick<OsrodekContent, "eyebrow" | "title" | "body" | "stats" | "figures">;
 type PomagamyData = Omit<PomagamyContent, "index">;
 type CopyData = { eyebrow: string; title: string };
@@ -99,6 +105,14 @@ export async function LandingView({ page }: { page: CmsPage }) {
         <Pomagamy content={{ ...data<PomagamyData>("pomagamy"), index: numbers.pomagamy ?? "" }} />
       </CmsSlot>
 
+      {/*
+        The price and the way in, right after what we treat: the first question
+        on the phone, and the slot the NFZ article used to hold.
+      */}
+      <CmsSlot page={page} id="koszt">
+        <Koszt content={{ ...kosztDefaults, ...data<KosztData>("koszt"), index: numbers.koszt ?? "" }} />
+      </CmsSlot>
+
       <CmsSlot page={page} id="osrodek">
         <Osrodek
           content={{ ...osrodekDefaults, ...data<OsrodekData>("osrodek"), index: numbers.osrodek ?? "" }}
@@ -116,6 +130,8 @@ export async function LandingView({ page }: { page: CmsPage }) {
           content={{
             index: numbers.kontakt ?? "01",
             eyebrow: kontakt.eyebrow,
+            // Older saved docs have no card yet: fall back to the defaults.
+            familyOffer: { ...familyOfferDefaults, ...kontakt.familyOffer },
             paths: kontakt.paths.map((path, i) => ({
               ...path,
               // The path ids key the shared switch and the #test / #rodzina links.

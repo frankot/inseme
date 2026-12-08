@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { useSiteContact } from "@/components/site/chrome/site-settings";
 import { useContactPath } from "@/components/site/ui/contact-path";
 import { Cta } from "@/components/site/ui/cta";
+import { HeroCallback } from "@/components/site/ui/hero-callback";
 import { Reveal } from "@/components/site/ui/reveal";
 import { Section } from "@/components/site/ui/section";
 import {
@@ -164,6 +165,35 @@ export function PierwszyKontakt({
             </Reveal>
           ))}
         </ol>
+
+        {/*
+          The family path ends on the one paid step meant for relatives: the
+          consultation, with its price, a link to its page and the same
+          callback modal as the hero. Most people who ring do so for someone
+          else, and this path offered them nothing to book.
+        */}
+        {active.id === "family" && content.familyOffer && (
+          <Reveal className="card-surface mt-[clamp(24px,2.6vw,36px)] grid gap-x-[clamp(28px,4vw,64px)] gap-y-5 p-card tab:[grid-template-columns:minmax(0,1fr)_minmax(0,1.5fr)]">
+            <div>
+              <h3 className="font-heading text-heading text-ink-900">{content.familyOffer.title}</h3>
+              <p className="mt-3 whitespace-nowrap font-heading text-[clamp(28px,2.6vw,38px)] leading-none tracking-[-0.035em] tabular-nums text-ink-900">
+                {content.familyOffer.price.replace(/(\d) (?=\d{3}\b|zł)/g, "$1\u00a0")}
+              </p>
+              <p className="mt-2 text-meta text-ink-400">{content.familyOffer.priceNote}</p>
+            </div>
+            <div className="flex flex-col items-start gap-4">
+              <p className="max-w-[36em] text-pretty text-body text-ink-500">{content.familyOffer.body}</p>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Cta href={content.familyOffer.link.href}>{content.familyOffer.link.label}</Cta>
+                <HeroCallback
+                  label={content.familyOffer.callbackLabel}
+                  placement="pierwszy-kontakt-bliscy"
+                  className="text-body text-sage-600 hover:text-sage-700"
+                />
+              </div>
+            </div>
+          </Reveal>
+        )}
 
         <Reveal className="mt-[clamp(24px,2.6vw,36px)] flex flex-wrap items-center gap-x-8 gap-y-4">
           <Cta href={`tel:${contact.phoneHref}`} variant="solid">
