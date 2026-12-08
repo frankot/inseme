@@ -31,6 +31,21 @@ export function Zespol({
       lead={content.lead}
       action={<Cta href={content.href}>{content.linkLabel}</Cta>}
     >
+      {/* Who is behind the faces, in one line: the qualifications a caller checks for. */}
+      {content.credentials && (
+        <ul className="m-0 mb-gap flex list-none flex-wrap gap-x-[clamp(18px,2.2vw,32px)] gap-y-2 p-0 text-meta text-ink-500">
+          {content.credentials
+            .split("·")
+            .map((item) => item.trim())
+            .filter(Boolean)
+            .map((item) => (
+              <li key={item} className="flex items-center gap-2.5">
+                <span aria-hidden className="block size-[5px] shrink-0 bg-sage-600" />
+                {item}
+              </li>
+            ))}
+        </ul>
+      )}
       <div className="grid gap-gap [grid-template-columns:repeat(auto-fit,minmax(248px,1fr))]">
         {members.map((member, i) => (
           <TeamCard

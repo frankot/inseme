@@ -34,6 +34,13 @@ const titledItem = (max: number) =>
     body: f.textarea("Treść", { max }),
   });
 
+/** A step of „Pierwszy kontakt”, with an optional time label over its title. */
+const stepItem = f.group("Krok", {
+  title: f.text("Tytuł", { max: 90 }),
+  when: f.text("Kiedy", { max: 60, optional: true, hint: "Mały napis nad tytułem, np. „dziś” albo „3 doby”." }),
+  body: f.textarea("Treść", { max: 400 }),
+});
+
 const contactPath = f.group("Ścieżka", {
   tabLabel: f.text("Etykieta przełącznika", { max: 30 }),
   cardTitle: f.text("Tytuł karty", { max: 60 }),
@@ -43,7 +50,7 @@ const contactPath = f.group("Ścieżka", {
   title: f.text("Tytuł sekcji", { max: 90 }),
   lead: f.textarea("Wstęp", { max: 400 }),
   points: f.list("Obietnice", titledItem(300), { min: 1, max: 4, titleKey: "title" }),
-  steps: f.list("Kroki", titledItem(400), {
+  steps: f.list("Kroki", stepItem, {
     min: 1,
     max: 6,
     titleKey: "title",
@@ -223,6 +230,11 @@ export const landingPage = definePage({
         eyebrow: f.text("Nadtytuł", { max: 40 }),
         title: f.text("Tytuł", { max: 90 }),
         lead: f.textarea("Wstęp", { max: 500 }),
+        credentials: f.text("Linijka kwalifikacji", {
+          max: 220,
+          optional: true,
+          hint: "Punkty rozdziel znakiem „·”, np. „Dwoje lekarzy psychiatrów · superwizor…”.",
+        }),
         teamIds: f.ref("Osoby", "team", {
           multiple: true,
           max: 4,
@@ -327,6 +339,7 @@ export const landingPage = definePage({
           eyebrow: teamTeaserDefaults.eyebrow,
           title: teamTeaserDefaults.title,
           lead: teamTeaserDefaults.lead,
+          credentials: teamTeaserDefaults.credentials,
           teamIds: [],
         },
       },

@@ -156,9 +156,14 @@ export function PierwszyKontakt({
               <span className="font-heading text-[clamp(26px,2.6vw,38px)] font-light leading-[.9] tracking-[-0.04em] tabular-nums text-clay-300">
                 {step.index}
               </span>
-              <h3 className="text-[clamp(20px,1.8vw,26px)] leading-[1.2] tracking-[-0.026em] text-ink-900">
-                {step.title}
-              </h3>
+              <div>
+                {step.when && (
+                  <span className="mb-2 block text-eyebrow leading-[1.6] uppercase tracking-[0.2em] text-clay-600">{step.when}</span>
+                )}
+                <h3 className="text-[clamp(20px,1.8vw,26px)] leading-[1.2] tracking-[-0.026em] text-ink-900">
+                  {step.title}
+                </h3>
+              </div>
               <p className="col-start-2 text-pretty text-body text-ink-400 tab:col-start-3">
                 {step.body}
               </p>

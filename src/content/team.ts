@@ -15,6 +15,11 @@ export type TeamTeaserContent = {
   eyebrow: string;
   title: string;
   lead: string;
+  /**
+   * One line of qualifications over the cards, its items split on „·”
+   * (Dec 8, 2026; confirmed by the owner). Empty renders nothing.
+   */
+  credentials?: string;
   linkLabel: string;
   href: string;
 };
@@ -25,6 +30,7 @@ export const teamTeaserDefaults: TeamTeaserContent = {
   eyebrow: "Zespół",
   title: "Różni ludzie, wspólny cel.",
   lead: TEAM_INTRO[0],
+  credentials: "dwoje lekarzy psychiatrów · specjaliści psychoterapii uzależnień · superwizor kliniczny z ponad 40-letnią praktyką · terapeuta prowadzący dla każdego pacjenta · podmiot leczniczy wpisany do RPWDL",
   linkLabel: "Poznaj cały zespół",
   href: "/zespol",
 };

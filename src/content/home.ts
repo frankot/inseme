@@ -229,7 +229,16 @@ export const osrodekDefaults: OsrodekContent = {
 
 /* -------------------------------------------------------- pierwszy kontakt */
 
-export type Step = { index: string; title: string; body: string };
+export type Step = {
+  index: string;
+  title: string;
+  /**
+   * When it happens, as a small label over the title: „dziś”, „3 doby”…
+   * (Dec 8, 2026: the owner gave the times, admission the same or next week).
+   */
+  when?: string;
+  body: string;
+};
 export type PathPoint = { title: string; body: string };
 
 export type ContactPathId = "self" | "family";
@@ -318,22 +327,32 @@ export const pierwszyKontaktDefaults: PierwszyKontaktContent = {
         {
           index: "01",
           title: "Telefon",
+          when: "dziś",
           body: "Nie musisz wiedzieć, od czego zacząć ani co dokładnie powiedzieć. Wystarczy, że powiesz, że szukasz pomocy — krok po kroku poprowadzimy Cię przez dalszą rozmowę.",
         },
         {
           index: "02",
           title: "Zapytamy o Twoją sytuację",
+          when: "w tej samej rozmowie",
           body: "Porozmawiamy o tym, jak się czujesz, co się dzieje, czego używasz i kiedy ostatnio. Zapytamy też o przyjmowane leki oraz wcześniejsze próby leczenia.",
         },
         {
           index: "03",
           title: "Przedstawimy dalsze kroki",
+          when: "w tej samej rozmowie",
           body: "Wyjaśnimy, jak wygląda kwalifikacja, program terapii, możliwy termin przyjęcia i koszt leczenia.",
         },
         {
           index: "04",
           title: "Jeśli zdecydujesz się na podjęcie terapii",
+          when: "przyjęcie: w tym samym albo w kolejnym tygodniu",
           body: "Po rozmowie ustalamy termin rozpoczęcia leczenia i wyjaśnimy, jak przygotować się do pobytu.",
+        },
+        {
+          index: "05",
+          title: "Detoks, jeśli jest potrzebny",
+          when: "3 doby przed terapią",
+          body: "Potrzebę detoksu ocenia lekarz. Pomagamy go zorganizować w placówce partnera, a po nim od razu zaczynasz terapię w Insieme.",
         },
       ],
       note: "Nie musisz podejmować decyzji od razu.",
@@ -370,21 +389,25 @@ export const pierwszyKontaktDefaults: PierwszyKontaktContent = {
         {
           index: "01",
           title: "Telefon",
+          when: "dziś",
           body: "Nie musisz wiedzieć, od czego zacząć. Wystarczy, że opowiesz nam, co dzieje się z bliską Ci osobą i co najbardziej Cię niepokoi — krok po kroku poprowadzimy Cię przez dalszą rozmowę.",
         },
         {
           index: "02",
           title: "Zapytamy o sytuację",
+          when: "w tej samej rozmowie",
           body: "Porozmawiamy o tym, jak długo trwa problem, co dzieje się teraz i czy wcześniej były podejmowane próby leczenia. Zapytamy też, jak Ty radzisz sobie z tą sytuacją i ustalimy, jak możemy Cię wesprzeć.",
         },
         {
           index: "03",
           title: "Podpowiemy, co możesz zrobić",
+          when: "w tej samej rozmowie",
           body: "Wyjaśnimy, jak rozmawiać z bliską osobą o leczeniu i co możesz zrobić, jeśli nie dostrzega problemu lub nie chce podjąć terapii.",
         },
         {
           index: "04",
           title: "Jeśli decyzja o leczeniu już zapadła",
+          when: "przyjęcie: w tym samym albo w kolejnym tygodniu",
           body: "Za zgodą osoby podejmującej terapię możesz pomóc w organizacji przyjęcia. Wyjaśnimy, jak wygląda kwalifikacja, jakie są dostępne terminy i koszty oraz jak przygotować się do pobytu.",
         },
       ],
@@ -403,8 +426,9 @@ export const pierwszyKontaktDefaults: PierwszyKontaktContent = {
  * STRON_2026-12-03.md, sections 2 and 3): the price in three steps and a
  * short NFZ / Insieme table. Prices as on /cennik; the NFZ figures are the
  * published NFZ article's (Mazowieckie, end of October 2026). The user
- * approved the 14-day credit, the „nawet następnego dnia” line and the
- * consultation slot „w tym albo w przyszłym tygodniu” for this section.
+ * approved the 14-day credit and the consultation slot „w tym albo
+ * w przyszłym tygodniu”; the owner gave the admission time on Dec 8, 2026:
+ * the same or the next week, detox 3 days and straight on to therapy.
  */
 export type KosztContent = {
   index: string;
@@ -441,7 +465,7 @@ export const kosztDefaults: Omit<KosztContent, "index"> = {
       title: "Program stacjonarny",
       price: "18 000 zł",
       priceNote: "za 28 dni",
-      body: "Ok. 160 godzin terapii, nocleg, wyżywienie i opieka zespołu przez całą dobę. Jeśli jest wolne miejsce, przyjęcie bywa możliwe nawet następnego dnia. Gdy potrzebny jest detoks, pomagamy go zorganizować u partnera (ok. 4 500 zł za 3 doby).",
+      body: "Ok. 160 godzin terapii, nocleg, wyżywienie i opieka zespołu przez całą dobę. Przyjęcie jest zwykle możliwe w tym samym albo w kolejnym tygodniu. Gdy potrzebny jest detoks, pomagamy go zorganizować u partnera (ok. 4 500 zł za 3 doby), a po nim od razu zaczynasz terapię.",
       link: { label: "Program stacjonarny", href: "/cennik/program-stacjonarny" },
     },
   ],
@@ -451,7 +475,7 @@ export const kosztDefaults: Omit<KosztContent, "index"> = {
     {
       label: "Czas oczekiwania",
       nfz: "na oddział stacjonarny zwykle do ok. 5 tygodni",
-      insieme: "termin ustalasz w jednej rozmowie",
+      insieme: "przyjęcie zwykle w tym samym albo w kolejnym tygodniu",
     },
     { label: "Długość pobytu", nfz: "zwykle 6–8 tygodni", insieme: "28 dni, potem terapia ambulatoryjna" },
     { label: "Koszt", nfz: "bezpłatnie", insieme: "18 000 zł" },

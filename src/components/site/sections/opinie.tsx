@@ -53,15 +53,27 @@ export function Opinie({
         ) : undefined
       }
     >
+      {/* The totals from both sources: Google's, then any source that has one. */}
       {hasAggregate && (
-        <Reveal className="mb-gap flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b lg:-mt-6 border-white/12 pb-[clamp(16px,1.8vw,24px)]">
-          <span className="font-heading text-[clamp(26px,2.4vw,34px)] leading-none tracking-[-0.03em] tabular-nums text-on-dark">
-            {content.rating?.toFixed(1).replace(".", ",")}
-          </span>
-          <Stars rating={Math.round(content.rating ?? 0)} />
-          <span className="text-meta text-on-dark-faint">
-            {content.count} opinii w Google
-          </span>
+        <Reveal className="mb-gap flex flex-wrap items-baseline gap-x-[clamp(28px,4vw,56px)] gap-y-3 border-b lg:-mt-6 border-white/12 pb-[clamp(16px,1.8vw,24px)]">
+          {[
+            { key: "google", rating: content.rating ?? 0, label: `${content.count} opinii w Google` },
+            ...content.sources
+              .filter((source) => source.rating != null && source.count != null)
+              .map((source) => ({
+                key: source.id,
+                rating: source.rating ?? 0,
+                label: `${source.count} opinii na ${source.name}`,
+              })),
+          ].map((total) => (
+            <span key={total.key} className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <span className="font-heading text-[clamp(26px,2.4vw,34px)] leading-none tracking-[-0.03em] tabular-nums text-on-dark">
+                {total.rating.toFixed(1).replace(".", ",")}
+              </span>
+              <Stars rating={Math.round(total.rating)} />
+              <span className="w-full text-meta text-on-dark-faint tab:w-auto">{total.label}</span>
+            </span>
+          ))}
         </Reveal>
       )}
 

@@ -80,7 +80,7 @@ export async function LandingView({ page }: { page: CmsPage }) {
 
   const hero = data<HeroData>("hero");
   const kontakt = data<KontaktData>("kontakt");
-  const zespol = data<CopyData & { lead: string }>("zespol");
+  const zespol = data<CopyData & { lead: string; credentials?: string }>("zespol");
   const faqCopy = data<CopyData & { note: string }>("faq");
   const kontaktIndex = pad(Object.keys(numbers).length + 1);
 

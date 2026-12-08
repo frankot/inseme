@@ -21,6 +21,9 @@ export type ReviewSource = {
   /** Shown on the card badge and as the header link. */
   name: string;
   url: string;
+  /** The source's own total, shown beside Google's; omit while unknown. */
+  rating?: number;
+  count?: number;
 };
 
 export type Review = {
@@ -67,6 +70,9 @@ export const opinieDefaults: OpinieContent = {
     {
       id: "osrodkiterapii",
       name: "osrodkiterapii.pl",
+      // As the user read it on Dec 8, 2026.
+      rating: 5,
+      count: 238,
       url: "https://osrodkiterapii.pl/ranking/insieme-prywatny-osrodek-terapii-uzaleznien/",
     },
   ],
