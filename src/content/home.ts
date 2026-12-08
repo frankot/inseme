@@ -459,14 +459,16 @@ export const kosztDefaults: Omit<KosztContent, "index"> = {
       price: "250 zł",
       priceNote: "na miejscu albo online",
       body: "Dowiesz się, jakiej pomocy potrzebujesz. Jeśli w ciągu 14 dni zaczniesz u nas pobyt, wliczamy 250 zł w jego cenę.",
-      link: { label: "Konsultacja wstępna", href: "/cennik/konsultacja-wstepna" },
+      link: { label: "Konsultacja u psychoterapeuty", href: "/cennik/konsultacja-u-psychoterapeuty" },
     },
     {
-      title: "Program stacjonarny",
-      price: "18 000 zł",
-      priceNote: "za 28 dni",
-      body: "Ok. 160 godzin terapii, nocleg, wyżywienie i opieka zespołu przez całą dobę. Przyjęcie jest zwykle możliwe w tym samym albo w kolejnym tygodniu. Gdy potrzebny jest detoks, pomagamy go zorganizować u partnera (ok. 4 500 zł za 3 doby), a po nim od razu zaczynasz terapię.",
-      link: { label: "Program stacjonarny", href: "/cennik/program-stacjonarny" },
+      // A range, not one stay's price (the user's call, Dec 8, 2026): from
+      // the weekend day ward (10 000 zł) to 28 days in the centre (18 000 zł).
+      title: "Leczenie",
+      price: "10–18 tys. zł",
+      priceNote: "zależnie od formy leczenia",
+      body: "Cena zależy od tego, czego potrzebujesz: od weekendowego oddziału dziennego po 28 dni terapii w ośrodku. Formę leczenia dobieramy wspólnie po rozmowie, a przyjęcie do ośrodka jest zwykle możliwe w tym samym albo w kolejnym tygodniu. Detoks, jeśli jest potrzebny, organizujemy u partnera i jest płatny osobno.",
+      link: { label: "Formy leczenia i ceny", href: "/cennik#leczenie" },
     },
   ],
   compareTitle: "NFZ i Insieme w skrócie",

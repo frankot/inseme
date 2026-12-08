@@ -235,7 +235,7 @@ export const kosztOdwykuArticleSeed: ArticleSeed = {
         <ul>
           <li>ok. 156 godzin terapii: grupa, psychoedukacja i warsztaty, od poniedziałku do soboty, a w niedzielę w mniejszym wymiarze;</li>
           <li>terapeuta prowadzący i co najmniej jedna 50-minutowa sesja indywidualna w tygodniu, a poza nimi sesje wprowadzające i, w razie potrzeby, interwencyjne;</li>
-          <li>konsultacja kwalifikacyjna u lekarza psychiatry i kolejne konsultacje, gdy są potrzebne;</li>
+          <li>konsultacja wstępna u lekarza psychiatry, czyli kwalifikacja, i kolejne konsultacje, gdy są potrzebne;</li>
           <li>całodobowa opieka zespołu terapeutycznego;</li>
           <li>zakwaterowanie przez 28 dni i pełne wyżywienie;</li>
           <li>konsultacja z terapeutą dla rodziny lub bliskich;</li>

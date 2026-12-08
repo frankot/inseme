@@ -97,6 +97,9 @@ const nextConfig: NextConfig = {
       { source: "/artykuly", destination: "/porady", permanent: true },
       { source: "/artykuly/:slug", destination: "/porady/:slug", permanent: true },
       { source: "/pytania", destination: "/faq", permanent: true },
+      // Dec 8, 2026: the qualifying consultation before admission was renamed
+      // „Konsultacja wstępna”; its first address lived for one day.
+      { source: "/cennik/konsultacja-psychiatryczna", destination: "/cennik/konsultacja-wstepna", permanent: true },
       // The category pages' folder has no page of its own; someone trimming
       // /porady/kategoria/alkohol back lands on the full list.
       { source: "/porady/kategoria", destination: "/porady", permanent: false },

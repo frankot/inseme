@@ -19,8 +19,15 @@
  *    user's answers). Its closing slogan was left out (art. 14: informing,
  *    not advertising); „Profesjonalny zespół” became „Kto prowadzi program”;
  *  - detox and the qualifying consultation: the live /detoks-i-kwalifikacja
- *    page and the old payment block. The psychiatric consultation is still
- *    booked only after a phone call, as the client asked.
+ *    page and the old payment block. The qualifying consultation
+ *    („Konsultacja wstępna”) is still booked only after a phone call, as the
+ *    client asked.
+ *  - consultations renamed Dec 8, 2026 (the user's call): the 250 zł one is
+ *    „Konsultacja u psychoterapeuty”, the 450 zł qualifying one before
+ *    admission is „Konsultacja wstępna”, and „Konsultacja u psychiatry” is a
+ *    separate 450 zł visit not tied to admission, not credited towards a stay,
+ *    on site or online. The old /cennik/konsultacja-psychiatryczna redirects
+ *    to /cennik/konsultacja-wstepna (next.config.ts).
  *
  * The anchors (`anchor`) are the ids the old one-page /cennik used, so links
  * like /cennik#konsultacja-dla-bliskich still land on the right card.
@@ -141,10 +148,10 @@ export const OFFERS: readonly Offer[] = [
             body: "Opowiemy, jak przebiega program, podamy najbliższy wolny termin i powiemy, czy przed przyjęciem potrzebne są dodatkowe kroki.",
           },
           {
-            title: "Konsultacja kwalifikacyjna u psychiatry",
+            title: "Konsultacja wstępna u psychiatry",
             amount: "450 zł",
             body: "Lekarz ocenia, czy program jest dla pacjenta odpowiedni i czy przed przyjęciem potrzebny jest detoks. Jeśli pobyt zacznie się w ciągu 14 dni od konsultacji, 450 zł wliczamy w jego cenę.",
-            link: { label: "Więcej o konsultacji", href: "/cennik/konsultacja-psychiatryczna" },
+            link: { label: "Więcej o konsultacji wstępnej", href: "/cennik/konsultacja-wstepna" },
           },
           {
             title: "Detoks, jeśli jest potrzebny",
@@ -245,7 +252,7 @@ export const OFFERS: readonly Offer[] = [
       body: "W pierwszej rozmowie opowiemy, jak przebiega program, podamy najbliższy wolny termin przyjęcia albo konsultacji i powiemy, czy przed przyjęciem potrzebne są dodatkowe kroki, na przykład detoks. Nie potrzebujesz skierowania, a gdy jest wolne miejsce, przyjęcie bywa możliwe nawet następnego dnia.",
       placement: "cennik-program-stacjonarny",
     },
-    related: ["terapia-ambulatoryjna", "oddzial-dzienny", "konsultacja-wstepna"],
+    related: ["terapia-ambulatoryjna", "oddzial-dzienny", "konsultacja-u-psychoterapeuty"],
   },
   {
     slug: "oddzial-dzienny",
@@ -318,7 +325,7 @@ export const OFFERS: readonly Offer[] = [
       formText: "Podaj numer i porę, o której możemy zadzwonić.",
       submitLabel: "Zapisz się",
     },
-    related: ["program-stacjonarny", "terapia-ambulatoryjna", "konsultacja-wstepna"],
+    related: ["program-stacjonarny", "terapia-ambulatoryjna", "konsultacja-u-psychoterapeuty"],
   },
   {
     slug: "terapia-ambulatoryjna",
@@ -372,19 +379,19 @@ export const OFFERS: readonly Offer[] = [
       body: "Zadzwoń albo zostaw numer. Opowiemy o programie i umówimy rozmowę kwalifikacyjną.",
       placement: "cennik-terapia-ambulatoryjna",
     },
-    related: ["program-stacjonarny", "oddzial-dzienny", "konsultacja-wstepna"],
+    related: ["program-stacjonarny", "oddzial-dzienny", "konsultacja-u-psychoterapeuty"],
   },
   {
-    slug: "konsultacja-wstepna",
+    slug: "konsultacja-u-psychoterapeuty",
     group: "konsultacje",
-    anchor: "konsultacja-wstepna",
-    name: "Konsultacja wstępna",
+    anchor: "konsultacja-u-psychoterapeuty",
+    name: "Konsultacja u psychoterapeuty",
     price: { amount: "250 zł", unit: "z psychoterapeutą, na miejscu albo online" },
     short: "Gdy widzisz u siebie problem i nie wiesz, czy potrzebujesz leczenia w ośrodku.",
-    metaTitle: "Konsultacja z psychoterapeutą uzależnień: 250 zł | Insieme",
+    metaTitle: "Konsultacja u psychoterapeuty uzależnień: 250 zł | Insieme",
     metaDescription:
-      "Konsultacja wstępna z psychoterapeutą uzależnień w Insieme: 250 zł, na miejscu pod Warszawą albo online. Dowiesz się, jakiej pomocy potrzebujesz.",
-    title: "Konsultacja wstępna z psychoterapeutą uzależnień",
+      "Konsultacja u psychoterapeuty uzależnień w Insieme: 250 zł, na miejscu pod Warszawą albo online. Dowiesz się, jakiej pomocy potrzebujesz.",
+    title: "Konsultacja u psychoterapeuty uzależnień",
     lead: "Dla osoby, która widzi u siebie problem z alkoholem, narkotykami, lekami albo innym nałogiem i nie wie, jakiej pomocy potrzebuje.",
     facts: [
       { label: "Z kim", value: "psychoterapeuta" },
@@ -405,7 +412,7 @@ export const OFFERS: readonly Offer[] = [
         kind: "text",
         title: "Co dalej po konsultacji",
         paragraphs: [
-          "Jeśli zalecana jest terapia w ośrodku, kolejnym krokiem jest konsultacja kwalifikacyjna u psychiatry. Możesz też wybrać inną formę pomocy, na przykład oddział dzienny w weekendy albo terapię ambulatoryjną.",
+          "Jeśli zalecana jest terapia w ośrodku, kolejnym krokiem jest konsultacja wstępna u psychiatry, czyli kwalifikacja do programu. Możesz też wybrać inną formę pomocy, na przykład oddział dzienny w weekendy albo terapię ambulatoryjną.",
         ],
         links: [
           { label: "Program stacjonarny", href: "/cennik/program-stacjonarny" },
@@ -416,9 +423,9 @@ export const OFFERS: readonly Offer[] = [
     booking: {
       title: "Umówimy konsultację",
       body: "Zostaw numer i wybierz porę. Oddzwonimy i ustalimy termin, na miejscu albo online.",
-      placement: "cennik-konsultacja-wstepna",
+      placement: "cennik-konsultacja-u-psychoterapeuty",
     },
-    related: ["konsultacja-dla-bliskich", "program-stacjonarny", "oddzial-dzienny"],
+    related: ["konsultacja-u-psychiatry", "konsultacja-dla-bliskich", "program-stacjonarny"],
   },
   {
     slug: "konsultacja-dla-bliskich",
@@ -466,19 +473,65 @@ export const OFFERS: readonly Offer[] = [
       body: "Zostaw numer i wybierz porę. Oddzwonimy i ustalimy termin, na miejscu albo online.",
       placement: "cennik-konsultacja-dla-bliskich",
     },
-    related: ["konsultacja-wstepna", "program-stacjonarny", "oddzial-dzienny"],
+    related: ["konsultacja-u-psychoterapeuty", "konsultacja-u-psychiatry", "program-stacjonarny"],
   },
   {
-    slug: "konsultacja-psychiatryczna",
-    group: "inne",
-    anchor: "konsultacja-psychiatryczna",
+    slug: "konsultacja-u-psychiatry",
+    group: "konsultacje",
+    anchor: "konsultacja-u-psychiatry",
     name: "Konsultacja u psychiatry",
-    price: { amount: "450 zł", unit: "kwalifikacja do programu stacjonarnego" },
-    short: "Lekarz ocenia, czy program jest dla pacjenta odpowiedni. Umawiamy ją po rozmowie telefonicznej.",
-    metaTitle: "Konsultacja psychiatryczna przed odwykiem: 450 zł | Insieme",
+    price: { amount: "450 zł", unit: "z lekarzem psychiatrą, na miejscu albo online" },
+    short: "Gdy chcesz, żeby lekarz ocenił twój stan zdrowia i leki i doradził, jak się leczyć.",
+    metaTitle: "Konsultacja u psychiatry w uzależnieniu: 450 zł | Insieme",
     metaDescription:
-      "Konsultacja kwalifikacyjna u lekarza psychiatry przed leczeniem w ośrodku: 450 zł. Lekarz ocenia, czy program jest odpowiedni i czy potrzebny jest detoks.",
-    title: "Konsultacja kwalifikacyjna u psychiatry",
+      "Konsultacja u lekarza psychiatry w Insieme: 450 zł, na miejscu pod Warszawą albo online. Ocena stanu zdrowia, przegląd leków i zalecenia, jak się leczyć.",
+    title: "Konsultacja u lekarza psychiatry",
+    lead: "Dla osoby, która martwi się swoim piciem, braniem albo lekami i chce, żeby lekarz ocenił jej stan zdrowia, przyjmowane leki i doradził, jaka forma leczenia będzie odpowiednia.",
+    facts: [
+      { label: "Z kim", value: "lekarz psychiatra" },
+      { label: "Forma", value: "na miejscu albo online" },
+      { label: "Kiedy", value: "niezależnie od przyjęcia do ośrodka" },
+    ],
+    includesTitle: "Na konsultacji",
+    includes: [
+      "ocena stanu zdrowia",
+      "przegląd przyjmowanych leków, także ryzyka przy ich odstawianiu",
+      "zalecenie, jaka forma leczenia będzie odpowiednia",
+    ],
+    includesNote:
+      "To osobna wizyta: nie jest kwalifikacją do programu stacjonarnego i nie wliczamy jej w cenę pobytu. Przed przyjęciem do ośrodka umawiamy konsultację wstępną.",
+    sections: [
+      {
+        kind: "text",
+        title: "Konsultacja u psychiatry a konsultacja wstępna",
+        paragraphs: [
+          "Konsultacja wstępna to kwalifikacja do programu stacjonarnego: umawiamy ją po rozmowie telefonicznej, gdy zaczynasz leczenie w ośrodku. Konsultacja u psychiatry jest dla osób, które chcą porady lekarza niezależnie od tej decyzji.",
+          "Jeśli nie wiesz jeszcze, jakiej pomocy potrzebujesz, możesz zacząć od konsultacji u psychoterapeuty.",
+        ],
+        links: [
+          { label: "Konsultacja wstępna", href: "/cennik/konsultacja-wstepna" },
+          { label: "Konsultacja u psychoterapeuty", href: "/cennik/konsultacja-u-psychoterapeuty" },
+        ],
+      },
+    ],
+    booking: {
+      title: "Umówimy konsultację",
+      body: "Zostaw numer i wybierz porę. Oddzwonimy i ustalimy termin, na miejscu albo online.",
+      placement: "cennik-konsultacja-u-psychiatry",
+    },
+    related: ["konsultacja-u-psychoterapeuty", "konsultacja-dla-bliskich", "konsultacja-wstepna"],
+  },
+  {
+    slug: "konsultacja-wstepna",
+    group: "inne",
+    anchor: "konsultacja-wstepna",
+    name: "Konsultacja wstępna",
+    price: { amount: "450 zł", unit: "u psychiatry, kwalifikacja do programu stacjonarnego" },
+    short: "Przed przyjęciem lekarz psychiatra ocenia, czy program jest dla pacjenta odpowiedni. Umawiamy ją po rozmowie telefonicznej.",
+    metaTitle: "Konsultacja wstępna u psychiatry przed odwykiem: 450 zł | Insieme",
+    metaDescription:
+      "Konsultacja wstępna u lekarza psychiatry przed leczeniem w ośrodku: 450 zł. Lekarz ocenia, czy program jest odpowiedni i czy potrzebny jest detoks.",
+    title: "Konsultacja wstępna: kwalifikacja u psychiatry przed przyjęciem",
     lead: "Lekarz psychiatra ocenia, czy program stacjonarny jest dla pacjenta odpowiedni i czy przed przyjęciem potrzebne są inne kroki, na przykład detoks.",
     facts: [
       { label: "Z kim", value: "lekarz psychiatra" },
@@ -497,20 +550,22 @@ export const OFFERS: readonly Offer[] = [
         kind: "text",
         title: "Najpierw rozmowa telefoniczna",
         paragraphs: [
-          "Konsultację u psychiatry umawiamy po rozmowie telefonicznej: najpierw ustalamy, czy i kiedy jest potrzebna. Rozmowa jest bezpłatna i nie zobowiązuje do rozpoczęcia terapii.",
+          "Konsultację wstępną umawiamy po rozmowie telefonicznej: najpierw ustalamy, czy i kiedy jest potrzebna. Rozmowa jest bezpłatna i nie zobowiązuje do rozpoczęcia terapii.",
+          "Jeśli chcesz porozmawiać z psychiatrą niezależnie od przyjęcia do ośrodka, umów konsultację u psychiatry.",
         ],
         links: [
           { label: "Program stacjonarny", href: "/cennik/program-stacjonarny" },
+          { label: "Konsultacja u psychiatry", href: "/cennik/konsultacja-u-psychiatry" },
           { label: "Detoks i kwalifikacja", href: "/detoks-i-kwalifikacja" },
         ],
       },
     ],
     booking: {
       title: "Zacznij od rozmowy",
-      body: "Zadzwoń albo zostaw numer. Po rozmowie umówimy konsultację u psychiatry, jeśli będzie potrzebna.",
-      placement: "cennik-konsultacja-psychiatryczna",
+      body: "Zadzwoń albo zostaw numer. Po rozmowie umówimy konsultację wstępną, jeśli będzie potrzebna.",
+      placement: "cennik-konsultacja-wstepna-kwalifikacja",
     },
-    related: ["program-stacjonarny", "detoks", "konsultacja-wstepna"],
+    related: ["program-stacjonarny", "detoks", "konsultacja-u-psychiatry"],
   },
   {
     slug: "detoks",
@@ -533,7 +588,7 @@ export const OFFERS: readonly Offer[] = [
     includesTitle: "Dobrze wiedzieć",
     includes: [
       "nie każdy potrzebuje detoksu: jeśli picie było okresowe, a po przerwie nie pojawiają się objawy odstawienia, terapię często można zacząć bez niego",
-      "o tym, czy detoks jest potrzebny, decyduje lekarz psychiatra w konsultacji kwalifikacyjnej",
+      "o tym, czy detoks jest potrzebny, decyduje lekarz psychiatra w konsultacji wstępnej",
       "zakres i koszt detoksu ustala placówka, która go prowadzi",
       "nagłe przerwanie długotrwałego picia albo przyjmowania leków uspokajających może grozić drgawkami i majaczeniem",
     ],
@@ -555,7 +610,7 @@ export const OFFERS: readonly Offer[] = [
       body: "Zadzwoń albo zostaw numer. Powiemy, jak wygląda kwalifikacja i organizacja detoksu przed przyjęciem do ośrodka.",
       placement: "cennik-detoks",
     },
-    related: ["program-stacjonarny", "konsultacja-psychiatryczna"],
+    related: ["program-stacjonarny", "konsultacja-wstepna"],
   },
 ];
 

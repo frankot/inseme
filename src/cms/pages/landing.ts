@@ -130,7 +130,7 @@ export const landingPage = definePage({
             price: f.text("Cena", { max: 30, hint: "np. „250 zł” albo „bezpłatnie”" }),
             priceNote: f.text("Pod ceną", { max: 60, optional: true }),
             body: f.textarea("Opis", { max: 400 }),
-            link: f.link("Link", { optional: true, hint: "np. /cennik/konsultacja-wstepna" }),
+            link: f.link("Link", { optional: true, hint: "np. /cennik/konsultacja-u-psychoterapeuty" }),
           }),
           { min: 2, max: 4, titleKey: "title" },
         ),
