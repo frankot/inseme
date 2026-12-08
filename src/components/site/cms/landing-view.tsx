@@ -99,6 +99,18 @@ export async function LandingView({ page }: { page: CmsPage }) {
         <Pomagamy content={{ ...data<PomagamyData>("pomagamy"), index: numbers.pomagamy ?? "" }} />
       </CmsSlot>
 
+      <CmsSlot page={page} id="osrodek">
+        <Osrodek
+          content={{ ...osrodekDefaults, ...data<OsrodekData>("osrodek"), index: numbers.osrodek ?? "" }}
+          photos={homePhotos}
+        />
+      </CmsSlot>
+
+      {/* Reviews right after the place: the proof a caller weighs before dialling. */}
+      <CmsSlot page={page} id="opinie">
+        <Opinie content={{ ...opinieDefaults, index: numbers.opinie ?? "" }} />
+      </CmsSlot>
+
       <CmsSlot page={page} id="kontakt">
         <PierwszyKontakt
           content={{
@@ -117,23 +129,12 @@ export async function LandingView({ page }: { page: CmsPage }) {
         />
       </CmsSlot>
 
-      {/*
-        Near the top, not seventh. Most people who ring are ringing about themselves,
-        and for someone still asking "is this even a problem yet?" ten
-        questions are a far smaller step than a phone call.
-      */}
+      {/* Switched off since Dec 8, 2026; „Pierwszy kontakt” links to /testy instead. */}
       <CmsSlot page={page} id="test">
         <TestPrzesiewowy test={test} contact={contact} content={{ ...testDefaults, index: numbers.test ?? "" }} />
       </CmsSlot>
 
-      <CmsSlot page={page} id="osrodek">
-        <Osrodek
-          content={{ ...osrodekDefaults, ...data<OsrodekData>("osrodek"), index: numbers.osrodek ?? "" }}
-          photos={homePhotos}
-        />
-      </CmsSlot>
-
-      {/* 04 reads into the picked (or newest) article; with none, the price list keeps the slot. */}
+      {/* Switched off since Dec 8, 2026. When on: the picked (or newest) article, else the price list. */}
       <CmsSlot page={page} id="poradnik">
         {article ? (
           <Poradnik
@@ -150,10 +151,6 @@ export async function LandingView({ page }: { page: CmsPage }) {
           members={team}
           content={{ ...teamTeaserDefaults, ...zespol, index: numbers.zespol ?? "" }}
         />
-      </CmsSlot>
-
-      <CmsSlot page={page} id="opinie">
-        <Opinie content={{ ...opinieDefaults, index: numbers.opinie ?? "" }} />
       </CmsSlot>
 
       <CmsSlot page={page} id="faq">

@@ -71,7 +71,8 @@ export const opinieDefaults: OpinieContent = {
     },
   ],
   rating: 5,
-  count: 25,
+  // Google, as the user read it on Dec 8, 2026. Update with the profile.
+  count: 27,
   sourceNote:
     "Opinie pochodzą z portali zewnętrznych i zostały przytoczone bez zmiany ich treści.",
   reviews: [

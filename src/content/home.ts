@@ -17,6 +17,11 @@ export type SiteContact = {
   phone: string;
   /** E.164-ish form for `tel:` hrefs. */
   phoneHref: string;
+  /**
+   * The WhatsApp chat link: the address set under Ustawienia → WhatsApp, or,
+   * while that is empty, wa.me with the main phone number.
+   */
+  whatsappHref: string;
   email: string;
   addressLine1: string;
   addressLine2: string;
@@ -34,6 +39,7 @@ export const GOOGLE_BUSINESS_PROFILE_URL = "https://maps.google.com/?cid=1628694
 export const contactDefaults: SiteContact = {
   phone: "669 916 005",
   phoneHref: "+48669916005",
+  whatsappHref: "https://wa.me/48669916005",
   email: "kontakt@osrodek-insieme.pl",
   addressLine1: "ul. Świerkowa 13",
   addressLine2: "05-506 Magdalenka",
@@ -55,7 +61,11 @@ export type HeroContent = {
   title: string;
   lead: string;
   ctaLabel: string;
-  /** Short reassurances under the hero CTA. Empty array renders nothing. */
+  /**
+   * The facts strip under the hero's call buttons (Dec 8, 2026: concrete
+   * facts in place of the old reassurances; no price, by the user's choice).
+   * Empty array renders nothing.
+   */
   trust: string[];
   /** Registry number rendered below the main title. */
   rpwdl: { statement?: string; label: string; number: string };
@@ -68,9 +78,10 @@ export const heroDefaults: HeroContent = {
   lead: "Pierwsza rozmowa służy temu, żeby ustalić, co się dzieje i jaka forma pomocy będzie odpowiednia. Nie wymaga żadnego przygotowania — nie musisz mieć diagnozy ani wiedzieć, od czego zacząć. Sam kontakt z nami nie zobowiązuje do rozpoczęcia terapii.",
   ctaLabel: "Zadzwoń: 669 916 005",
   trust: [
-    "możliwość przyjęcia w krótkim terminie",
-    "kwalifikacja do leczenia przez lekarza psychiatrę",
-    "28 dni intensywnej terapii stacjonarnej + program ambulatoryjny",
+    "28 dni terapii",
+    "do 12 osób w grupie",
+    "kwalifikacja u psychiatry",
+    "bez skierowania",
     "dyskrecja i poufność",
   ],
   rpwdl: {
@@ -303,8 +314,9 @@ export const pierwszyKontaktDefaults: PierwszyKontaktContent = {
       ],
       note: "Nie musisz podejmować decyzji od razu.",
       ctaLabel: "Zadzwoń teraz",
-      secondaryLabel: "Najpierw wypełnij test",
-      secondaryHref: "#test",
+      // The test section is off the homepage (Dec 8, 2026); the test page stays.
+      secondaryLabel: "Nie wiesz, czy to już problem? Zrób test",
+      secondaryHref: "/testy/czy-to-juz-problem",
     },
     {
       id: "family",

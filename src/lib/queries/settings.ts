@@ -36,6 +36,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
       phone,
       // `tel:` needs digits; editors type the spaced, readable form.
       phoneHref: toTelHref(phone),
+      whatsappHref: toWhatsAppHref(row.whatsapp, phone),
       email: row.email?.trim() || contactDefaults.email,
       addressLine1: address?.addressLine1 || contactDefaults.addressLine1,
       addressLine2: address?.addressLine2 || contactDefaults.addressLine2,
@@ -77,6 +78,19 @@ export async function getNotifyEmail(): Promise<string | null> {
   if (env.NOTIFY_EMAIL) return env.NOTIFY_EMAIL;
   const contact = await getSiteContact();
   return contact.email || null;
+}
+
+/**
+ * The WhatsApp chat link from the Ustawienia field, which editors fill either
+ * with a full address („https://wa.me/…”) or just a number („+48 669 916
+ * 005”). A number becomes wa.me/<digits>; an empty field falls back to the
+ * main phone. Without this a bare number was a relative link to /+48….
+ */
+export function toWhatsAppHref(value: string | null | undefined, phone: string): string {
+  const raw = value?.trim() ?? "";
+  if (/^https?:\/\//i.test(raw)) return raw;
+  const digits = toTelHref(raw || phone).replace(/^\+/, "");
+  return `https://wa.me/${digits.length >= 9 ? digits : toTelHref(phone).replace(/^\+/, "")}`;
 }
 
 /** "669 916 005" → "+48669916005"; an already-prefixed number is left alone. */

@@ -14,6 +14,12 @@ import { FAQ_FEATURED_MAX } from "@/lib/validations/content";
  * The homepage (plans/CMS_PLAN.md §7). Kontakt (08) and the footer stay in
  * code until a global phase; Opinie is listed but locked — the reviews are
  * hardcoded verbatim quotes and are not editable here yet.
+ *
+ * The order here is the order on the page and of its numbers. Since Dec 8,
+ * 2026 (plans/INSIEME_ZMIANY_STRON_2026-12-03.md): what we treat, the place,
+ * the reviews, then the first contact, the team and the questions. The test
+ * and „Z poradnika” are switched off in the published doc, not deleted, so
+ * the owner can switch them back on.
  */
 
 export const LANDING_TITLE = "Ośrodek leczenia uzależnień Warszawa – Magdalenka | Insieme";
@@ -60,8 +66,9 @@ export const landingPage = definePage({
         eyebrow: f.text("Nadtytuł", { max: 90 }),
         title: f.textarea("Tytuł", { max: 90 }),
         lead: f.textarea("Wstęp", { max: 400 }),
-        trust: f.list("Zapewnienia pod przyciskiem", f.text("Zapewnienie", { max: 70 }), {
-          max: 4,
+        trust: f.list("Pasek faktów pod przyciskami", f.text("Fakt", { max: 40 }), {
+          max: 5,
+          hint: "Krótkie, konkretne fakty, np. „28 dni terapii”, „bez skierowania”.",
         }),
         rpwdl: f.group("Wpis do RPWDL", {
           statement: f.text("Zdanie nad numerem", { max: 90, optional: true }),
@@ -99,6 +106,35 @@ export const landingPage = definePage({
       }),
     }),
     defineSection({
+      id: "osrodek",
+      label: "Ośrodek",
+      numbered: true,
+      fields: f.group("Ośrodek", {
+        eyebrow: f.text("Nadtytuł", { max: 40 }),
+        title: f.textarea("Tytuł", { max: 120 }),
+        body: f.textarea("Opis", { max: 500 }),
+        stats: f.list(
+          "Liczby",
+          f.group("Liczba", {
+            value: f.text("Wartość", { max: 12 }),
+            label: f.text("Podpis", { max: 40 }),
+          }),
+          { max: 4, titleKey: "value" },
+        ),
+        // No photo fields: the mosaic shows the gallery photos starred in
+        // /admin/gallery (up to four, in gallery order), with the figures in
+        // `osrodekDefaults` as the fallback while none are.
+      }),
+    }),
+    defineSection({
+      id: "opinie",
+      label: "Opinie",
+      numbered: true,
+      locked:
+        "Opinie to cytaty z Google i osrodkiterapii.pl, wpisane w kodzie (content/opinie.ts). Edycja w CMS — wkrótce.",
+      fields: f.group("Opinie", {}),
+    }),
+    defineSection({
       id: "kontakt",
       label: "Pierwszy kontakt",
       numbered: true,
@@ -119,27 +155,6 @@ export const landingPage = definePage({
         testId: f.ref("Test na stronie głównej", "test", {
           hint: "Puste = test „Czy to już problem?”. Tytuł i opis pochodzą z samego testu.",
         }),
-      }),
-    }),
-    defineSection({
-      id: "osrodek",
-      label: "Ośrodek",
-      numbered: true,
-      fields: f.group("Ośrodek", {
-        eyebrow: f.text("Nadtytuł", { max: 40 }),
-        title: f.textarea("Tytuł", { max: 120 }),
-        body: f.textarea("Opis", { max: 500 }),
-        stats: f.list(
-          "Liczby",
-          f.group("Liczba", {
-            value: f.text("Wartość", { max: 12 }),
-            label: f.text("Podpis", { max: 40 }),
-          }),
-          { max: 4, titleKey: "value" },
-        ),
-        // No photo fields: the mosaic shows the gallery photos starred in
-        // /admin/gallery (up to four, in gallery order), with the figures in
-        // `osrodekDefaults` as the fallback while none are.
       }),
     }),
     defineSection({
@@ -166,14 +181,6 @@ export const landingPage = definePage({
           hint: "Puste = pierwsze cztery osoby według kolejności w Zespole.",
         }),
       }),
-    }),
-    defineSection({
-      id: "opinie",
-      label: "Opinie",
-      numbered: true,
-      locked:
-        "Opinie to cytaty z Google i osrodkiterapii.pl, wpisane w kodzie (content/opinie.ts). Edycja w CMS — wkrótce.",
-      fields: f.group("Opinie", {}),
     }),
     defineSection({
       id: "faq",

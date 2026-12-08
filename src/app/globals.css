@@ -354,6 +354,15 @@
   body {
     @apply bg-background text-foreground;
   }
+  /*
+   * Tailwind 4 leaves buttons on the default arrow cursor; links already get
+   * the hand. Buttons that act like links (the hero's „Poproś o telefon”,
+   * close ×, form choices) should look clickable too.
+   */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
   html {
     @apply font-sans;
   }
@@ -479,15 +488,22 @@
   }
 }
 
-/** Inline "read more" link whose arrow drifts on hover. */
+/**
+ * Inline "read more" link whose arrow drifts on hover. The arrow moves with a
+ * transform, not a wider gap: growing the gap made the link (and a button
+ * around it) 5px wider on hover, which reflowed the homepage hero.
+ */
 @utility link-arrow {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  transition: gap 0.3s ease;
 
-  &:hover {
-    gap: 14px;
+  & > :last-child {
+    transition: transform 0.3s ease;
+  }
+
+  &:hover > :last-child {
+    transform: translateX(5px);
   }
 }
 

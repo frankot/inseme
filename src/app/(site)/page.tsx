@@ -22,12 +22,12 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * The homepage is a summary with a hierarchy, not the whole site.
  *
- * Its one job is the phone call, so the order runs: what you treat (01), what
- * happens if you ring (02), the test for anyone not ready to ring (03), then
- * the proof a person weighs before dialling — the place, the reading, the
- * people, the reviews — and only then the questions and the form. Numbers
- * shift down by one while 01 is switched off. The copy and the picks come from
- * the CMS (`/admin/cms/strona-glowna`); the order is code.
+ * Its one job is the phone call: the hero carries the call button, the
+ * callback and the facts strip, because that is where almost every tap
+ * happens. Below it (since Dec 8, 2026): what you treat, the place, the
+ * reviews, what happens if you ring, the people, then the questions and the
+ * form. The test and „Z poradnika” are switched off in the CMS. The copy and
+ * the picks come from the CMS (`/admin/cms/strona-glowna`); the order is code.
  */
 export default async function HomePage() {
   const page = await getCmsPage("landing");

@@ -1,11 +1,18 @@
 import { SiteHeader } from "@/components/site/chrome/site-header";
 import { Cta } from "@/components/site/ui/cta";
+import { HeroCallback } from "@/components/site/ui/hero-callback";
 import { SiteImage } from "@/components/site/ui/site-image";
+import { WhatsAppIcon } from "@/components/site/ui/whatsapp-icon";
 import {
+  GOOGLE_BUSINESS_PROFILE_URL,
   heroDefaults,
   type HeroContent,
   type SiteContact,
 } from "@/content/home";
+import { opinieDefaults } from "@/content/opinie";
+
+/** „5,0” — the Polish decimal comma. */
+const ratingLabel = (rating: number) => rating.toFixed(1).replace(".", ",");
 
 /**
  * The transparent header lives inside the hero so it sits on the photograph and
@@ -85,20 +92,72 @@ export function Hero({
           <p className="max-w-[27em] text-lead text-on-dark-lead">
             {content.lead}
           </p>
-          <Cta
-            href={`tel:${contact.phoneHref}`}
-            variant="light"
-            className="tabular-nums"
-          >
-            Zadzwoń: {contact.phone}
-          </Cta>
+          {/*
+            The ways to get in touch, as one block. First row: the call — it
+            takes most of the homepage's taps — and WhatsApp beside it at the
+            same height. Second row, quieter: the callback (a centred modal, so
+            the hero keeps its height) and the Google rating, split by a hairline.
+          */}
+          <div className="flex w-full flex-col gap-4 tab:w-auto">
+            <div className="flex items-stretch gap-2.5">
+              <Cta
+                href={`tel:${contact.phoneHref}`}
+                variant="light"
+                className="grow justify-between gap-6 tabular-nums tab:grow-0"
+              >
+                Zadzwoń: {contact.phone}
+              </Cta>
+              <a
+                href={contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Napisz na WhatsAppie"
+                title="Napisz na WhatsAppie"
+                // Square, the call button's height: its 2 × 15px padding plus one
+                // line of body text.
+                className="flex size-[calc(var(--text-body)*var(--text-body--line-height)+30px)] shrink-0 items-center justify-center border border-bone/35 text-bone transition-colors hover:border-[#25D366] hover:text-[#25D366]"
+              >
+                <WhatsAppIcon className="size-[28px]" />
+              </a>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <HeroCallback className="text-meta" />
+              {opinieDefaults.rating !== null && opinieDefaults.count !== null && (
+                <>
+                  <span aria-hidden className="hidden h-3.5 w-px bg-bone/25 min-[400px]:block" />
+                  <a
+                    href={GOOGLE_BUSINESS_PROFILE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 text-meta text-on-dark-lead transition-colors hover:text-bone"
+                  >
+                    <span aria-hidden className="text-sage-300">★</span>
+                    <span className="tabular-nums">
+                      {ratingLabel(opinieDefaults.rating)} w Google · {opinieDefaults.count} opinii
+                    </span>
+                  </a>
+                </>
+              )}
+            </div>
+          </div>
         </div>
 
+        {/*
+          The facts strip: what a caller asks first, in a few words each. Two
+          columns on a phone, one row with hairlines between from a tablet up.
+        */}
         {content.trust.length > 0 && (
-          <ul className="m-0 flex list-none flex-wrap gap-x-[clamp(18px,2.4vw,34px)] gap-y-2 p-0 desk:grid desk:grid-cols-[repeat(2,max-content)] desk:gap-x-[clamp(32px,4vw,64px)] text-meta text-on-dark-lead">
-            {content.trust.map((item) => (
-              <li key={item} className="flex items-center gap-2.5">
-                <span aria-hidden className="block size-[5px] bg-sage-300" />
+          <ul className="m-0 grid list-none grid-cols-2 gap-x-6 gap-y-2.5 p-0 text-meta text-on-dark tab:flex tab:flex-wrap tab:gap-y-2">
+            {content.trust.map((item, i) => (
+              <li
+                key={item}
+                className={
+                  i === 0
+                    ? "flex items-center gap-2.5 tab:pr-[clamp(14px,1.6vw,24px)]"
+                    : "flex items-center gap-2.5 tab:border-l tab:border-bone/20 tab:px-[clamp(14px,1.6vw,24px)]"
+                }
+              >
+                <span aria-hidden className="block size-[5px] shrink-0 bg-sage-300 tab:hidden" />
                 {item}
               </li>
             ))}
