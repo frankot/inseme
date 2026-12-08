@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { useSiteContact } from "@/components/site/chrome/site-settings";
+import { WhatsAppIcon } from "@/components/site/ui/whatsapp-icon";
 import type { SiteContact } from "@/content/home";
 import { cn } from "@/lib/utils";
 
@@ -57,14 +58,29 @@ export function StickyCallBar({
         )}
         style={{ height: BAR_HEIGHT, paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        {/* The whole dark strip is the link: the number, centred, nothing else. */}
-        <a
-          href={`tel:${contact.phoneHref}`}
-          aria-label={`Zadzwoń: ${contact.phone}`}
-          className="flex h-full w-full items-center justify-center font-heading text-[21px] font-medium tracking-[0.03em] tabular-nums text-bone transition-colors active:bg-ink-700"
-        >
-          {contact.phone}
-        </a>
+        {/*
+          The number takes the strip and stays one big tap target; WhatsApp is a
+          square at its right end behind a hairline (Dec 8, 2026).
+        */}
+        <div className="flex h-full">
+          <a
+            href={`tel:${contact.phoneHref}`}
+            aria-label={`Zadzwoń: ${contact.phone}`}
+            className="flex h-full min-w-0 flex-1 items-center justify-center font-heading text-[21px] font-medium tracking-[0.03em] tabular-nums text-bone transition-colors active:bg-ink-700"
+          >
+            {contact.phone}
+          </a>
+          <a
+            href={contact.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Napisz na WhatsAppie"
+            className="flex h-full shrink-0 items-center justify-center border-l border-bone/15 text-bone transition-colors active:bg-ink-700"
+            style={{ width: BAR_H }}
+          >
+            <WhatsAppIcon className="size-[22px]" />
+          </a>
+        </div>
       </div>
     </>
   );

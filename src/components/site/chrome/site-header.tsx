@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 import { useSiteContact } from "@/components/site/chrome/site-settings";
 import { SiteImage } from "@/components/site/ui/site-image";
+import { WhatsAppIcon } from "@/components/site/ui/whatsapp-icon";
 import type { SiteContact } from "@/content/home";
 import {
   barLinks,
@@ -471,8 +472,9 @@ function Bar({
       )}
     >
       {/* Tablet: the links are in the burger, so the phone takes their track. */}
-      <div className="hidden justify-self-start tab:flex bar:hidden">
+      <div className="hidden items-center gap-2 justify-self-start tab:flex bar:hidden">
         <PhoneLink contact={contact} dark={dark} compact={compact} />
+        {compact && <WhatsAppLink href={contact.whatsappHref} />}
       </div>
 
       <nav
@@ -516,8 +518,9 @@ function Bar({
       </Link>
 
       <div className="col-start-3 flex items-center justify-self-end gap-gutter">
-        <div className="hidden bar:flex">
+        <div className="hidden items-center gap-2 bar:flex">
           <PhoneLink contact={contact} dark={dark} compact={compact} />
+          {compact && <WhatsAppLink href={contact.whatsappHref} />}
         </div>
 
         <button
@@ -571,6 +574,26 @@ function PhoneLink({
         )}
       />
       <span>{contact.phone}</span>
+    </a>
+  );
+}
+
+/**
+ * WhatsApp beside the number on the compact bar (Dec 8, 2026): the plain
+ * glyph, no box, turning WhatsApp green on hover. The padding only widens
+ * the tap target. The hero bar leaves it out: the hero has its own button.
+ */
+function WhatsAppLink({ href }: { href: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Napisz na WhatsAppie"
+      title="Napisz na WhatsAppie"
+      className="flex shrink-0 items-center justify-center p-1.5 text-ink-900 transition-colors hover:text-[#25D366]"
+    >
+      <WhatsAppIcon className="size-[20px]" />
     </a>
   );
 }
