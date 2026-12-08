@@ -1,6 +1,7 @@
 import { ConsentSettingsButton } from "@/components/site/chrome/consent";
 import { Container } from "@/components/site/ui/container";
 import { SiteImage } from "@/components/site/ui/site-image";
+import { WhatsAppIcon } from "@/components/site/ui/whatsapp-icon";
 import {
   footerDefaults,
   type FooterContent,
@@ -80,6 +81,12 @@ export async function SiteFooter({
           <FooterLink href={`tel:${contact.phoneHref}`}>
             {contact.phone}
           </FooterLink>
+          <FooterLink href={contact.whatsappHref} external>
+            <span className="inline-flex items-center gap-2">
+              <WhatsAppIcon className="size-[14px] shrink-0" />
+              WhatsApp
+            </span>
+          </FooterLink>
           <FooterLink href={`mailto:${contact.email}`}>
             {contact.email}
           </FooterLink>
@@ -146,13 +153,17 @@ function FooterColumn({
 function FooterLink({
   href,
   children,
+  external = false,
 }: {
   href: string;
   children: React.ReactNode;
+  /** Opens in a new tab, e.g. a WhatsApp chat. */
+  external?: boolean;
 }) {
   return (
     <a
       href={href}
+      {...(external && { target: "_blank", rel: "noopener noreferrer" })}
       className="text-[13.5px] leading-[1.7] text-on-dark-lead transition-colors hover:text-sage-300"
     >
       {children}

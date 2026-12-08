@@ -143,21 +143,14 @@ export function Hero({
         </div>
 
         {/*
-          The facts strip: what a caller asks first, in a few words each. Two
-          columns on a phone, one row with hairlines between from a tablet up.
+          The facts strip: what a caller asks first, in a few words each, each
+          on its green dot. Two columns on a phone, one row from a tablet up.
         */}
         {content.trust.length > 0 && (
-          <ul className="m-0 grid list-none grid-cols-2 gap-x-6 gap-y-2.5 p-0 text-meta text-on-dark tab:flex tab:flex-wrap tab:gap-y-2">
-            {content.trust.map((item, i) => (
-              <li
-                key={item}
-                className={
-                  i === 0
-                    ? "flex items-center gap-2.5 tab:pr-[clamp(14px,1.6vw,24px)]"
-                    : "flex items-center gap-2.5 tab:border-l tab:border-bone/20 tab:px-[clamp(14px,1.6vw,24px)]"
-                }
-              >
-                <span aria-hidden className="block size-[5px] shrink-0 bg-sage-300 tab:hidden" />
+          <ul className="m-0 grid list-none grid-cols-2 gap-x-6 gap-y-2.5 p-0 text-meta text-on-dark tab:flex tab:flex-wrap tab:gap-x-[clamp(22px,2.6vw,40px)] tab:gap-y-2">
+            {content.trust.map((item) => (
+              <li key={item} className="flex items-center gap-2.5">
+                <span aria-hidden className="block size-[5px] shrink-0 bg-sage-300" />
                 {item}
               </li>
             ))}

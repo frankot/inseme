@@ -1,5 +1,6 @@
 import { ContactForm } from "@/components/site/ui/contact-form";
 import { StickySplit } from "@/components/site/ui/sticky-split";
+import { WhatsAppIcon } from "@/components/site/ui/whatsapp-icon";
 import { footerDefaults, type SiteContact } from "@/content/home";
 
 /**
@@ -57,6 +58,16 @@ export function KontaktGrid({
               {contact.hours}
             </p>
           )}
+          <a
+            href={contact.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="contact"
+            className="mt-4 flex items-center gap-2.5 text-[15px] text-on-dark transition-colors hover:text-[#25D366]"
+          >
+            <WhatsAppIcon className="size-[20px] shrink-0" />
+            Napisz na WhatsAppie
+          </a>
           <a
             href={`mailto:${contact.email}`}
             className="mt-4 block border-t border-on-dark-3/16 pt-3 text-[15px] text-on-dark-muted transition-colors hover:text-on-dark"
