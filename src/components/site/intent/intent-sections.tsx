@@ -9,18 +9,22 @@ import { Section, type SectionTone } from "@/components/site/ui/section";
 import { SiteImage } from "@/components/site/ui/site-image";
 import { Slab } from "@/components/site/ui/slab";
 import { StickySplit } from "@/components/site/ui/sticky-split";
+import { TeamCard } from "@/components/site/ui/team-card";
 import type { SiteContact } from "@/content/home";
+import { opinieDefaults } from "@/content/opinie";
 import type {
   IntentCards,
   IntentFeature,
   IntentImage,
   IntentIntro,
   IntentPageContent,
+  IntentProof,
   IntentStatement,
   IntentSteps,
 } from "@/content/intent/types";
 import type { ProgramPoint } from "@/content/program";
 import type { FaqEntry } from "@/lib/queries/faq";
+import type { TeamCardData } from "@/lib/queries/team";
 import { faqJsonLd } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
 
@@ -140,12 +144,21 @@ export function IntentIntroSection({
             </Cta>
           </Reveal>
 
-          <Reveal delay={120}>
+          {/*
+            On a desktop the photograph stays in view while the title, the lead
+            and the short answer scroll past (they run much longer than it),
+            stopping under the sticky bar like StickySplit's aside. Capped to the
+            screen height so its caption stays visible on a short laptop.
+          */}
+          <Reveal
+            delay={120}
+            className="desk:sticky desk:top-[calc(var(--nav-h-sticky)+clamp(20px,2.4vw,40px))]"
+          >
             <Photo
               image={intro.image}
               preload
               sizes="(max-width: 1023px) 100vw, 44vw"
-              className="aspect-[4/3] desk:aspect-[4/5]"
+              className="aspect-[4/3] desk:aspect-[4/5] desk:max-h-[calc(100svh-var(--nav-h-sticky)-8rem)]"
               // Faces sit high in a portrait photo; a centred 4:3 crop cuts them.
               imgClassName="object-top desk:object-center"
             />
@@ -158,7 +171,10 @@ export function IntentIntroSection({
 
 /* ------------------------------------------------------------------ steps */
 
-/** Pierwszy kontakt's step rows: big light numeral, the step, what it means. */
+/**
+ * Pierwszy kontakt's step rows: big light numeral, the step, what it means.
+ * Also the call-to-admission timeline, whose steps carry a „when” label.
+ */
 export function IntentStepsSection({
   steps,
   index,
@@ -188,9 +204,16 @@ export function IntentStepsSection({
             <span className="font-heading text-[clamp(26px,2.6vw,38px)] font-light leading-[.9] tracking-[-0.04em] tabular-nums text-clay-300">
               {String(i + 1).padStart(2, "0")}
             </span>
-            <h3 className="text-[clamp(20px,1.8vw,26px)] leading-[1.2] tracking-[-0.026em] text-ink-900">
-              {step.title}
-            </h3>
+            <div>
+              {step.when && (
+                <span className="mb-2 block text-eyebrow leading-[1.6] uppercase tracking-[0.2em] text-clay-600">
+                  {step.when}
+                </span>
+              )}
+              <h3 className="text-[clamp(20px,1.8vw,26px)] leading-[1.2] tracking-[-0.026em] text-ink-900">
+                {step.title}
+              </h3>
+            </div>
             <p className="col-start-2 text-pretty text-body text-ink-400 tab:col-start-3">
               {step.body}
             </p>
@@ -547,6 +570,94 @@ export function IntentRelatedSection({
           className="border-t border-white/12 pt-[clamp(24px,2.6vw,32px)] desk:border-t-0 desk:border-l desk:pt-0 desk:pl-16"
         />
       </Reveal>
+    </Section>
+  );
+}
+
+/* ------------------------------------------------------------------ proof */
+
+/**
+ * Who treats and what others say (Dec 8, 2026): the review totals from both
+ * sources on the left, each linking to its page, and the picked team members
+ * as the /zespol cards on the right. The totals come from `content/opinie.ts`,
+ * the same numbers the homepage shows.
+ */
+export function IntentProofSection({
+  proof,
+  members,
+  index,
+  placement,
+}: {
+  proof: IntentProof;
+  members: TeamCardData[];
+  index: string;
+  placement: Placement;
+}) {
+  const google = opinieDefaults.sources.find((source) => source.id === "google");
+  const totals = [
+    ...(opinieDefaults.rating != null && opinieDefaults.count != null && google
+      ? [{ key: "google", rating: opinieDefaults.rating, label: `${opinieDefaults.count} opinii w Google`, url: google.url }]
+      : []),
+    ...opinieDefaults.sources
+      .filter((source) => source.rating != null && source.count != null)
+      .map((source) => ({
+        key: source.id,
+        rating: source.rating ?? 0,
+        label: `${source.count} opinii na ${source.name}`,
+        url: source.url,
+      })),
+  ];
+
+  return (
+    <Section
+      id={proof.id}
+      index={index}
+      {...placement}
+      label={proof.label}
+      title={proof.title}
+      lead={proof.lead}
+      action={proof.link && <Cta href={proof.link.href}>{proof.link.label}</Cta>}
+    >
+      <div className="grid gap-x-[clamp(32px,5vw,96px)] gap-y-10 desk:[grid-template-columns:minmax(0,4fr)_minmax(0,8fr)]">
+        <Reveal>
+          <ul className="m-0 grid list-none content-start gap-6 p-0 tab:grid-cols-2 desk:grid-cols-1">
+            {totals.map((total) => (
+              <li key={total.key} className="border-t border-line-strong pt-4">
+                <span className="flex items-baseline gap-4">
+                  <span className="font-heading text-[clamp(34px,3vw,46px)] leading-none tracking-[-0.03em] tabular-nums text-ink-900">
+                    {total.rating.toFixed(1).replace(".", ",")}
+                  </span>
+                  <span aria-label={`Ocena ${total.rating} na 5`} className="text-[15px] tracking-[0.12em] text-sage-600">
+                    ★★★★★
+                  </span>
+                </span>
+                <a
+                  href={total.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-arrow mt-2 text-meta text-ink-500 transition-colors hover:text-ink-900"
+                >
+                  <span>{total.label}</span>
+                  <span aria-hidden>→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        {members.length > 0 && (
+          <div className="grid gap-gap tab:grid-cols-2">
+            {members.map((member, i) => (
+              <TeamCard
+                key={member.id}
+                member={member}
+                delay={i * 70}
+                sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 30vw"
+              />
+            ))}
+          </div>
+        )}
+      </div>
     </Section>
   );
 }

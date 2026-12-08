@@ -1,10 +1,10 @@
 import { Cta } from "@/components/site/ui/cta";
 import { Reveal } from "@/components/site/ui/reveal";
-import { Section } from "@/components/site/ui/section";
+import { Section, type SectionTone } from "@/components/site/ui/section";
 import type { KosztContent } from "@/content/home";
 
-/** Keeps "18 000 zł" on one line: no break inside an amount or before "zł". */
-const amounts = (text: string) => text.replace(/(\d) (?=\d{3}\b|zł)/g, "$1 ");
+/** Keeps "18 000 zł" and "2027 r." on one line: no break inside an amount or before "zł" or "r.". */
+const amounts = (text: string) => text.replace(/(\d) (?=\d{3}\b|zł|r\.)/g, "$1 ");
 
 /**
  * „Koszt i terminy” (Dec 8, 2026): what it costs, in the order a caller meets
@@ -13,10 +13,21 @@ const amounts = (text: string) => text.replace(/(\d) (?=\d{3}\b|zł)/g, "$1 ");
  * Straight after „W czym pomagamy”, in the slot the NFZ article used to hold:
  * the price was the first question on the phone and nowhere on the homepage.
  */
-export function Koszt({ content }: { content: KosztContent }) {
+export function Koszt({
+  content,
+  id = "koszt-i-terminy",
+  placement,
+}: {
+  content: KosztContent;
+  /** The anchor; the service pages use their own. */
+  id?: string;
+  /** Sheet or ground, where a page alternates them (the intent pages). */
+  placement?: { raised: boolean; tone: SectionTone };
+}) {
   return (
     <Section
-      id="koszt-i-terminy"
+      id={id}
+      {...placement}
       index={content.index}
       label={content.eyebrow}
       title={content.title}

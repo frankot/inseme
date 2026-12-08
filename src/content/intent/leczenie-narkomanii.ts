@@ -16,12 +16,31 @@ import type { IntentPageContent } from "./types";
  * ⚠️ Placeholder copy. Needs a therapist's read, the doctor's read of the
  * detox and medication lines, and the lawyer's (art. 14) before launch.
  * Photos are the site's placeholders.
+ *
+ * Dec 8, 2026 (SEO rebuild, the user's picks): three optional sections after
+ * „W Insieme” — the call-to-admission timeline (the owner's times: admission
+ * the same or the next week, detox 3 days then straight to therapy),
+ * „Ile kosztuje odwyk narkotykowy” with an NFZ comparison for DRUG treatment
+ * (figures from the published NFZ article: NFZ data for Mazowieckie,
+ * October 2026), and review totals with two team cards. Only facts already on
+ * the site or confirmed by the owner.
+ *
+ * The owner's answers (Dec 8, 2026): adults only; no admission in active
+ * psychosis (hospital first); no fixed number of clean days, the doctor
+ * decides; detox lasts 3 days at least for alcohol and can take weeks for
+ * opioids and tranquillisers. The detailed answers are FAQ rows („narkotyki”).
+ *
+ * The panel copy is the source for intro … feature: the client rewrote much of
+ * it there, and on Dec 8, 2026 a dozen passages were reworded in the owner's
+ * voice from her answers („co do zasady”, „ostatnie zdanie ma lekarz”, „nie
+ * dzielimy grup według substancji”, „im bardziej jest «w ośrodku»…”). The
+ * defaults below for those sections are the older seed.
  */
 export const leczenieNarkomaniiDefaults: IntentPageContent = {
   path: "/leczenie-narkomanii",
   metaTitle: "Odwyk narkotykowy pod Warszawą — prywatny ośrodek | Insieme",
   metaDescription:
-    "Odwyk narkotykowy w Magdalence pod Warszawą: 4 tygodnie terapii stacjonarnej za 18 000 zł, nocleg, wyżywienie i całodobowa opieka. Konsultacja od 250 zł.",
+    "Odwyk narkotykowy pod Warszawą: 28 dni terapii stacjonarnej za 18 000 zł, bez skierowania, przyjęcie zwykle w tym samym albo kolejnym tygodniu. Konsultacja od 250 zł.",
   breadcrumbHome: "Strona główna",
   breadcrumbLabel: "Leczenie narkomanii",
 
@@ -188,6 +207,103 @@ export const leczenieNarkomaniiDefaults: IntentPageContent = {
       { value: "Psychiatra", label: "Kwalifikacja" },
     ],
     link: { label: "Zobacz program terapii", href: "/program" },
+  },
+
+  timeline: {
+    id: "od-telefonu-do-przyjecia",
+    label: "Terminy",
+    title: "Od telefonu do przyjęcia",
+    lead: [
+      "Tak zwykle wygląda droga od pierwszej rozmowy do pierwszego dnia terapii. Co do zasady nie ma jednej ścieżki dla wszystkich: kolejność i terminy ustalamy w rozmowie, a w sprawach zdrowia ostatnie zdanie ma lekarz.",
+    ],
+    steps: [
+      {
+        title: "Telefon",
+        when: "dziś",
+        body: "Opowiesz, co i jak długo bierzesz i czy były wcześniejsze próby leczenia. Nie potrzebujesz skierowania i nie musisz podawać nazwiska.",
+      },
+      {
+        title: "Konsultacja wstępna u psychiatry",
+        when: "przed przyjęciem",
+        body: "Lekarz ocenia stan zdrowia, ryzyko powikłań odstawienia i to, czy przed terapią potrzebny jest detoks. Konsultacja kosztuje 450 zł; jeśli pobyt zacznie się w ciągu 14 dni, wliczamy ją w jego cenę.",
+      },
+      {
+        title: "Detoks, jeśli jest potrzebny",
+        when: "od kilku dni do kilku tygodni",
+        body: "Gdy odstawienie wymaga opieki lekarza, pomagamy zorganizować detoks w placówce partnera. Przy narkotykach i lekach uspokajających trwa zwykle dłużej niż przy alkoholu, czasem kilka tygodni: zależy od substancji, dawek, czasu brania i stanu zdrowia. Po nim zaczynasz terapię.",
+      },
+      {
+        title: "Przyjęcie do ośrodka",
+        when: "zwykle w tym samym albo w kolejnym tygodniu",
+        body: "Przyjeżdżasz do Magdalenki i zaczynasz 28 dni terapii stacjonarnej. Termin ustalamy w pierwszej rozmowie; jeśli potrzebny jest detoks, przyjmujemy cię zaraz po nim.",
+      },
+    ],
+    note: "Warunkiem rozpoczęcia terapii jest kilkudniowy lub dłuższy okres bez substancji, zależnie od tego, co było brane. Leczymy wyłącznie osoby pełnoletnie i nie przyjmujemy osób w aktywnej psychozie: wtedy pierwszym krokiem jest leczenie szpitalne.",
+    link: { label: "Kroki i koszty przed przyjęciem", href: "/cennik/program-stacjonarny#przed-przyjeciem" },
+  },
+
+  koszt: {
+    id: "koszt",
+    eyebrow: "Koszt",
+    title: "Ile kosztuje odwyk narkotykowy",
+    lead: "Pierwsza rozmowa nic nie kosztuje. Cena leczenia zależy od formy, którą dobieramy wspólnie: od weekendowego oddziału dziennego po 28 dni terapii w ośrodku.",
+    link: { label: "Pełny cennik", href: "/cennik" },
+    steps: [
+      {
+        title: "Rozmowa telefoniczna",
+        price: "bezpłatnie",
+        body: "Opowiesz, co się dzieje, a my powiemy, jaka forma pomocy będzie odpowiednia. Nie musisz podawać nazwiska.",
+      },
+      {
+        title: "Konsultacja u psychoterapeuty",
+        price: "250 zł",
+        priceNote: "na miejscu albo online",
+        body: "Gdy nie wiesz jeszcze, czy potrzebujesz leczenia w ośrodku. Jeśli w ciągu 14 dni zaczniesz u nas pobyt, wliczamy 250 zł w jego cenę.",
+        link: { label: "Konsultacja u psychoterapeuty", href: "/cennik/konsultacja-u-psychoterapeuty" },
+      },
+      {
+        title: "Leczenie",
+        price: "10–18 tys. zł",
+        priceNote: "zależnie od formy leczenia",
+        body: "28 dni w ośrodku to 18 000 zł z noclegiem, wyżywieniem i całodobową opieką. Oddział dzienny w weekendy to 10 000 zł za 3 miesiące (start w lutym 2027 r.). Detoks, jeśli jest potrzebny, jest płatny osobno.",
+        link: { label: "Formy leczenia i ceny", href: "/cennik#leczenie" },
+      },
+    ],
+    compareTitle: "Odwyk narkotykowy na NFZ i w Insieme",
+    compare: [
+      { label: "Skierowanie", nfz: "do poradni nie, na oddział tak", insieme: "nie jest potrzebne" },
+      {
+        label: "Czas oczekiwania",
+        nfz: "w poradniach do ok. 3,5 tygodnia, na oddziałach terapii do 5 tygodni",
+        insieme: "przyjęcie zwykle w tym samym albo w kolejnym tygodniu",
+      },
+      {
+        label: "Detoks",
+        nfz: "osobny oddział; w Warszawie średnio 5 tygodni czekania",
+        insieme: "u partnera; czas zależy od substancji, potem terapia",
+      },
+      {
+        label: "Długość leczenia",
+        nfz: "zależnie od oddziału; ośrodki rehabilitacyjne często wiele miesięcy",
+        insieme: "28 dni w ośrodku, potem terapia ambulatoryjna",
+      },
+      { label: "Koszt", nfz: "bezpłatnie", insieme: "18 000 zł za 28 dni w ośrodku" },
+    ],
+    compareNote:
+      "Kolejki według danych NFZ dla województwa mazowieckiego za październik 2026 r.; ośrodki rehabilitacyjne w większości przyjmują bez kolejki. Obie ścieżki opierają się na psychoterapii uzależnień.",
+    nfzLink: { label: "Odwyk narkotykowy na NFZ", href: `${NFZ_ARTICLE_HREF}#odwyk-narkotykowy-na-nfz` },
+  },
+
+  proof: {
+    id: "zespol-i-opinie",
+    label: "Zespół i opinie",
+    title: "Kto prowadzi leczenie",
+    lead: "Do programu kwalifikuje lekarz psychiatra, a każdy pacjent ma swojego terapeutę prowadzącego. Zespół tworzą psychoterapeuci i specjaliści psychoterapii uzależnień, pracujący pod superwizją.",
+    teamIds: [
+      "2b55f8a7-34b5-4447-b81d-fcd1f30bde8c", // Aleksandra Latosiewicz-Kordek, lekarka psychiatra
+      "73d3768a-ba95-433e-a4e1-06287ad5a07f", // Sylwia Niemirowska, specjalista psychoterapii uzależnień
+    ],
+    link: { label: "Poznaj cały zespół", href: "/zespol" },
   },
 
   faq: {

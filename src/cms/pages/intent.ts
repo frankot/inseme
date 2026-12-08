@@ -8,18 +8,23 @@ import { leczenieLekomaniiDefaults } from "@/content/intent/leczenie-lekomanii";
 import { leczenieNarkomaniiDefaults } from "@/content/intent/leczenie-narkomanii";
 import type { IntentPageContent } from "@/content/intent/types";
 
-import { stageBandData, stageBandFields } from "./shared";
+import { kosztFields, stageBandData, stageBandFields } from "./shared";
 
 /**
  * The SEO intent pages (plans/CMS_PLAN.md §11.1). One definition, one page per
  * search intent: the same eight sections, each page seeded from its own content file.
  * Section `id`s inside the content (the anchors) stay in code.
+ *
+ * Three optional sections (Dec 8, 2026) sit between „Zdjęcie z tekstem” and
+ * „Pytania”: the call-to-admission timeline, „Koszt i terminy” and „Zespół i
+ * opinie”. A page has them only when its content file defines them, so the
+ * other pages' panels and numbering are unchanged.
  */
 
 const titled = (label: string, max: number) =>
   f.group(label, { title: f.text("Tytuł", { max: 90 }), body: f.textarea("Treść", { max }) });
 
-const sections = [
+const coreSections = [
   defineSection({
     id: "intro",
     label: "Otwarcie",
@@ -104,6 +109,55 @@ const sections = [
       link: f.link("Link", { optional: true }),
     }),
   }),
+];
+
+const timelineSection = defineSection({
+  id: "timeline",
+  label: "Od telefonu do przyjęcia",
+  numbered: true,
+  fields: f.group("Od telefonu do przyjęcia", {
+    label: f.text("Nadtytuł", { max: 40 }),
+    title: f.text("Tytuł", { max: 90 }),
+    lead: paragraphs("Wstęp", 1, 2),
+    steps: f.list(
+      "Kroki",
+      f.group("Krok", {
+        title: f.text("Tytuł", { max: 90 }),
+        when: f.text("Kiedy", { max: 60, optional: true, hint: "Mały napis nad tytułem, np. „dziś” albo „3 doby”." }),
+        body: f.textarea("Treść", { max: 400 }),
+      }),
+      { min: 2, max: 6, titleKey: "title" },
+    ),
+    note: f.textarea("Notka", { max: 300, optional: true }),
+    link: f.link("Link", { optional: true }),
+  }),
+});
+
+const kosztSection = defineSection({
+  id: "koszt",
+  label: "Koszt i terminy",
+  numbered: true,
+  fields: kosztFields,
+});
+
+const proofSection = defineSection({
+  id: "proof",
+  label: "Zespół i opinie",
+  numbered: true,
+  fields: f.group("Zespół i opinie", {
+    label: f.text("Nadtytuł", { max: 40 }),
+    title: f.text("Tytuł", { max: 90 }),
+    lead: f.textarea("Wstęp", { max: 400 }),
+    teamIds: f.ref("Osoby", "team", {
+      multiple: true,
+      max: 3,
+      hint: "Karty z /zespol, w tej kolejności. Oceny z Google i osrodkiterapii.pl dochodzą same.",
+    }),
+    link: f.link("Link", { optional: true }),
+  }),
+});
+
+const closingSections = [
   defineSection({
     id: "faq",
     label: "Pytania",
@@ -148,6 +202,17 @@ const sections = [
   }),
 ];
 
+/** The eight shared sections, plus the optional ones this page's content defines. */
+function sectionsFor(copy: IntentPageContent) {
+  return [
+    ...coreSections,
+    ...(copy.timeline ? [timelineSection] : []),
+    ...(copy.koszt ? [kosztSection] : []),
+    ...(copy.proof ? [proofSection] : []),
+    ...closingSections,
+  ];
+}
+
 /** Content blocks carry their anchor `id`; the stored doc does not. */
 function omitId<T extends { id: string }>(block: T): Omit<T, "id"> {
   const copy: Partial<T> = { ...block };
@@ -172,6 +237,9 @@ function intentSeed(copy: IntentPageContent) {
       statement: on(statement),
       cards: on({ ...cards, numbered: cards.numbered ?? false }),
       feature: on({ ...feature, facts: feature.facts ?? [], points: feature.points ?? [] }),
+      ...(copy.timeline && { timeline: on(omitId(copy.timeline)) }),
+      ...(copy.koszt && { koszt: on(omitId(copy.koszt)) }),
+      ...(copy.proof && { proof: on(omitId(copy.proof)) }),
       faq: on(copy.faq),
       related: on({ ...copy.related, call: copy.call }),
     },
@@ -184,7 +252,7 @@ const intentPage = (key: string, label: string, copy: IntentPageContent) =>
     adminSlug: key,
     label,
     route: copy.path,
-    sections,
+    sections: sectionsFor(copy),
     seed: () => intentSeed(copy),
   });
 

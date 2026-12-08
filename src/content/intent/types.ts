@@ -1,3 +1,4 @@
+import type { KosztContent } from "@/content/home";
 import type { ProgramPoint, StageBand } from "@/content/program";
 
 /**
@@ -14,8 +15,15 @@ import type { ProgramPoint, StageBand } from "@/content/program";
  *   statement  03 · the dark band: one sentence set large, then the detail
  *   cards      04 · a grid of cards
  *   feature    05 · a photograph beside the text, with figures or points
+ *   timeline   optional · the step rows again, each with a „when” label:
+ *              from the first call to admission
+ *   koszt      optional · the homepage's „Koszt i terminy”: prices, NFZ table
+ *   proof      optional · review totals and two or three team cards
  *   faq        06 · the homepage FAQ: sticky heading, accordion (DB category)
  *   related    links onward and the phone number
+ *
+ * The optional slots (Dec 8, 2026) exist only on the pages whose content
+ * file has them, so the other pages' panels never show them.
  *
  * These objects are the CMS seed for the pages (plans/CMS_PLAN.md §11.1): the
  * pages are `fixed`, so code owns the slots and their order and an editor
@@ -48,7 +56,8 @@ export type IntentSteps = {
   label: string;
   title: string;
   lead: string[];
-  steps: { title: string; body: string }[];
+  /** `when`: a small label over the title, e.g. „dziś”, „3 doby”. */
+  steps: { title: string; when?: string; body: string }[];
   /** A line after the steps, before the link. */
   note?: string;
   link?: IntentLinkTarget;
@@ -91,6 +100,20 @@ export type IntentFeature = {
   link?: IntentLinkTarget;
 };
 
+/** „Koszt i terminy”, as on the homepage, with its own anchor. */
+export type IntentKoszt = Omit<KosztContent, "index"> & { id: string };
+
+/** Who treats, and what others say: review totals and team cards. */
+export type IntentProof = {
+  id: string;
+  label: string;
+  title: string;
+  lead: string;
+  /** Team members shown as cards, in this order. */
+  teamIds: string[];
+  link?: IntentLinkTarget;
+};
+
 export type IntentLink = { title: string; body: string; href: string };
 
 export type IntentPageContent = {
@@ -106,6 +129,9 @@ export type IntentPageContent = {
   statement: IntentStatement;
   cards: IntentCards;
   feature: IntentFeature;
+  timeline?: IntentSteps;
+  koszt?: IntentKoszt;
+  proof?: IntentProof;
   /** Rendered only when the category has published questions. */
   faq: { label: string; title: string; lead: string; category: string };
   related: { label: string; title: string; linkLabel: string; links: IntentLink[] };

@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 
 import { SubpageLayout } from "@/components/site/chrome/subpage-layout";
 import { CmsSlot } from "@/components/site/cms/cms-slot";
+import { Koszt } from "@/components/site/sections/koszt";
 import {
   IntentCardsSection,
   IntentFaqSection,
   IntentFeatureSection,
   IntentIntroSection,
+  IntentProofSection,
   IntentRelatedSection,
   IntentStatementSection,
   IntentStepsSection,
@@ -14,6 +16,7 @@ import {
 import { ProgramStageBand } from "@/components/site/ui/program-stage";
 import type { IntentPageContent } from "@/content/intent/types";
 import { getCmsPage, numberSections, type CmsPage } from "@/lib/cms/get-page";
+import { resolveTeam } from "@/lib/cms/resolve";
 import { getPublishedFaq } from "@/lib/queries/faq";
 import { getSiteContact } from "@/lib/queries/settings";
 
@@ -36,6 +39,9 @@ function copyFrom(page: CmsPage, defaults: IntentPageContent): IntentPageContent
     call: IntentPageContent["call"];
   };
   const withId = <T,>(id: string, key: string) => ({ id, ...(s[key].data as T) });
+  // The optional sections: only on a page whose content file defines them.
+  const optional = <T extends { id: string }>(block: T | undefined, key: string) =>
+    block && s[key] ? ({ id: block.id, ...(s[key].data as Omit<T, "id">) } as T) : undefined;
   return {
     ...defaults,
     breadcrumbLabel,
@@ -45,6 +51,9 @@ function copyFrom(page: CmsPage, defaults: IntentPageContent): IntentPageContent
     statement: withId(defaults.statement.id, "statement"),
     cards: withId(defaults.cards.id, "cards"),
     feature: withId(defaults.feature.id, "feature"),
+    timeline: optional(defaults.timeline, "timeline"),
+    koszt: optional(defaults.koszt, "koszt"),
+    proof: optional(defaults.proof, "proof"),
     faq: s.faq.data as IntentPageContent["faq"],
     related,
     call,
@@ -85,6 +94,10 @@ export async function IntentView({
   const statement = on("statement") ? place() : null;
   const cards = on("cards") ? place() : null;
   const feature = on("feature") ? place() : null;
+  const timeline = copy.timeline && on("timeline") ? place() : null;
+  const koszt = copy.koszt && on("koszt") ? place() : null;
+  const proof = copy.proof && on("proof") ? place() : null;
+  const members = copy.proof && proof ? await resolveTeam(copy.proof.teamIds, 2) : [];
   // An FAQ category with no published questions takes no position either.
   const faqPlace = on("faq") && faq.length > 0 ? place() : null;
   const closing = on("related") ? place() : null;
@@ -131,6 +144,40 @@ export async function IntentView({
           />
         )}
       </CmsSlot>
+      {copy.timeline && (
+        <CmsSlot page={page} id="timeline">
+          {timeline && (
+            <IntentStepsSection
+              steps={copy.timeline}
+              index={numbers.timeline ?? ""}
+              placement={timeline}
+            />
+          )}
+        </CmsSlot>
+      )}
+      {copy.koszt && (
+        <CmsSlot page={page} id="koszt">
+          {koszt && (
+            <Koszt
+              id={copy.koszt.id}
+              placement={koszt}
+              content={{ ...copy.koszt, index: numbers.koszt ?? "" }}
+            />
+          )}
+        </CmsSlot>
+      )}
+      {copy.proof && (
+        <CmsSlot page={page} id="proof">
+          {proof && (
+            <IntentProofSection
+              proof={copy.proof}
+              members={members}
+              index={numbers.proof ?? ""}
+              placement={proof}
+            />
+          )}
+        </CmsSlot>
+      )}
       <CmsSlot page={page} id="faq">
         {faqPlace && (
           <IntentFaqSection
