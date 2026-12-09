@@ -184,7 +184,8 @@ export const FAQ_SEED: FaqSeedQuestion[] = [
     category: "detoks",
     question: "Czy detoks odbywa się w Insieme?",
     answer:
-      "Nie. Jeśli lekarz uzna, że detoks jest potrzebny, pomagamy go zorganizować na prywatnym oddziale detoksykacyjnym, z którym współpracujemy, i ustalamy termin przyjęcia do Insieme po jego zakończeniu.",
+      // Hospital wards added Dec 9, 2026 (the owner's comment); live in the DB too.
+      "Nie. Jeśli lekarz uzna, że detoks jest potrzebny, pomagamy go zorganizować na prywatnym oddziale detoksykacyjnym, z którym współpracujemy, albo wskazujemy oddział detoksykacyjny w szpitalu. Przy uzależnieniu od leków wskazujemy szpital, bo detoks od leków jest trudny i wymagający. Termin przyjęcia do Insieme ustalamy po zakończeniu detoksu.",
   },
   {
     category: "detoks",

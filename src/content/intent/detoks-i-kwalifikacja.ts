@@ -9,7 +9,10 @@ import type { IntentPageContent } from "./types";
  *
  * Insieme does not detox on site: it qualifies the patient (psychiatrist) and
  * organises detox at a partner private ward — the same line as
- * `programPageDefaults.detoxNote`. Keep the two in step.
+ * `programPageDefaults.detoxNote`. Keep the two in step. Since Dec 9, 2026
+ * (the owner's comment) both also say we point people to hospital detox
+ * wards, and for detox from medicines only to those: she knows no private
+ * unit that does it properly.
  *
  * ⚠️ Placeholder copy with medical content (withdrawal timing, seizures,
  * delirium, benzodiazepines). Needs the DOCTOR's review, not only the
@@ -36,9 +39,12 @@ export const detoksIKwalifikacjaDefaults: IntentPageContent = {
       "Nagłe przerwanie długotrwałego picia albo przyjmowania leków uspokajających może grozić drgawkami i majaczeniem.",
       "O tym, czy detoks jest potrzebny, decyduje lekarz na podstawie wywiadu i stanu zdrowia.",
     ],
+    // The new photo series (Insieme7–12, 24, 25, IMG_0381), Dec 9, 2026: the
+    // owner asked for the therapy room on every subpage instead of the old shots.
     image: {
-      src: "/placeholder/pokoj.webp",
-      alt: "Jasny pokój w ośrodku z oknem na las",
+      src: "https://pub-7cd457c9efba4cce91cde88695676368.r2.dev/gallery/2026/af2ac8e8-e537-4eaf-bd37-59e72d8bf9b6-full.jpg",
+      alt: "Fotele ustawione w krąg w jasnej sali terapeutycznej, w głębi kanapy",
+      caption: "Salon, w którym codziennie spotyka się grupa terapeutyczna.",
     },
   },
 
@@ -83,7 +89,7 @@ export const detoksIKwalifikacjaDefaults: IntentPageContent = {
       },
       {
         title: "Detoks, jeśli jest potrzebny",
-        body: "Pomagamy go zorganizować na prywatnym oddziale detoksykacyjnym, z którym współpracujemy.",
+        body: "Pomagamy go zorganizować na prywatnym oddziale detoksykacyjnym, z którym współpracujemy, albo wskazujemy szpitalny oddział detoksykacyjny.",
       },
       {
         title: "Termin przyjęcia",
@@ -150,12 +156,12 @@ export const detoksIKwalifikacjaDefaults: IntentPageContent = {
     label: "Detoks przed Insieme",
     title: "Jak organizujemy detoks",
     body: [
-      "Insieme nie prowadzi detoksu na miejscu. Jeśli lekarz uzna, że jest potrzebny, pomagamy go zorganizować na prywatnym oddziale detoksykacyjnym, z którym współpracujemy.",
+      "Insieme nie prowadzi detoksu na miejscu. Jeśli lekarz uzna, że jest potrzebny, pomagamy go zorganizować na prywatnym oddziale detoksykacyjnym, z którym współpracujemy, albo wskazujemy szpitalny oddział detoksykacyjny. Przy uzależnieniu od leków wskazujemy szpital, bo detoks od leków jest trudny i wymagający.",
       "Termin przyjęcia do Insieme ustalamy jeszcze przed detoksem, żeby przerwa między nimi była jak najkrótsza — to moment, w którym szczególnie łatwo wrócić do picia.",
     ],
     image: {
-      src: "/placeholder/dom-staw.webp",
-      alt: "Dom ośrodka widziany zza stawu, w otoczeniu sosen",
+      src: "https://pub-7cd457c9efba4cce91cde88695676368.r2.dev/gallery/2026/9b18626e-143f-4b4b-8eba-db51bf6d711e-full.jpg",
+      alt: "Dom ośrodka wśród sosen, widziany zza stawu w ogrodzie",
     },
     points: [
       {

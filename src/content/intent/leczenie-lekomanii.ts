@@ -19,6 +19,10 @@ import type { IntentPageContent } from "./types";
  *   D  the live /detoks-i-kwalifikacja (CMS, 14.11.2026) and the detoks FAQ:
  *      no detox on site, a partner clinic, benzodiazepines under a doctor, the
  *      NFZ ward at ul. Nowowiejska 27 (NFZ data, October 2026), the 112 line.
+ *   W  the owner's comments (Dec 9, 2026): for detox from medicines we point
+ *      people to hospital detox wards; she knows no private unit that does it
+ *      properly, because detox from medicines is hard and demanding. The page
+ *      no longer says the partner clinic handles it.
  *   H  the homepage row "Uzależnienie od leków" (centre's copy, 14.11.2026):
  *      sedatives, sleeping pills and painkillers.
  *   S1 mp.pl, lek. Weronika Rybicka, „Nadużywanie i uzależnienie od leków
@@ -67,8 +71,8 @@ export const leczenieLekomaniiDefaults: IntentPageContent = {
       "Przy lekach dużo częściej niż przy innych substancjach przed terapią potrzebny jest detoks. Leków nie odstawia się z dnia na dzień ani bez kontroli lekarza.",
       // O
       "Terapię zaczyna się zwykle wtedy, gdy pacjent nie przyjmuje już leków i nie jest w zespole odstawiennym, który po lekach bywa bardzo dotkliwy.",
-      // D, P
-      "Insieme nie prowadzi detoksu na miejscu — pomagamy go zorganizować. Potem 4 tygodnie terapii stacjonarnej kosztują 18 000 zł: ok. 160 godzin terapii, nocleg, wyżywienie i całodobowa opieka.",
+      // D, W, P
+      "Insieme nie prowadzi detoksu na miejscu. Na detoks od leków wskazujemy szpitalne oddziały detoksykacyjne. Potem 4 tygodnie terapii stacjonarnej kosztują 18 000 zł z noclegiem, wyżywieniem i całodobową opieką.",
     ],
     // Gallery photo 4db53ac6 (also on the homepage), Dec 9, 2026.
     image: {
@@ -137,8 +141,8 @@ export const leczenieLekomaniiDefaults: IntentPageContent = {
       },
       {
         title: "Detoks pod opieką lekarza",
-        // S1, D
-        body: "Lekarz stopniowo zmniejsza dawki, dopasowując tempo do stanu pacjenta. Czasem najpierw zamienia lek krótko działający na długo działający. Pomagamy zorganizować detoks przed rozpoczęciem terapii.",
+        // S1, W
+        body: "Lekarz stopniowo zmniejsza dawki, dopasowując tempo do stanu pacjenta. Czasem najpierw zamienia lek krótko działający na długo działający. Taki detoks jest trudny i wymagający, dlatego wskazujemy szpitalne oddziały detoksykacyjne.",
       },
       {
         title: "Psychoterapia uzależnień",
@@ -228,14 +232,14 @@ export const leczenieLekomaniiDefaults: IntentPageContent = {
     label: "W Insieme",
     title: "Jak wygląda leczenie lekomanii w Insieme",
     body: [
-      // N (feature), D
-      "Leczenie rozpoczynamy od rozmowy telefonicznej i wstępnej kwalifikacji. Następnie pacjent spotyka się z lekarzem psychiatrą, który ocenia jego stan zdrowia, przyjmowane leki i to, czy przed terapią potrzebny jest detoks. Jeśli tak, pomagamy go zorganizować w placówce, z którą współpracujemy. Detoks jest płatny osobno; jego zakres i koszt ustala placówka, która go prowadzi.",
+      // N (feature), W
+      "Leczenie rozpoczynamy od rozmowy telefonicznej i wstępnej kwalifikacji. Następnie pacjent spotyka się z lekarzem psychiatrą, który ocenia jego stan zdrowia, przyjmowane leki i to, czy przed terapią potrzebny jest detoks. Jeśli tak, wskazujemy szpitalny oddział detoksykacyjny: detoks od leków jest trudny i wymagający. Po jego zakończeniu ustalamy termin przyjęcia do Insieme.",
       // N (feature), P
       "Po detoksie przez minimum 4 tygodnie pacjent uczestniczy w intensywnej terapii stacjonarnej w kameralnej grupie. 4 tygodnie pobytu kosztują 18 000 zł. Po zakończeniu pobytu proponujemy kontynuację leczenia ambulatoryjnego.",
     ],
     image: {
-      src: "/placeholder/rozmowa.webp",
-      alt: "Rozmowa indywidualna z terapeutą w gabinecie",
+      src: "https://pub-7cd457c9efba4cce91cde88695676368.r2.dev/gallery/2026/aaea1051-a31b-46d9-bdf4-6cd24bf0cb25-full.jpg",
+      alt: "Sala terapeutyczna z fotelami w kręgu, tablicami do zajęć i wyjściem do ogrodu",
     },
     facts: [
       { value: "28 dni", label: "Minimum stacjonarnie" },
@@ -250,8 +254,11 @@ export const leczenieLekomaniiDefaults: IntentPageContent = {
     label: "Pytania",
     title: "Pytania o detoks i odstawianie leków",
     lead: "Odpowiedzi na pytania, które słyszymy najczęściej. Jeśli nie ma tu Twojego — zadzwoń.",
-    // The detox questions already cover sedatives and sleeping pills.
+    // The detox questions already cover sedatives and sleeping pills. The two
+    // about alcohol detox are left out (Dec 9, 2026, the owner's comment):
+    // „Ile trwa detoks alkoholowy?” and „Ile kosztuje detoks alkoholowy?”.
     category: "detoks",
+    exclude: ["f4411ae1-b511-4a31-ab2a-1d47c29cc5cb", "61a861cc-26b9-497c-9c83-c6cff9c85e6c"],
   },
   related: {
     label: "Czytaj dalej",

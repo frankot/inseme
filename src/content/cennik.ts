@@ -164,12 +164,12 @@ export const KOSZT_ARTICLE_HREF = `/porady/${KOSZT_ARTICLE_SLUG}`;
 export const cennikPageDefaults = {
   metaTitle: "Prywatny ośrodek leczenia uzależnień — cennik | Insieme",
   metaDescription:
-    "Cennik Insieme: konsultacja od 250 zł, minimum 4 tygodnie w ośrodku za 18 000 zł, weekendowy oddział dzienny 10 000 zł miesięcznie, terapia ambulatoryjna po pobycie.",
+    "Cennik Insieme: konsultacja od 250 zł, minimum 4 tygodnie w ośrodku za 18 000 zł, terapia weekendowa w centrum Warszawy 10 000 zł miesięcznie, terapia ambulatoryjna po pobycie.",
   eyebrow: "Cennik",
   breadcrumbHome: "Strona główna",
   breadcrumbLabel: "Cennik",
   title: "Ile kosztuje prywatny ośrodek leczenia uzależnień.",
-  lead: "Pobyt w ośrodku kosztuje 18 000 zł za 4 tygodnie. Jeśli nie wiesz jeszcze, czy jest potrzebny, zacznij od konsultacji z psychoterapeutą za 250 zł. Od lutego 2027 r. ruszamy też z weekendowym oddziałem dziennym.",
+  lead: "Pobyt w ośrodku kosztuje 18 000 zł za 4 tygodnie. Jeśli nie wiesz jeszcze, czy jest potrzebny, zacznij od konsultacji z psychoterapeutą za 250 zł. Od lutego 2027 r. ruszamy też z terapią weekendową w centrum Warszawy.",
   freeCall:
     "Pierwsza rozmowa telefoniczna jest bezpłatna i nie zobowiązuje do rozpoczęcia terapii.",
   extrasTitle: "Dodatkowo płatne",

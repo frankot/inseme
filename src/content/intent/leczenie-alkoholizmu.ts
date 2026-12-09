@@ -39,9 +39,11 @@ export const leczenieAlkoholizmuDefaults: IntentPageContent = {
       "Podstawą leczenia jest psychoterapia uzależnień. Leki mogą ją wspierać, ale jej nie zastępują.",
       "Jeśli odstawienie alkoholu grozi powikłaniami, leczenie zaczyna się od detoksu pod opieką lekarza.",
     ],
+    // The new photo series (Insieme7–12, 24, 25, IMG_0381), Dec 9, 2026: the
+    // owner asked for the therapy room on every subpage instead of the old shots.
     image: {
-      src: "/placeholder/salon-terapeutyczny.webp",
-      alt: "Salon terapeutyczny ośrodka z fotelami i widokiem na las",
+      src: "https://pub-7cd457c9efba4cce91cde88695676368.r2.dev/gallery/2026/9ad766c4-2fb1-4f6f-a637-08437e2e5721-full.jpg",
+      alt: "Sala terapeutyczna z fotelami ustawionymi w krąg przy dużych oknach, w głębi kominek i część wypoczynkowa",
       caption: "Salon, w którym codziennie spotyka się grupa terapeutyczna.",
     },
   },
@@ -183,8 +185,8 @@ export const leczenieAlkoholizmuDefaults: IntentPageContent = {
       "Potem przez minimum 4 tygodnie pracujesz w małej grupie w Magdalence pod Warszawą, a po powrocie do domu kontynuujesz terapię w programie ambulatoryjnym.",
     ],
     image: {
-      src: "/placeholder/rozmowa.webp",
-      alt: "Rozmowa indywidualna z terapeutą w gabinecie",
+      src: "https://pub-7cd457c9efba4cce91cde88695676368.r2.dev/gallery/2026/be21f0f0-6f32-42ef-b385-12bb140697a3-full.jpg",
+      alt: "Rozmowa w dwóch żółtych fotelach w jednym z pokoi ośrodka",
     },
     facts: [
       { value: "28 dni", label: "Minimum stacjonarnie" },

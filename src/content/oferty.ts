@@ -18,11 +18,17 @@
  *    psychotherapist of one's own, who it is for, the team. Kept from the
  *    client's earlier text (Dec 8) and the user's answers: the start „w lutym
  *    2027” with the date depending on sign-ups, first come first served, a
- *    free qualifying conversation, 10 000 zł, in Magdalenka. The price is per
- *    month (Dec 9, the user's correction); the total for the three months is
- *    never shown, nor a price per hour that would give it away. Left out: the
- *    programme's own name from that text, its closing slogans and its list of
- *    advantages (art. 14: informing, not advertising);
+ *    free qualifying conversation, 10 000 zł. The price is per month (Dec 9,
+ *    the user's correction); the total for the three months is never shown,
+ *    nor a price per hour that would give it away. Left out: the programme's
+ *    own name from that text, its closing slogans and its list of advantages
+ *    (art. 14: informing, not advertising). The owner's comments (Dec 9,
+ *    2026): it is „Terapia weekendowa”, not „oddział dzienny” (the address
+ *    moved from /cennik/oddzial-dzienny, see next.config.ts); the sessions are
+ *    in therapy rooms in central Warsaw, not in Magdalenka; and the page leads
+ *    with what it is an alternative to: the standard (NFZ) day ward, Monday
+ *    to Friday, which takes a person out of work and daily life. The author's
+ *    „zwykle sześć miesięcy” for that day ward was dropped: no source;
  *  - detox and the qualifying consultation: the live /detoks-i-kwalifikacja
  *    page and the old payment block. The qualifying consultation
  *    („Konsultacja wstępna”) is still booked only after a phone call, as the
@@ -162,7 +168,7 @@ export const OFFERS: readonly Offer[] = [
             title: "Detoks, jeśli jest potrzebny",
             amount: "ok. 4 500 zł",
             amountUnit: "za 3 doby",
-            body: "Krok opcjonalny, przed programem. Nie prowadzimy go w Insieme: pomagamy go zorganizować we współpracującej placówce, która ustala jego zakres i koszt.",
+            body: "Krok opcjonalny, przed programem. Nie prowadzimy go w Insieme: pomagamy go zorganizować we współpracującej placówce, która ustala jego zakres i koszt, albo wskazujemy oddział detoksykacyjny w szpitalu.",
             link: { label: "Więcej o detoksie", href: "/cennik/detoks" },
           },
           {
@@ -257,26 +263,26 @@ export const OFFERS: readonly Offer[] = [
       body: "W pierwszej rozmowie opowiemy, jak przebiega program, podamy najbliższy wolny termin przyjęcia albo konsultacji i powiemy, czy przed przyjęciem potrzebne są dodatkowe kroki, na przykład detoks. Nie potrzebujesz skierowania, a gdy jest wolne miejsce, przyjęcie bywa możliwe nawet następnego dnia.",
       placement: "cennik-program-stacjonarny",
     },
-    related: ["terapia-ambulatoryjna", "oddzial-dzienny", "konsultacja-u-psychoterapeuty"],
+    related: ["terapia-ambulatoryjna", "terapia-weekendowa", "konsultacja-u-psychoterapeuty"],
   },
   {
-    slug: "oddzial-dzienny",
+    slug: "terapia-weekendowa",
     group: "leczenie",
-    anchor: "oddzial-dzienny",
-    name: "Oddział dzienny (weekendowy)",
+    anchor: "terapia-weekendowa",
+    name: "Terapia weekendowa",
     badge: "Start: luty 2027",
     price: { amount: "10 000 zł", unit: "miesięcznie" },
-    short: "12 weekendów, 192 godziny terapii: zajęcia w soboty i niedziele przez około 3 miesiące. Rusza w lutym 2027 r.",
-    metaTitle: "Oddział dzienny terapii uzależnień w weekendy | Insieme",
+    short: "12 weekendów, 192 godziny terapii w centrum Warszawy: zajęcia w soboty i niedziele przez około 3 miesiące. Rusza w lutym 2027 r.",
+    metaTitle: "Terapia weekendowa uzależnień w centrum Warszawy | Insieme",
     metaDescription:
-      "Prywatny weekendowy oddział dzienny terapii uzależnień pod Warszawą: 12 weekendów, 192 godziny terapii, 10 000 zł miesięcznie. Start w lutym 2027 r., zapisy trwają.",
-    title: "Prywatny oddział dzienny terapii uzależnień",
-    lead: "Intensywne leczenie uzależnień w 12 weekendowych zjazdach: 8 godzin zajęć w sobotę i 8 w niedzielę. Taki rytm pozwala leczyć się bez rezygnowania z pracy, nauki czy opieki nad bliskimi.",
+      "Weekendowa terapia uzależnień w centrum Warszawy: 12 weekendów, 192 godziny terapii bez przerywania pracy. 10 000 zł miesięcznie. Start w lutym 2027 r.",
+    title: "Weekendowa terapia uzależnień w centrum Warszawy",
+    lead: "Intensywne leczenie uzależnień w 12 weekendowych zjazdach: 8 godzin zajęć w sobotę i 8 w niedzielę. To alternatywa dla oddziału dziennego od poniedziałku do piątku: w tygodniu dalej pracujesz, uczysz się i zajmujesz bliskimi.",
     facts: [
       { label: "Czas trwania", value: "12 weekendów, około 3 miesiące" },
       { label: "Zajęcia", value: "soboty i niedziele, po 8 godzin, od rana do popołudnia" },
       { label: "Łącznie", value: "24 dni terapeutyczne, 192 godziny zajęć" },
-      { label: "Miejsce", value: MAGDALENKA },
+      { label: "Miejsce", value: "gabinety terapeutyczne w centrum Warszawy" },
       { label: "Start", value: "luty 2027 r." },
       { label: "Kwalifikacja", value: "bezpłatna rozmowa kwalifikacyjna" },
     ],
@@ -294,20 +300,20 @@ export const OFFERS: readonly Offer[] = [
     sections: [
       {
         kind: "text",
+        title: "Alternatywa dla oddziału dziennego od poniedziałku do piątku",
+        paragraphs: [
+          "Standardowy oddział dzienny, także ten na NFZ, prowadzi zajęcia od poniedziałku do piątku, przez kilka godzin dziennie. Na czas leczenia trzeba więc zwykle przerwać pracę i odłożyć większość codziennych obowiązków. Nie każdy może tak zrobić.",
+          "Terapia weekendowa jest dla tych osób. To intensywny program, skupiony w 12 weekendowych zjazdach po 16 godzin zajęć. W tygodniu dalej pracujesz, uczysz się i zajmujesz bliskimi, a to, nad czym pracujesz na terapii, możesz od razu sprawdzać w codziennym życiu.",
+        ],
+        links: [{ label: "Program stacjonarny: minimum 4 tygodnie w ośrodku", href: "/cennik/program-stacjonarny" }],
+      },
+      {
+        kind: "text",
         title: "Dla kogo",
         paragraphs: [
           "Dla osób uzależnionych od alkoholu, narkotyków lub leków, a także od hazardu, zakupów, internetu, mediów społecznościowych lub gier.",
           "Szczególnie wtedy, gdy potrzebne jest intensywne leczenie, a zajęcia od poniedziałku do piątku nie wchodzą w grę ze względu na pracę, naukę lub opiekę nad bliskimi. Można tu zacząć leczenie albo kontynuować je po wcześniejszej terapii.",
         ],
-      },
-      {
-        kind: "text",
-        title: "Dlaczego w weekendy?",
-        paragraphs: [
-          "Tradycyjny oddział dzienny to zwykle sześć miesięcy zajęć od poniedziałku do piątku. Dla wielu osób oznacza to długą nieobecność w pracy albo reorganizację życia rodzinnego.",
-          "Tu leczenie jest skupione w 12 weekendowych zjazdach po 16 godzin zajęć. Między zjazdami wracasz do pracy i domu, a to, nad czym pracujesz na terapii, możesz od razu sprawdzać w codziennym życiu.",
-        ],
-        links: [{ label: "Program stacjonarny: minimum 4 tygodnie w ośrodku", href: "/cennik/program-stacjonarny" }],
       },
       {
         kind: "text",
@@ -324,8 +330,9 @@ export const OFFERS: readonly Offer[] = [
     booking: {
       title: "Zapisz się na listę",
       body: "Osoby zainteresowane programem zapraszamy do kontaktu w celu uzyskania informacji o terminach, zasadach kwalifikacji i warunkach uczestnictwa. Zostaw numer telefonu: oddzwonimy i umówimy bezpłatną rozmowę kwalifikacyjną. O miejscu na liście decyduje kolejność zgłoszeń.",
+      // The placement keeps its old key: the inbox and analytics group by it.
       placement: "oddzial-dzienny",
-      formHeading: "Zapis na oddział dzienny",
+      formHeading: "Zapis na terapię weekendową",
       formText: "Podaj numer i porę, o której możemy zadzwonić.",
       submitLabel: "Zapisz się",
     },
@@ -383,7 +390,7 @@ export const OFFERS: readonly Offer[] = [
       body: "Zadzwoń albo zostaw numer. Opowiemy o programie i umówimy rozmowę kwalifikacyjną.",
       placement: "cennik-terapia-ambulatoryjna",
     },
-    related: ["program-stacjonarny", "oddzial-dzienny", "konsultacja-u-psychoterapeuty"],
+    related: ["program-stacjonarny", "terapia-weekendowa", "konsultacja-u-psychoterapeuty"],
   },
   {
     slug: "konsultacja-u-psychoterapeuty",
@@ -416,11 +423,11 @@ export const OFFERS: readonly Offer[] = [
         kind: "text",
         title: "Co dalej po konsultacji",
         paragraphs: [
-          "Jeśli zalecana jest terapia w ośrodku, kolejnym krokiem jest konsultacja wstępna u psychiatry, czyli kwalifikacja do programu. Możesz też wybrać inną formę pomocy, na przykład oddział dzienny w weekendy albo terapię ambulatoryjną.",
+          "Jeśli zalecana jest terapia w ośrodku, kolejnym krokiem jest konsultacja wstępna u psychiatry, czyli kwalifikacja do programu. Możesz też wybrać inną formę pomocy, na przykład terapię weekendową albo terapię ambulatoryjną.",
         ],
         links: [
           { label: "Program stacjonarny", href: "/cennik/program-stacjonarny" },
-          { label: "Oddział dzienny", href: "/cennik/oddzial-dzienny" },
+          { label: "Terapia weekendowa", href: "/cennik/terapia-weekendowa" },
         ],
       },
     ],
@@ -582,10 +589,10 @@ export const OFFERS: readonly Offer[] = [
     metaDescription:
       "Detoks przed terapią w ośrodku: ok. 4 500 zł za 3 doby we współpracującej placówce. Insieme pomaga go zorganizować, a o potrzebie decyduje lekarz.",
     title: "Detoks przed terapią: koszt i organizacja",
-    lead: "Detoks to leczenie objawów odstawienia pod nadzorem medycznym. Nie zastępuje terapii, tylko do niej przygotowuje. Nie prowadzimy go w Insieme: pomagamy go zorganizować we współpracującej placówce.",
+    lead: "Detoks to leczenie objawów odstawienia pod nadzorem medycznym. Nie zastępuje terapii, tylko do niej przygotowuje. Nie prowadzimy go w Insieme: pomagamy go zorganizować we współpracującej placówce albo wskazujemy oddział detoksykacyjny w szpitalu.",
     facts: [
       { label: "Koszt", value: "ok. 4 500 zł za 3 doby" },
-      { label: "Gdzie", value: "we współpracującej placówce" },
+      { label: "Gdzie", value: "we współpracującej placówce albo w szpitalu" },
       { label: "Kto decyduje", value: "lekarz psychiatra" },
       { label: "Po detoksie", value: "przyjęcie na program stacjonarny" },
     ],
@@ -595,6 +602,8 @@ export const OFFERS: readonly Offer[] = [
       "o tym, czy detoks jest potrzebny, decyduje lekarz psychiatra w konsultacji wstępnej",
       "zakres i koszt detoksu ustala placówka, która go prowadzi; ok. 4 500 zł to koszt 3 dób, zwykle wystarczających przy alkoholu, a przy narkotykach i lekach uspokajających detoks bywa dłuższy, nawet kilka tygodni",
       "nagłe przerwanie długotrwałego picia albo przyjmowania leków uspokajających może grozić drgawkami i majaczeniem",
+      // The owner's comment, Dec 9, 2026.
+      "przy uzależnieniu od leków wskazujemy szpitalne oddziały detoksykacyjne: detoks od leków jest trudny i wymagający",
     ],
     sections: [
       {

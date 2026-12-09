@@ -57,9 +57,11 @@ export const leczenieNarkomaniiDefaults: IntentPageContent = {
       "Przy niektórych substancjach odstawienie wymaga opieki lekarza — wtedy leczenie zaczyna się od detoksu.",
       "Często razem z uzależnieniem leczy się też depresję i lęk, które mu towarzyszą.",
     ],
+    // The new photo series (Insieme7–12, 24, 25, IMG_0381), Dec 9, 2026: the
+    // owner asked for the therapy room on every subpage instead of the old shots.
     image: {
-      src: "/placeholder/salon-terapeutyczny.webp",
-      alt: "Salon terapeutyczny ośrodka z fotelami i widokiem na las",
+      src: "https://pub-7cd457c9efba4cce91cde88695676368.r2.dev/gallery/2026/465c1b32-f3a1-4c10-9a29-c442b5b7825a-full.jpg",
+      alt: "Fotele ustawione w krąg w sali terapeutycznej, tablice do zajęć i przeszklone drzwi do ogrodu",
       caption: "Salon, w którym codziennie spotyka się grupa terapeutyczna.",
     },
   },
@@ -193,12 +195,12 @@ export const leczenieNarkomaniiDefaults: IntentPageContent = {
     label: "W Insieme",
     title: "Jak wygląda odwyk narkotykowy w Insieme",
     body: [
-      "Leczenie zaczyna się od rozmowy telefonicznej i kwalifikacji przez lekarza psychiatrę. Jeśli potrzebny jest detoks, pomagamy go zorganizować na współpracującym prywatnym oddziale.",
+      "Leczenie zaczyna się od rozmowy telefonicznej i kwalifikacji przez lekarza psychiatrę. Jeśli potrzebny jest detoks, pomagamy go zorganizować na współpracującym prywatnym oddziale albo wskazujemy oddział detoksykacyjny w szpitalu.",
       "Potem przez minimum 4 tygodnie pracujesz w małej grupie w Magdalence pod Warszawą — w spokoju, z dala od miejsc i ludzi związanych z braniem — a po powrocie do domu kontynuujesz terapię w programie ambulatoryjnym.",
     ],
     image: {
-      src: "/placeholder/rozmowa.webp",
-      alt: "Rozmowa indywidualna z terapeutą w gabinecie",
+      src: "https://pub-7cd457c9efba4cce91cde88695676368.r2.dev/gallery/2026/227de675-f3ac-4896-b116-aee051933f78-full.jpg",
+      alt: "Rozmowa w żółtych fotelach w jednym z pokoi ośrodka",
     },
     facts: [
       { value: "28 dni", label: "Minimum stacjonarnie" },
@@ -230,7 +232,7 @@ export const leczenieNarkomaniiDefaults: IntentPageContent = {
       {
         title: "Detoks, jeśli jest potrzebny",
         when: "od kilku dni do kilku tygodni",
-        body: "Gdy odstawienie wymaga opieki lekarza, pomagamy zorganizować detoks w placówce partnera. Przy narkotykach i lekach uspokajających trwa zwykle dłużej niż przy alkoholu, czasem kilka tygodni: zależy od substancji, dawek, czasu brania i stanu zdrowia. Po nim zaczynasz terapię.",
+        body: "Gdy odstawienie wymaga opieki lekarza, pomagamy zorganizować detoks w placówce partnera albo wskazujemy oddział detoksykacyjny w szpitalu. Przy narkotykach i lekach uspokajających trwa zwykle dłużej niż przy alkoholu, czasem kilka tygodni: zależy od substancji, dawek, czasu brania i stanu zdrowia. Po nim zaczynasz terapię.",
       },
       {
         title: "Przyjęcie do ośrodka",
@@ -246,7 +248,7 @@ export const leczenieNarkomaniiDefaults: IntentPageContent = {
     id: "koszt",
     eyebrow: "Koszt",
     title: "Ile kosztuje odwyk narkotykowy",
-    lead: "Pierwsza rozmowa nic nie kosztuje. Cena leczenia zależy od formy, którą dobieramy wspólnie: od weekendowego oddziału dziennego po pobyt w ośrodku (minimum 4 tygodnie).",
+    lead: "Pierwsza rozmowa nic nie kosztuje. Cena leczenia zależy od formy, którą dobieramy wspólnie: od terapii weekendowej po pobyt w ośrodku (minimum 4 tygodnie).",
     link: { label: "Pełny cennik", href: "/cennik" },
     steps: [
       {
@@ -265,7 +267,7 @@ export const leczenieNarkomaniiDefaults: IntentPageContent = {
         title: "Leczenie",
         price: "10–18 tys. zł",
         priceNote: "zależnie od formy leczenia",
-        body: "Pobyt w ośrodku trwa minimum 4 tygodnie, a 4 tygodnie kosztują 18 000 zł z noclegiem, wyżywieniem i całodobową opieką. Oddział dzienny w weekendy to 10 000 zł miesięcznie (start w lutym 2027 r.). Detoks, jeśli jest potrzebny, jest płatny osobno.",
+        body: "Pobyt w ośrodku trwa minimum 4 tygodnie, a 4 tygodnie kosztują 18 000 zł z noclegiem, wyżywieniem i całodobową opieką. Terapia weekendowa w centrum Warszawy to 10 000 zł miesięcznie (start w lutym 2027 r.). Detoks, jeśli jest potrzebny, jest płatny osobno.",
         link: { label: "Formy leczenia i ceny", href: "/cennik#leczenie" },
       },
     ],
@@ -280,7 +282,7 @@ export const leczenieNarkomaniiDefaults: IntentPageContent = {
       {
         label: "Detoks",
         nfz: "osobny oddział; w Warszawie średnio 5 tygodni czekania",
-        insieme: "u partnera; czas zależy od substancji, potem terapia",
+        insieme: "u partnera albo w szpitalu; czas zależy od substancji",
       },
       {
         label: "Długość leczenia",

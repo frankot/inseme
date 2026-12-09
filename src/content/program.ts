@@ -65,7 +65,7 @@ export const programPageDefaults: ProgramPageContent = {
   lead: "Celem leczenia jest nie tylko zatrzymanie używania, ale przede wszystkim trwała zmiana sposobu funkcjonowania i stopniowa poprawa jakości życia. Dlatego w Insieme patrzymy na terapię jako na cały proces.",
   body: "Zaczynamy od intensywnej pracy stacjonarnej, a następnie wspieramy pacjenta w przenoszeniu zmian do codziennego życia. Ważnym elementem tego procesu jest również praca z osobami najbliższymi.",
   detoxNote:
-    "Jeśli przed rozpoczęciem terapii potrzebna jest detoksykacja, pomagamy w organizacji leczenia na prywatnym oddziale detoksykacyjnym, z którym współpracujemy.",
+    "Jeśli przed rozpoczęciem terapii potrzebna jest detoksykacja, pomagamy w organizacji leczenia na prywatnym oddziale detoksykacyjnym, z którym współpracujemy, albo wskazujemy oddział detoksykacyjny w szpitalu.",
   detoxLink: {
     label: "Kiedy potrzebny jest detoks",
     href: "/detoks-i-kwalifikacja",

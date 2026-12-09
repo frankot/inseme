@@ -155,7 +155,7 @@ export const pomagamyDefaults: PomagamyContent = {
     },
     {
       title: "Detoks i kwalifikacja",
-      body: "Potrzebę detoksu ocenia lekarz. Nie prowadzimy go na miejscu, ale pomagamy zorganizować bezpieczne odstawienie substancji we współpracującej placówce.",
+      body: "Potrzebę detoksu ocenia lekarz. Nie prowadzimy go na miejscu, ale pomagamy zorganizować bezpieczne odstawienie substancji we współpracującej placówce albo wskazujemy oddział detoksykacyjny w szpitalu.",
       link: { label: "Detoks przed terapią", href: "/detoks-i-kwalifikacja" },
     },
     {
@@ -354,7 +354,7 @@ export const pierwszyKontaktDefaults: PierwszyKontaktContent = {
           // The owner, Dec 8, 2026: 3 days is the minimum for alcohol; other
           // substances can take up to several weeks.
           when: "od 3 dób, zależnie od substancji",
-          body: "Potrzebę detoksu ocenia lekarz. Pomagamy go zorganizować w placówce partnera. Przy alkoholu trwa zwykle co najmniej 3 doby, przy narkotykach i lekach uspokajających bywa dłuższy, nawet kilka tygodni. Po nim zaczynasz terapię w Insieme.",
+          body: "Potrzebę detoksu ocenia lekarz. Pomagamy go zorganizować w placówce partnera albo wskazujemy oddział detoksykacyjny w szpitalu. Przy alkoholu trwa zwykle co najmniej 3 doby, przy narkotykach i lekach uspokajających bywa dłuższy, nawet kilka tygodni. Po nim zaczynasz terapię w Insieme.",
         },
       ],
       note: "Nie musisz podejmować decyzji od razu.",
@@ -467,12 +467,12 @@ export const kosztDefaults: Omit<KosztContent, "index"> = {
     },
     {
       // A range, not one stay's price (the user's call, Dec 8, 2026): from
-      // the weekend day ward (10 000 zł a month) to 28 days in the centre
+      // the weekend therapy (10 000 zł a month) to 28 days in the centre
       // (18 000 zł).
       title: "Leczenie",
       price: "10–18 tys. zł",
       priceNote: "zależnie od formy leczenia",
-      body: "Cena zależy od tego, czego potrzebujesz: od weekendowego oddziału dziennego po pobyt w ośrodku (minimum 4 tygodnie). Formę leczenia dobieramy wspólnie po rozmowie, a przyjęcie do ośrodka jest zwykle możliwe w tym samym albo w kolejnym tygodniu. Detoks, jeśli jest potrzebny, organizujemy u partnera i jest płatny osobno.",
+      body: "Cena zależy od tego, czego potrzebujesz: od terapii weekendowej po pobyt w ośrodku (minimum 4 tygodnie). Formę leczenia dobieramy wspólnie po rozmowie, a przyjęcie do ośrodka jest zwykle możliwe w tym samym albo w kolejnym tygodniu. Detoks, jeśli jest potrzebny, organizujemy u partnera i jest płatny osobno.",
       link: { label: "Formy leczenia i ceny", href: "/cennik#leczenie" },
     },
   ],

@@ -100,6 +100,9 @@ const nextConfig: NextConfig = {
       // Dec 8, 2026: the qualifying consultation before admission was renamed
       // „Konsultacja wstępna”; its first address lived for one day.
       { source: "/cennik/konsultacja-psychiatryczna", destination: "/cennik/konsultacja-wstepna", permanent: true },
+      // Dec 9, 2026: the weekend programme is „Terapia weekendowa” (the
+      // owner's call), no longer „Oddział dzienny”.
+      { source: "/cennik/oddzial-dzienny", destination: "/cennik/terapia-weekendowa", permanent: true },
       // The category pages' folder has no page of its own; someone trimming
       // /porady/kategoria/alkohol back lands on the full list.
       { source: "/porady/kategoria", destination: "/porady", permanent: false },

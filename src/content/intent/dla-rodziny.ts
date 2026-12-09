@@ -35,9 +35,12 @@ export const dlaRodzinyDefaults: IntentPageContent = {
       "Nie da się nikogo wyleczyć za niego. Można zmienić to, jak reagujesz, i to często zmienia sytuację.",
       "Wsparcie należy się także Tobie, niezależnie od tego, co zdecyduje osoba uzależniona.",
     ],
+    // The new photo series (Insieme7–12, 24, 25, IMG_0381), Dec 9, 2026: the
+    // owner asked for the therapy room on every subpage instead of the old shots.
     image: {
-      src: "/placeholder/bliska-osoba.webp",
-      alt: "Mężczyzna ze szklanką alkoholu siedzi na kanapie, za nim stoi zmartwiona partnerka",
+      src: "https://pub-7cd457c9efba4cce91cde88695676368.r2.dev/gallery/2026/9e0f73c6-8052-46df-bc50-6df384405838-full.jpg",
+      alt: "Sala terapeutyczna z fotelami ustawionymi w krąg, w głębi część wypoczynkowa",
+      caption: "Salon, w którym codziennie spotyka się grupa terapeutyczna.",
     },
   },
 
@@ -151,8 +154,8 @@ export const dlaRodzinyDefaults: IntentPageContent = {
       "Z rodzinami pracujemy na każdym etapie — także wtedy, gdy bliska osoba jeszcze nie zdecydowała się na leczenie.",
     ],
     image: {
-      src: "/placeholder/rozmowa.webp",
-      alt: "Rozmowa z terapeutą w gabinecie ośrodka",
+      src: "https://pub-7cd457c9efba4cce91cde88695676368.r2.dev/gallery/2026/be21f0f0-6f32-42ef-b385-12bb140697a3-full.jpg",
+      alt: "Rozmowa w dwóch żółtych fotelach w jednym z pokoi ośrodka",
     },
     points: [
       {

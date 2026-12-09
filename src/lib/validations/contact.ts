@@ -59,7 +59,7 @@ export const CALLBACK_MESSAGE_PREFIX = "Prośba o telefon";
  * is and, by date, in what order people signed up.
  */
 export const CALLBACK_PURPOSES: Record<string, string> = {
-  "oddzial-dzienny": "Zapis na listę: oddział dzienny (start w lutym 2027)",
+  "oddzial-dzienny": "Zapis na listę: terapia weekendowa (start w lutym 2027)",
 };
 
 /**

@@ -46,7 +46,8 @@ export const navLinks: NavEntry[] = [
     label: "Program",
     items: [
       { label: "Program terapii", href: "/program" },
-      { label: "Oddział dzienny", href: "/cennik/oddzial-dzienny" },
+      // „Terapia weekendowa”, not „Oddział dzienny” (Dec 9, 2026, the owner).
+      { label: "Terapia weekendowa", href: "/cennik/terapia-weekendowa" },
       { label: "Jak wygląda dzień", href: "/program#dzien" },
       { label: "Jak zacząć", href: "/#pierwszy-kontakt" },
       // Moved here from the „Poradnik” dropdown (Dec 9, 2026).

@@ -132,8 +132,12 @@ export type IntentPageContent = {
   timeline?: IntentSteps;
   koszt?: IntentKoszt;
   proof?: IntentProof;
-  /** Rendered only when the category has published questions. */
-  faq: { label: string; title: string; lead: string; category: string };
+  /**
+   * Rendered only when the category has published questions. `exclude` lists
+   * questions (faq_items ids) this page leaves out of its category; it is set
+   * in code only, the CMS does not edit it.
+   */
+  faq: { label: string; title: string; lead: string; category: string; exclude?: string[] };
   related: { label: string; title: string; linkLabel: string; links: IntentLink[] };
   call: { title: string; body: string; ctaLabel: string };
 };

@@ -54,7 +54,7 @@ function copyFrom(page: CmsPage, defaults: IntentPageContent): IntentPageContent
     timeline: optional(defaults.timeline, "timeline"),
     koszt: optional(defaults.koszt, "koszt"),
     proof: optional(defaults.proof, "proof"),
-    faq: s.faq.data as IntentPageContent["faq"],
+    faq: { ...(s.faq.data as IntentPageContent["faq"]), exclude: defaults.faq.exclude },
     related,
     call,
   };
@@ -79,7 +79,9 @@ export async function IntentView({
   defaults: IntentPageContent;
 }) {
   const copy = copyFrom(page, defaults);
-  const faq = await getPublishedFaq(copy.faq.category).catch(() => []);
+  const faq = (await getPublishedFaq(copy.faq.category).catch(() => [])).filter(
+    (item) => !copy.faq.exclude?.includes(item.id),
+  );
   const contact = await getSiteContact();
   const on = (id: string) => page.sections[id]?.enabled ?? false;
   const numbers = numberSections(page);
