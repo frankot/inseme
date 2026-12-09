@@ -13,12 +13,16 @@
  *    to 10–12 months, the user's answer that people treated elsewhere can
  *    join after a qualifying conversation, and the owner's own wording from
  *    the „Co po wyjściu z ośrodka?” article;
- *  - the day ward: the client's text (Dec 8, 2026), the start „w lutym 2027”
- *    with the date depending on sign-ups, first come first served, a free
- *    qualifying conversation, 10 000 zł, every weekend, in Magdalenka (the
- *    user's answers). The price is per month (Dec 9, 2026, the user's
- *    correction); the total for the three months is never shown. Its closing slogan was left out (art. 14: informing,
- *    not advertising); „Profesjonalny zespół” became „Kto prowadzi program”;
+ *  - the day ward: the programme author's description (Dec 9, 2026),
+ *    condensed at the user's request: 12 weekends, 8 + 8 hours, 192 hours, a
+ *    psychotherapist of one's own, who it is for, the team. Kept from the
+ *    client's earlier text (Dec 8) and the user's answers: the start „w lutym
+ *    2027” with the date depending on sign-ups, first come first served, a
+ *    free qualifying conversation, 10 000 zł, in Magdalenka. The price is per
+ *    month (Dec 9, the user's correction); the total for the three months is
+ *    never shown, nor a price per hour that would give it away. Left out: the
+ *    programme's own name from that text, its closing slogans and its list of
+ *    advantages (art. 14: informing, not advertising);
  *  - detox and the qualifying consultation: the live /detoks-i-kwalifikacja
  *    page and the old payment block. The qualifying consultation
  *    („Konsultacja wstępna”) is still booked only after a phone call, as the
@@ -262,60 +266,59 @@ export const OFFERS: readonly Offer[] = [
     name: "Oddział dzienny (weekendowy)",
     badge: "Start: luty 2027",
     price: { amount: "10 000 zł", unit: "miesięcznie" },
-    short: "Trzymiesięczny program terapii ze spotkaniami w soboty i niedziele. Rusza w lutym 2027 r.",
+    short: "12 weekendów, 192 godziny terapii: zajęcia w soboty i niedziele przez około 3 miesiące. Rusza w lutym 2027 r.",
     metaTitle: "Oddział dzienny terapii uzależnień w weekendy | Insieme",
     metaDescription:
-      "Prywatny oddział dzienny terapii uzależnień pod Warszawą: 3 miesiące, spotkania w soboty i niedziele, 10 000 zł miesięcznie. Start w lutym 2027 r., zapisy trwają.",
+      "Prywatny weekendowy oddział dzienny terapii uzależnień pod Warszawą: 12 weekendów, 192 godziny terapii, 10 000 zł miesięcznie. Start w lutym 2027 r., zapisy trwają.",
     title: "Prywatny oddział dzienny terapii uzależnień",
-    lead: "Trzymiesięczny program terapeutyczny ze spotkaniami w soboty i niedziele. Tworzymy przestrzeń do profesjonalnej pomocy osobom zmagającym się z uzależnieniem, także tym, którym trudno pogodzić terapię z pracą lub innymi obowiązkami w ciągu tygodnia.",
+    lead: "Intensywne leczenie uzależnień w 12 weekendowych zjazdach: 8 godzin zajęć w sobotę i 8 w niedzielę. Taki rytm pozwala leczyć się bez rezygnowania z pracy, nauki czy opieki nad bliskimi.",
     facts: [
-      { label: "Czas trwania", value: "3 miesiące" },
-      { label: "Spotkania", value: "w każdy weekend, w soboty i niedziele" },
+      { label: "Czas trwania", value: "12 weekendów, około 3 miesiące" },
+      { label: "Zajęcia", value: "soboty i niedziele, po 8 godzin, od rana do popołudnia" },
+      { label: "Łącznie", value: "24 dni terapeutyczne, 192 godziny zajęć" },
       { label: "Miejsce", value: MAGDALENKA },
       { label: "Start", value: "luty 2027 r." },
       { label: "Kwalifikacja", value: "bezpłatna rozmowa kwalifikacyjna" },
     ],
     includesTitle: "Co obejmuje program",
     includes: [
-      "psychoterapia grupowa: regularna praca nad mechanizmami uzależnienia, emocjami, relacjami, motywacją do zmiany i zapobieganiem nawrotom",
-      "psychoedukacja: wiedza o mechanizmach uzależnienia, głodzie substancji i zachowań nałogowych, rozpoznawaniu sytuacji ryzyka, regulacji emocji oraz strategiach wspierających zdrowienie",
-      "sesja psychoterapii indywidualnej: możliwość przyjrzenia się osobistej sytuacji, doświadczeniom i potrzebom terapeutycznym",
-      "konsultacja psychiatryczna w razie wskazań klinicznych: ocena stanu psychicznego i ustalenie dalszych zaleceń",
+      "psychoterapia grupowa w kameralnych grupach: mechanizmy i psychologiczna funkcja nałogu, głód, emocje, wstyd i poczucie winy, relacje, zapobieganie nawrotom",
+      "stały psychoterapeuta prowadzący przez cały program: czuwa nad przebiegiem leczenia i pomaga omówić to, co dzieje się w grupie i w codziennym życiu",
+      "psychoedukacja: wiedza o uzależnieniu, sytuacjach ryzyka i regulacji emocji",
+      "konsultacja psychiatryczna w razie wskazań klinicznych",
+      "indywidualny plan dalszego zdrowienia na zakończenie programu",
+      "przerwy między blokami zajęć, kawa, herbata, woda i drobny poczęstunek podczas każdego zjazdu",
     ],
     includesNote:
-      "Program opiera się przede wszystkim na psychoterapii grupowej, psychoedukacji i indywidualnym podejściu do potrzeb pacjentów. Celem psychoedukacji jest lepsze rozumienie własnych trudności i rozwijanie umiejętności potrzebnych do utrzymania zmiany.",
+      "Program prowadzi zespół psychologów, psychoterapeutów i certyfikowanych specjalistów psychoterapii uzależnień oraz lekarz psychiatra. Praca zespołu podlega regularnej superwizji klinicznej.",
     sections: [
+      {
+        kind: "text",
+        title: "Dla kogo",
+        paragraphs: [
+          "Dla osób uzależnionych od alkoholu, narkotyków lub leków, a także od hazardu, zakupów, internetu, mediów społecznościowych lub gier.",
+          "Szczególnie wtedy, gdy potrzebne jest intensywne leczenie, a zajęcia od poniedziałku do piątku nie wchodzą w grę ze względu na pracę, naukę lub opiekę nad bliskimi. Można tu zacząć leczenie albo kontynuować je po wcześniejszej terapii.",
+        ],
+      },
+      {
+        kind: "text",
+        title: "Dlaczego w weekendy?",
+        paragraphs: [
+          "Tradycyjny oddział dzienny to zwykle sześć miesięcy zajęć od poniedziałku do piątku. Dla wielu osób oznacza to długą nieobecność w pracy albo reorganizację życia rodzinnego.",
+          "Tu leczenie jest skupione w 12 weekendowych zjazdach po 16 godzin zajęć. Między zjazdami wracasz do pracy i domu, a to, nad czym pracujesz na terapii, możesz od razu sprawdzać w codziennym życiu.",
+        ],
+        links: [{ label: "Program stacjonarny: minimum 4 tygodnie w ośrodku", href: "/cennik/program-stacjonarny" }],
+      },
       {
         kind: "text",
         id: "start-i-zapisy",
         title: "Start programu i zapisy",
         paragraphs: [
           "Program rusza w lutym 2027 r. Dokładny termin rozpoczęcia zależy od liczby zgłoszeń.",
-          "Liczy się kolejność zgłoszeń, a warunkiem przyjęcia jest kwalifikacja: bezpłatna rozmowa kwalifikacyjna. Godziny spotkań podamy przy zapisie.",
+          "Liczy się kolejność zgłoszeń, a warunkiem przyjęcia jest bezpłatna rozmowa kwalifikacyjna. Sprawdzamy w niej, czy ta forma leczenia jest dla Ciebie odpowiednia. Jeśli najpierw potrzebny jest detoks, stabilizacja stanu psychicznego albo leczenie całodobowe, powiemy, od czego zacząć.",
+          "Dokładne godziny zajęć podamy przy zapisie.",
         ],
-      },
-      {
-        kind: "text",
-        title: "Kto prowadzi program",
-        paragraphs: [
-          "Opiekę nad pacjentami sprawuje zespół psychoterapeutów oraz specjalistów psychoterapii uzależnień. W razie wskazań proces terapeutyczny może zostać uzupełniony konsultacją psychiatryczną.",
-          "Łączymy pracę terapeutyczną z rzetelną wiedzą o uzależnieniu, pomagając pacjentom lepiej rozumieć siebie, rozpoznawać destrukcyjne schematy i rozwijać zdrowsze sposoby radzenia sobie z trudnościami.",
-        ],
-      },
-      {
-        kind: "text",
-        title: "Dlaczego trzy miesiące?",
-        paragraphs: [
-          "Trzymiesięczny program zapewnia określone ramy czasowe i możliwość regularnej, skoncentrowanej pracy nad uzależnieniem oraz jego konsekwencjami. Psychoterapia grupowa, psychoedukacja i indywidualne podejście pozwalają rozwijać samoświadomość, wzmacniać motywację i przygotowywać się do dalszego procesu zdrowienia.",
-        ],
-      },
-      {
-        kind: "text",
-        title: "Weekendowa forma terapii",
-        paragraphs: [
-          "Spotkania odbywają się w soboty i niedziele, co umożliwia udział w programie osobom, którym trudno pogodzić terapię z pracą lub innymi obowiązkami w ciągu tygodnia.",
-        ],
-        links: [{ label: "Program stacjonarny: minimum 4 tygodnie w ośrodku", href: "/cennik/program-stacjonarny" }],
+        links: [{ label: "Detoks i kwalifikacja", href: "/detoks-i-kwalifikacja" }],
       },
     ],
     booking: {
