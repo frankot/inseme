@@ -70,9 +70,10 @@ export const leczenieLekomaniiDefaults: IntentPageContent = {
       // D, P
       "Insieme nie prowadzi detoksu na miejscu — pomagamy go zorganizować. Potem 4 tygodnie terapii stacjonarnej kosztują 18 000 zł: ok. 160 godzin terapii, nocleg, wyżywienie i całodobowa opieka.",
     ],
+    // Gallery photo 4db53ac6 (also on the homepage), Dec 9, 2026.
     image: {
-      src: "/placeholder/salon-terapeutyczny.webp",
-      alt: "Salon terapeutyczny ośrodka z fotelami i widokiem na las",
+      src: "https://pub-7cd457c9efba4cce91cde88695676368.r2.dev/gallery/2026/e4598c34-20ed-41a5-8ed0-df3259f23de8-full.jpg",
+      alt: "Sala terapeutyczna z fotelami ustawionymi w krąg, tablicami do zajęć i oknami na ogród",
       caption: "Salon, w którym codziennie spotyka się grupa terapeutyczna.",
     },
   },
