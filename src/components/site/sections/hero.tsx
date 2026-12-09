@@ -58,9 +58,11 @@ export function Hero({
             The eyebrow is part of the h1: it carries what the page is ("ośrodek
             terapii uzależnień", "pod Warszawą"), which the welcoming title does
             not. Same look as before — the spans keep the old <p>'s styles.
+            On a phone it is only visually hidden (Dec 9, 2026: the hero looked
+            cluttered): the words stay in the h1 for search and screen readers.
           */}
           <h1>
-            <span className="mb-[clamp(18px,2vw,28px)] flex items-center gap-3.5 font-sans text-eyebrow font-normal uppercase tracking-[0.22em] text-on-dark-lead text-shadow-nav">
+            <span className="mb-[clamp(18px,2vw,28px)] flex items-center gap-3.5 font-sans text-eyebrow font-normal uppercase tracking-[0.22em] text-on-dark-lead text-shadow-nav max-tab:sr-only">
               <span
                 aria-hidden
                 className="block h-px w-[26px] shrink-0 bg-on-dark-lead/60"
@@ -145,11 +147,17 @@ export function Hero({
         {/*
           The facts strip: what a caller asks first, in a few words each, each
           on its green dot. Two columns on a phone, one row from a tablet up.
+          On a phone an odd last fact takes both columns, centred, instead of
+          sitting alone under the left one, and a half-width hairline (the one
+          under the RPWDL line) parts the facts from the call block above.
         */}
         {content.trust.length > 0 && (
-          <ul className="m-0 grid list-none grid-cols-2 gap-x-6 gap-y-2.5 p-0 text-meta text-on-dark tab:flex tab:flex-wrap tab:gap-x-[clamp(22px,2.6vw,40px)] tab:gap-y-2">
+          <ul className="relative m-0 grid list-none grid-cols-2 gap-x-6 gap-y-2.5 p-0 text-meta text-on-dark max-tab:pt-5 max-tab:before:absolute max-tab:before:left-0 max-tab:before:top-0 max-tab:before:h-px max-tab:before:w-1/2 max-tab:before:bg-bone/20 tab:flex tab:flex-wrap tab:gap-x-[clamp(22px,2.6vw,40px)] tab:gap-y-2">
             {content.trust.map((item) => (
-              <li key={item} className="flex items-center gap-2.5">
+              <li
+                key={item}
+                className="flex items-center gap-2.5 max-tab:last:odd:col-span-2 max-tab:last:odd:justify-center"
+              >
                 <span aria-hidden className="block size-[5px] shrink-0 bg-sage-300" />
                 {item}
               </li>
