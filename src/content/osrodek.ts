@@ -96,7 +96,7 @@ export const osrodekPageDefaults: OsrodekPageContent = {
     { label: "Grupa", value: "8–12 osób" },
     { label: "Lokalizacja", value: "15 km od Warszawy" },
     { label: "Opieka", value: "24/7" },
-    { label: "Program", value: "minimum 28 dni" },
+    { label: "Program", value: "minimum 4 tygodnie" },
   ],
   statsLinkLabel: "Jak dojechać",
 
@@ -110,7 +110,7 @@ export const osrodekPageDefaults: OsrodekPageContent = {
   aspectsEyebrow: "Wnętrze",
   aspectsTitle: "Jak wygląda Insieme",
   aspectsLead: [
-    "Przez minimum 28 dni ośrodek staje się miejscem, w którym mieszkasz, pracujesz terapeutycznie i odpoczywasz. Dlatego zależało nam, żeby nie przypominał oddziału szpitalnego.",
+    "Przez minimum 4 tygodnie ośrodek staje się miejscem, w którym mieszkasz, pracujesz terapeutycznie i odpoczywasz. Dlatego zależało nam, żeby nie przypominał oddziału szpitalnego.",
     "Jest przestronnie i domowo. Są miejsca do wspólnego spędzania czasu, pracy terapeutycznej, aktywności oraz takie, w których można pobyć samemu.",
   ],
   aspects: [

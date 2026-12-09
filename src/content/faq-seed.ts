@@ -51,7 +51,7 @@ export const FAQ_SEED: FaqSeedQuestion[] = [
   {
     question: "Jak długo trwa leczenie?",
     answer:
-      "Program stacjonarny obejmuje minimum 28 dni pobytu. Po jego zakończeniu możliwa jest kontynuacja leczenia w formie ambulatoryjnej, która trwa zwykle 10–12 miesięcy.",
+      "Program stacjonarny obejmuje minimum 4 tygodnie pobytu. Po jego zakończeniu możliwa jest kontynuacja leczenia w formie ambulatoryjnej, która trwa zwykle 10–12 miesięcy.",
   },
   {
     question: "Czy mogę otrzymać zwolnienie lekarskie?",

@@ -111,13 +111,13 @@ export const OFFERS: readonly Offer[] = [
       note: "Około 112 zł za godzinę terapii, razem z noclegiem, wyżywieniem i opieką zespołu przez całą dobę.",
     },
     short: "Ok. 160 godzin terapii, nocleg, wyżywienie i opieka zespołu przez całą dobę.",
-    metaTitle: "Program stacjonarny: 28 dni terapii, 18 000 zł | Insieme",
+    metaTitle: "Program stacjonarny: minimum 4 tygodnie, 18 000 zł | Insieme",
     metaDescription:
-      "28 dni terapii uzależnień w ośrodku pod Warszawą za 18 000 zł: ok. 160 godzin terapii, nocleg, wyżywienie i opieka zespołu przez całą dobę.",
-    title: "Program stacjonarny: 28 dni terapii w ośrodku pod Warszawą",
+      "Minimum 4 tygodnie terapii uzależnień w ośrodku pod Warszawą, 18 000 zł za 4 tygodnie: ok. 160 godzin terapii, nocleg, wyżywienie i opieka zespołu przez całą dobę.",
+    title: "Program stacjonarny: minimum 4 tygodnie terapii w ośrodku pod Warszawą",
     lead: "Cztery tygodnie intensywnej terapii uzależnienia w Magdalence pod Warszawą, z noclegiem, wyżywieniem i opieką zespołu przez całą dobę. Po pobycie leczenie można kontynuować w terapii ambulatoryjnej.",
     facts: [
-      { label: "Czas trwania", value: "28 dni" },
+      { label: "Czas trwania", value: "minimum 4 tygodnie" },
       { label: "Terapia", value: "ok. 160 godzin" },
       { label: "Miejsce", value: MAGDALENKA },
       { label: "Skierowanie", value: "nie jest potrzebne" },
@@ -239,7 +239,7 @@ export const OFFERS: readonly Offer[] = [
         id: "po-pobycie",
         title: "Po pobycie",
         paragraphs: [
-          "28 dni w ośrodku to pierwszy, intensywny etap leczenia. Jego naturalną kontynuacją jest terapia ambulatoryjna: spotkania w grupie raz w tygodniu i sesje indywidualne, zwykle przez 10–12 miesięcy.",
+          "Minimum 4 tygodnie w ośrodku to pierwszy, intensywny etap leczenia. Jego naturalną kontynuacją jest terapia ambulatoryjna: spotkania w grupie raz w tygodniu i sesje indywidualne, zwykle przez 10–12 miesięcy.",
         ],
         links: [
           { label: "Terapia ambulatoryjna", href: "/cennik/terapia-ambulatoryjna" },
@@ -314,7 +314,7 @@ export const OFFERS: readonly Offer[] = [
         paragraphs: [
           "Spotkania odbywają się w soboty i niedziele, co umożliwia udział w programie osobom, którym trudno pogodzić terapię z pracą lub innymi obowiązkami w ciągu tygodnia.",
         ],
-        links: [{ label: "Program stacjonarny: 28 dni w ośrodku", href: "/cennik/program-stacjonarny" }],
+        links: [{ label: "Program stacjonarny: minimum 4 tygodnie w ośrodku", href: "/cennik/program-stacjonarny" }],
       },
     ],
     booking: {

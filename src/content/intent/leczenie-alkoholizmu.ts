@@ -180,7 +180,7 @@ export const leczenieAlkoholizmuDefaults: IntentPageContent = {
     title: "Jak leczymy uzależnienie od alkoholu w Insieme",
     body: [
       "Leczenie zaczyna się od rozmowy telefonicznej i kwalifikacji przez lekarza psychiatrę. Jeśli potrzebny jest detoks, pomagamy go zorganizować na współpracującym prywatnym oddziale.",
-      "Potem przez minimum 28 dni pracujesz w małej grupie w Magdalence pod Warszawą, a po powrocie do domu kontynuujesz terapię w programie ambulatoryjnym.",
+      "Potem przez minimum 4 tygodnie pracujesz w małej grupie w Magdalence pod Warszawą, a po powrocie do domu kontynuujesz terapię w programie ambulatoryjnym.",
     ],
     image: {
       src: "/placeholder/rozmowa.webp",

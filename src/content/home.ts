@@ -131,7 +131,7 @@ export const pomagamyDefaults: PomagamyContent = {
   index: "01",
   eyebrow: "W czym pomagamy",
   title: "Leczymy uzależnienie od alkoholu, narkotyków, leków i hazardu.",
-  lead: "Podstawą leczenia jest 28 dni intensywnej psychoterapii stacjonarnej w Magdalence pod Warszawą, a następnie kontynuacja w programie ambulatoryjnym. Pomagamy zorganizować detoks, jeśli jest potrzebny, i wspieramy bliskich osób uzależnionych.",
+  lead: "Podstawą leczenia jest intensywna psychoterapia stacjonarna w Magdalence pod Warszawą, trwająca minimum 4 tygodnie, a następnie kontynuacja w programie ambulatoryjnym. Pomagamy zorganizować detoks, jeśli jest potrzebny, i wspieramy bliskich osób uzależnionych.",
   link: { label: "Program terapii", href: "/program" },
   items: [
     {
@@ -449,7 +449,7 @@ export type KosztContent = {
 export const kosztDefaults: Omit<KosztContent, "index"> = {
   eyebrow: "Koszt i terminy",
   title: "Ile kosztuje leczenie i jak szybko można zacząć.",
-  lead: "Pierwszy krok nic nie kosztuje. Jeśli nie wiesz jeszcze, czy potrzebny jest pobyt w ośrodku, zacznij od konsultacji: wolny termin jest zwykle w tym albo w przyszłym tygodniu.",
+  lead: "Pierwszy krok nic nie kosztuje. Jeśli nie wiesz jeszcze, czy potrzebny jest pobyt w ośrodku, możesz zacząć od konsultacji u psychoterapeuty za 250 zł: wolny termin jest zwykle w tym albo w przyszłym tygodniu.",
   steps: [
     {
       title: "Rozmowa telefoniczna",
@@ -457,11 +457,13 @@ export const kosztDefaults: Omit<KosztContent, "index"> = {
       body: "Opowiesz, co się dzieje, a my powiemy, jaka forma pomocy będzie odpowiednia. Nie musisz podawać nazwiska.",
     },
     {
-      title: "Konsultacja z psychoterapeutą",
-      price: "250 zł",
-      priceNote: "na miejscu albo online",
-      body: "Dowiesz się, jakiej pomocy potrzebujesz. Jeśli w ciągu 14 dni zaczniesz u nas pobyt, wliczamy 250 zł w jego cenę.",
-      link: { label: "Konsultacja u psychoterapeuty", href: "/cennik/konsultacja-u-psychoterapeuty" },
+      // The psychiatric qualification before admission (Dec 9, 2026, the
+      // user's call): 450 zł, credited if the stay starts within 2 weeks.
+      title: "Konsultacja psychiatryczna",
+      price: "450 zł",
+      priceNote: "kwalifikacja przed przyjęciem",
+      body: "Lekarz psychiatra ocenia stan zdrowia i to, czy przed terapią potrzebny jest detoks. Jeśli pobyt zacznie się w ciągu 2 tygodni, wliczamy 450 zł w jego cenę.",
+      link: { label: "Konsultacja wstępna u psychiatry", href: "/cennik/konsultacja-wstepna" },
     },
     {
       // A range, not one stay's price (the user's call, Dec 8, 2026): from
@@ -469,7 +471,7 @@ export const kosztDefaults: Omit<KosztContent, "index"> = {
       title: "Leczenie",
       price: "10–18 tys. zł",
       priceNote: "zależnie od formy leczenia",
-      body: "Cena zależy od tego, czego potrzebujesz: od weekendowego oddziału dziennego po 28 dni terapii w ośrodku. Formę leczenia dobieramy wspólnie po rozmowie, a przyjęcie do ośrodka jest zwykle możliwe w tym samym albo w kolejnym tygodniu. Detoks, jeśli jest potrzebny, organizujemy u partnera i jest płatny osobno.",
+      body: "Cena zależy od tego, czego potrzebujesz: od weekendowego oddziału dziennego po pobyt w ośrodku (minimum 4 tygodnie). Formę leczenia dobieramy wspólnie po rozmowie, a przyjęcie do ośrodka jest zwykle możliwe w tym samym albo w kolejnym tygodniu. Detoks, jeśli jest potrzebny, organizujemy u partnera i jest płatny osobno.",
       link: { label: "Formy leczenia i ceny", href: "/cennik#leczenie" },
     },
   ],
@@ -481,7 +483,7 @@ export const kosztDefaults: Omit<KosztContent, "index"> = {
       nfz: "na oddział stacjonarny zwykle do ok. 5 tygodni",
       insieme: "przyjęcie zwykle w tym samym albo w kolejnym tygodniu",
     },
-    { label: "Długość pobytu", nfz: "zwykle 6–8 tygodni", insieme: "28 dni, potem terapia ambulatoryjna" },
+    { label: "Długość pobytu", nfz: "zwykle 6–8 tygodni", insieme: "minimum 4 tygodnie, potem terapia ambulatoryjna" },
     { label: "Koszt", nfz: "bezpłatnie", insieme: "18 000 zł" },
   ],
   compareNote:

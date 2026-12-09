@@ -164,7 +164,7 @@ export const KOSZT_ARTICLE_HREF = `/porady/${KOSZT_ARTICLE_SLUG}`;
 export const cennikPageDefaults = {
   metaTitle: "Prywatny ośrodek leczenia uzależnień — cennik | Insieme",
   metaDescription:
-    "Cennik Insieme: konsultacja od 250 zł, 28 dni terapii w ośrodku 18 000 zł, weekendowy oddział dzienny 10 000 zł, terapia ambulatoryjna po pobycie.",
+    "Cennik Insieme: konsultacja od 250 zł, minimum 4 tygodnie w ośrodku za 18 000 zł, weekendowy oddział dzienny 10 000 zł, terapia ambulatoryjna po pobycie.",
   eyebrow: "Cennik",
   breadcrumbHome: "Strona główna",
   breadcrumbLabel: "Cennik",

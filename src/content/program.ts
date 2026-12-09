@@ -58,7 +58,7 @@ export type ProgramPageContent = {
 export const programPageDefaults: ProgramPageContent = {
   metaTitle: "Terapia uzależnień — program leczenia pod Warszawą | Insieme",
   metaDescription:
-    "Etapy leczenia w Insieme: minimum 28 dni terapii stacjonarnej, ok. 10–12 miesięcy programu ambulatoryjnego, wsparcie dla rodziny i Program Rozwoju Osobistego PRO. Plan dnia w ośrodku.",
+    "Etapy leczenia w Insieme: minimum 4 tygodnie terapii stacjonarnej, ok. 10–12 miesięcy programu ambulatoryjnego, wsparcie dla rodziny i Program Rozwoju Osobistego PRO. Plan dnia w ośrodku.",
   breadcrumbHome: "Strona główna",
   breadcrumbLabel: "Program",
   title: "Leczenie w Insieme ma kilka etapów",
@@ -75,7 +75,7 @@ export const programPageDefaults: ProgramPageContent = {
     {
       id: "stacjonarny",
       cardTitle: "Program stacjonarny",
-      cardMeta: "minimum 28 dni",
+      cardMeta: "minimum 4 tygodnie",
       summary:
         "Intensywna praca terapeutyczna w uporządkowanym, bezpiecznym środowisku. To czas na zatrzymanie uzależnienia, zrozumienie jego mechanizmów i rozpoczęcie realnej zmiany.",
       title: "Program stacjonarny",
@@ -112,7 +112,7 @@ export const programPageDefaults: ProgramPageContent = {
         },
       ],
       closing: [
-        "Celem nie jest dobre funkcjonowanie tylko podczas 28 dni w ośrodku. Pobyt ma przygotować Cię do dalszej zmiany, którą będziesz kontynuować już w swoim codziennym życiu.",
+        "Celem nie jest dobre funkcjonowanie tylko podczas pobytu w ośrodku. Pobyt ma przygotować Cię do dalszej zmiany, którą będziesz kontynuować już w swoim codziennym życiu.",
       ],
     },
     {

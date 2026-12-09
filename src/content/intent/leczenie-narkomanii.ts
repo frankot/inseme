@@ -40,7 +40,7 @@ export const leczenieNarkomaniiDefaults: IntentPageContent = {
   path: "/leczenie-narkomanii",
   metaTitle: "Odwyk narkotykowy pod Warszawą — prywatny ośrodek | Insieme",
   metaDescription:
-    "Odwyk narkotykowy pod Warszawą: 28 dni terapii stacjonarnej za 18 000 zł, bez skierowania, przyjęcie zwykle w tym samym albo kolejnym tygodniu. Konsultacja od 250 zł.",
+    "Odwyk narkotykowy pod Warszawą: minimum 4 tygodnie terapii stacjonarnej za 18 000 zł, bez skierowania, przyjęcie zwykle w tym samym albo kolejnym tygodniu. Konsultacja od 250 zł.",
   breadcrumbHome: "Strona główna",
   breadcrumbLabel: "Leczenie narkomanii",
 
@@ -194,7 +194,7 @@ export const leczenieNarkomaniiDefaults: IntentPageContent = {
     title: "Jak wygląda odwyk narkotykowy w Insieme",
     body: [
       "Leczenie zaczyna się od rozmowy telefonicznej i kwalifikacji przez lekarza psychiatrę. Jeśli potrzebny jest detoks, pomagamy go zorganizować na współpracującym prywatnym oddziale.",
-      "Potem przez minimum 28 dni pracujesz w małej grupie w Magdalence pod Warszawą — w spokoju, z dala od miejsc i ludzi związanych z braniem — a po powrocie do domu kontynuujesz terapię w programie ambulatoryjnym.",
+      "Potem przez minimum 4 tygodnie pracujesz w małej grupie w Magdalence pod Warszawą — w spokoju, z dala od miejsc i ludzi związanych z braniem — a po powrocie do domu kontynuujesz terapię w programie ambulatoryjnym.",
     ],
     image: {
       src: "/placeholder/rozmowa.webp",
@@ -235,7 +235,7 @@ export const leczenieNarkomaniiDefaults: IntentPageContent = {
       {
         title: "Przyjęcie do ośrodka",
         when: "zwykle w tym samym albo w kolejnym tygodniu",
-        body: "Przyjeżdżasz do Magdalenki i zaczynasz 28 dni terapii stacjonarnej. Termin ustalamy w pierwszej rozmowie; jeśli potrzebny jest detoks, przyjmujemy cię zaraz po nim.",
+        body: "Przyjeżdżasz do Magdalenki i zaczynasz terapię stacjonarną, która trwa minimum 4 tygodnie. Termin ustalamy w pierwszej rozmowie; jeśli potrzebny jest detoks, przyjmujemy cię zaraz po nim.",
       },
     ],
     note: "Warunkiem rozpoczęcia terapii jest kilkudniowy lub dłuższy okres bez substancji, zależnie od tego, co było brane. Leczymy wyłącznie osoby pełnoletnie i nie przyjmujemy osób w aktywnej psychozie: wtedy pierwszym krokiem jest leczenie szpitalne.",
@@ -246,7 +246,7 @@ export const leczenieNarkomaniiDefaults: IntentPageContent = {
     id: "koszt",
     eyebrow: "Koszt",
     title: "Ile kosztuje odwyk narkotykowy",
-    lead: "Pierwsza rozmowa nic nie kosztuje. Cena leczenia zależy od formy, którą dobieramy wspólnie: od weekendowego oddziału dziennego po 28 dni terapii w ośrodku.",
+    lead: "Pierwsza rozmowa nic nie kosztuje. Cena leczenia zależy od formy, którą dobieramy wspólnie: od weekendowego oddziału dziennego po pobyt w ośrodku (minimum 4 tygodnie).",
     link: { label: "Pełny cennik", href: "/cennik" },
     steps: [
       {
@@ -265,7 +265,7 @@ export const leczenieNarkomaniiDefaults: IntentPageContent = {
         title: "Leczenie",
         price: "10–18 tys. zł",
         priceNote: "zależnie od formy leczenia",
-        body: "28 dni w ośrodku to 18 000 zł z noclegiem, wyżywieniem i całodobową opieką. Oddział dzienny w weekendy to 10 000 zł za 3 miesiące (start w lutym 2027 r.). Detoks, jeśli jest potrzebny, jest płatny osobno.",
+        body: "Pobyt w ośrodku trwa minimum 4 tygodnie, a 4 tygodnie kosztują 18 000 zł z noclegiem, wyżywieniem i całodobową opieką. Oddział dzienny w weekendy to 10 000 zł za 3 miesiące (start w lutym 2027 r.). Detoks, jeśli jest potrzebny, jest płatny osobno.",
         link: { label: "Formy leczenia i ceny", href: "/cennik#leczenie" },
       },
     ],
@@ -285,9 +285,9 @@ export const leczenieNarkomaniiDefaults: IntentPageContent = {
       {
         label: "Długość leczenia",
         nfz: "zależnie od oddziału; ośrodki rehabilitacyjne często wiele miesięcy",
-        insieme: "28 dni w ośrodku, potem terapia ambulatoryjna",
+        insieme: "minimum 4 tygodnie w ośrodku, potem terapia ambulatoryjna",
       },
-      { label: "Koszt", nfz: "bezpłatnie", insieme: "18 000 zł za 28 dni w ośrodku" },
+      { label: "Koszt", nfz: "bezpłatnie", insieme: "18 000 zł za 4 tygodnie w ośrodku" },
     ],
     compareNote:
       "Kolejki według danych NFZ dla województwa mazowieckiego za październik 2026 r.; ośrodki rehabilitacyjne w większości przyjmują bez kolejki. Obie ścieżki opierają się na psychoterapii uzależnień.",

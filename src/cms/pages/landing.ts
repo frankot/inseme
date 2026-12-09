@@ -27,7 +27,7 @@ import { FAQ_FEATURED_MAX } from "@/lib/validations/content";
 
 export const LANDING_TITLE = "Ośrodek leczenia uzależnień Warszawa – Magdalenka | Insieme";
 export const LANDING_DESCRIPTION =
-  "Prywatny ośrodek leczenia uzależnień w Magdalence pod Warszawą. 28 dni terapii stacjonarnej, pomoc w organizacji detoksu, wsparcie rodziny. Tel. 669 916 005.";
+  "Prywatny ośrodek leczenia uzależnień w Magdalence pod Warszawą. Minimum 4 tygodnie terapii stacjonarnej, pomoc w organizacji detoksu, wsparcie rodziny. Tel. 669 916 005.";
 
 const titledItem = (max: number) =>
   f.group("Punkt", {
@@ -211,7 +211,7 @@ export const landingPage = definePage({
         teamIds: f.ref("Osoby", "team", {
           multiple: true,
           max: 4,
-          hint: "Puste = pierwsze cztery osoby według kolejności w Zespole.",
+          hint: "Zostaw puste: wtedy są to pierwsze cztery osoby według „Kolejności” w Zespole, a zmiana kolejności tam od razu działa na stronie głównej. Wybranie osób tutaj zastępuje tę kolejność.",
         }),
       }),
     }),

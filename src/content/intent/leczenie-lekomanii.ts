@@ -230,7 +230,7 @@ export const leczenieLekomaniiDefaults: IntentPageContent = {
       // N (feature), D
       "Leczenie rozpoczynamy od rozmowy telefonicznej i wstępnej kwalifikacji. Następnie pacjent spotyka się z lekarzem psychiatrą, który ocenia jego stan zdrowia, przyjmowane leki i to, czy przed terapią potrzebny jest detoks. Jeśli tak, pomagamy go zorganizować w placówce, z którą współpracujemy. Detoks jest płatny osobno; jego zakres i koszt ustala placówka, która go prowadzi.",
       // N (feature), P
-      "Po detoksie przez minimum 28 dni pacjent uczestniczy w intensywnej terapii stacjonarnej w kameralnej grupie. 4 tygodnie pobytu kosztują 18 000 zł. Po zakończeniu pobytu proponujemy kontynuację leczenia ambulatoryjnego.",
+      "Po detoksie przez minimum 4 tygodnie pacjent uczestniczy w intensywnej terapii stacjonarnej w kameralnej grupie. 4 tygodnie pobytu kosztują 18 000 zł. Po zakończeniu pobytu proponujemy kontynuację leczenia ambulatoryjnego.",
     ],
     image: {
       src: "/placeholder/rozmowa.webp",
