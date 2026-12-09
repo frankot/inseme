@@ -49,6 +49,8 @@ export const navLinks: NavEntry[] = [
       { label: "Oddział dzienny", href: "/cennik/oddzial-dzienny" },
       { label: "Jak wygląda dzień", href: "/program#dzien" },
       { label: "Jak zacząć", href: "/#pierwszy-kontakt" },
+      // Moved here from the „Poradnik” dropdown (Dec 9, 2026).
+      { label: "Testy przesiewowe", href: "/testy" },
     ],
   },
   {
@@ -62,13 +64,9 @@ export const navLinks: NavEntry[] = [
   },
   { label: "Cennik", href: "/cennik" },
   { label: "Pytania", href: "/faq" },
-  {
-    label: "Poradnik",
-    items: [
-      { label: "Porady", href: "/porady" },
-      { label: "Testy przesiewowe", href: "/testy" },
-    ],
-  },
+  // A plain link since Dec 9, 2026: the „Poradnik” dropdown held only this
+  // and the tests, which now sit under „Program”.
+  { label: "Porady", href: "/porady" },
   { label: "Kontakt", href: "/kontakt" },
 ];
 
