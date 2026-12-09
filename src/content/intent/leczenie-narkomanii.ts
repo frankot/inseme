@@ -265,7 +265,7 @@ export const leczenieNarkomaniiDefaults: IntentPageContent = {
         title: "Leczenie",
         price: "10–18 tys. zł",
         priceNote: "zależnie od formy leczenia",
-        body: "Pobyt w ośrodku trwa minimum 4 tygodnie, a 4 tygodnie kosztują 18 000 zł z noclegiem, wyżywieniem i całodobową opieką. Oddział dzienny w weekendy to 10 000 zł za 3 miesiące (start w lutym 2027 r.). Detoks, jeśli jest potrzebny, jest płatny osobno.",
+        body: "Pobyt w ośrodku trwa minimum 4 tygodnie, a 4 tygodnie kosztują 18 000 zł z noclegiem, wyżywieniem i całodobową opieką. Oddział dzienny w weekendy to 10 000 zł miesięcznie (start w lutym 2027 r.). Detoks, jeśli jest potrzebny, jest płatny osobno.",
         link: { label: "Formy leczenia i ceny", href: "/cennik#leczenie" },
       },
     ],

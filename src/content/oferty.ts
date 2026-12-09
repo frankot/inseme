@@ -16,7 +16,8 @@
  *  - the day ward: the client's text (Dec 8, 2026), the start „w lutym 2027”
  *    with the date depending on sign-ups, first come first served, a free
  *    qualifying conversation, 10 000 zł, every weekend, in Magdalenka (the
- *    user's answers). Its closing slogan was left out (art. 14: informing,
+ *    user's answers). The price is per month (Dec 9, 2026, the user's
+ *    correction); the total for the three months is never shown. Its closing slogan was left out (art. 14: informing,
  *    not advertising); „Profesjonalny zespół” became „Kto prowadzi program”;
  *  - detox and the qualifying consultation: the live /detoks-i-kwalifikacja
  *    page and the old payment block. The qualifying consultation
@@ -260,11 +261,11 @@ export const OFFERS: readonly Offer[] = [
     anchor: "oddzial-dzienny",
     name: "Oddział dzienny (weekendowy)",
     badge: "Start: luty 2027",
-    price: { amount: "10 000 zł", unit: "za cały program (3 miesiące)" },
+    price: { amount: "10 000 zł", unit: "miesięcznie" },
     short: "Trzymiesięczny program terapii ze spotkaniami w soboty i niedziele. Rusza w lutym 2027 r.",
     metaTitle: "Oddział dzienny terapii uzależnień w weekendy | Insieme",
     metaDescription:
-      "Prywatny oddział dzienny terapii uzależnień pod Warszawą: 3 miesiące, spotkania w soboty i niedziele, 10 000 zł. Start w lutym 2027 r., zapisy trwają.",
+      "Prywatny oddział dzienny terapii uzależnień pod Warszawą: 3 miesiące, spotkania w soboty i niedziele, 10 000 zł miesięcznie. Start w lutym 2027 r., zapisy trwają.",
     title: "Prywatny oddział dzienny terapii uzależnień",
     lead: "Trzymiesięczny program terapeutyczny ze spotkaniami w soboty i niedziele. Tworzymy przestrzeń do profesjonalnej pomocy osobom zmagającym się z uzależnieniem, także tym, którym trudno pogodzić terapię z pracą lub innymi obowiązkami w ciągu tygodnia.",
     facts: [

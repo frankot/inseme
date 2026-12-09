@@ -467,7 +467,8 @@ export const kosztDefaults: Omit<KosztContent, "index"> = {
     },
     {
       // A range, not one stay's price (the user's call, Dec 8, 2026): from
-      // the weekend day ward (10 000 zł) to 28 days in the centre (18 000 zł).
+      // the weekend day ward (10 000 zł a month) to 28 days in the centre
+      // (18 000 zł).
       title: "Leczenie",
       price: "10–18 tys. zł",
       priceNote: "zależnie od formy leczenia",
