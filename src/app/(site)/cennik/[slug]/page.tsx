@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { SubpageLayout } from "@/components/site/chrome/subpage-layout";
 import {
   BAND,
+  OfferBadge,
   OfferCards,
   OfferPriceCard,
   OfferSections,
@@ -62,11 +63,14 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
         data={breadcrumbJsonLd([...crumbs.slice(0, -1), { label: offer.name, href: offerHref(offer.slug) }])}
       />
       <Container className="pb-section-lg">
-        {offer.badge && (
-          <p className="mb-[clamp(16px,2vw,24px)] inline-block border border-sage-300 px-3 py-1.5 text-eyebrow uppercase tracking-[0.16em] text-sage-700">
-            {offer.badge}
-          </p>
-        )}
+        <OfferBadge
+          offer={offer}
+          render={(text) => (
+            <p className="mb-[clamp(16px,2vw,24px)] inline-block border border-sage-300 px-3 py-1.5 text-eyebrow uppercase tracking-[0.16em] text-sage-700">
+              {text}
+            </p>
+          )}
+        />
 
         <OfferPriceCard offer={offer} />
 

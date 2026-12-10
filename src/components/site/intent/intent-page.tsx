@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { SubpageLayout } from "@/components/site/chrome/subpage-layout";
 import { CmsSlot } from "@/components/site/cms/cms-slot";
+import { PromoNotice } from "@/components/site/promo/promo";
 import { Koszt } from "@/components/site/sections/koszt";
 import {
   IntentCardsSection,
@@ -111,6 +112,7 @@ export async function IntentView({
           intro={copy.intro}
           contact={contact}
           crumbs={[{ label: copy.breadcrumbHome, href: "/" }, { label: copy.breadcrumbLabel }]}
+          promo={copy.stayPromo ? <PromoNotice /> : undefined}
         />
       </CmsSlot>
       <CmsSlot page={page} id="explain">
@@ -164,6 +166,7 @@ export async function IntentView({
               id={copy.koszt.id}
               placement={koszt}
               content={{ ...copy.koszt, index: numbers.koszt ?? "" }}
+              promoNotice={!copy.stayPromo}
             />
           )}
         </CmsSlot>

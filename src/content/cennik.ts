@@ -170,6 +170,9 @@ export const cennikPageDefaults = {
   breadcrumbLabel: "Cennik",
   title: "Ile kosztuje prywatny ośrodek leczenia uzależnień.",
   lead: "Pobyt w ośrodku kosztuje 18 000 zł za 4 tygodnie. Jeśli nie wiesz jeszcze, czy jest potrzebny, zacznij od konsultacji z psychoterapeutą za 250 zł. Od lutego 2027 r. ruszamy też z terapią weekendową w centrum Warszawy.",
+  /** The lead while the pre-Christmas price runs (`content/promo.ts`); `lead` again after it. */
+  leadPromo:
+    "Pobyt w ośrodku kosztuje 18 000 zł za 4 tygodnie, a przy przyjęciu do 24 grudnia 2026 r. 14 000 zł. Jeśli nie wiesz jeszcze, czy jest potrzebny, zacznij od konsultacji z psychoterapeutą za 250 zł. Od lutego 2027 r. ruszamy też z terapią weekendową w centrum Warszawy.",
   freeCall:
     "Pierwsza rozmowa telefoniczna jest bezpłatna i nie zobowiązuje do rozpoczęcia terapii.",
   extrasTitle: "Dodatkowo płatne",

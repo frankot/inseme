@@ -129,6 +129,8 @@ export function SiteHeader({
       */}
       <div
         data-track="header"
+        // Lets the pre-Christmas pop-up wait while the menu is open.
+        data-panel="menu"
         inert={!menuOpen}
         className={cn(
           "fixed inset-x-0 bottom-0 z-60 flex flex-col bg-cream",

@@ -29,7 +29,9 @@ export type AnalyticsEvent =
   | "test_start"
   | "test_complete"
   /** The result e-mail went out: a lead. */
-  | "test_result_email";
+  | "test_result_email"
+  /** The pre-Christmas price pop-up opened (Dec 2026, `StayPromoPopup`). */
+  | "promo_view";
 
 type EventParams = {
   phone_click: { cta_location: string };

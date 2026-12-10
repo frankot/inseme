@@ -1,7 +1,10 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
+import { PromoAmount, PromoTerms, StayPromo } from "@/components/site/promo/promo";
 import { Reveal } from "@/components/site/ui/reveal";
 import { offerHref, type Offer, type OfferSection, type PriceItem } from "@/content/oferty";
+import { stayPromo } from "@/content/promo";
 import { cn } from "@/lib/utils";
 
 /**
@@ -15,8 +18,22 @@ export const TEXT_LINK = "text-sage-600 underline underline-offset-2 hover:text-
 /** Each band opens on the same rule and gap. */
 export const BAND = "mt-section-sm border-t border-line-strong pt-[clamp(24px,3vw,40px)]";
 
-/** Keeps "9 000 zł" on one line: no break inside an amount or before "zł". */
-export const amounts = (text: string) => text.replace(/(\d) (?=\d{3}\b|zł)/g, "$1 ");
+/** Keeps "9 000 zł" and "2027 r." on one line: no break inside an amount or before "zł" or "r.". */
+export const amounts = (text: string) => text.replace(/(\d) (?=\d{3}\b|zł|r\.)/g, "$1 ");
+
+/** Whether the pre-Christmas price applies to this offer (`content/promo.ts`). */
+const hasPromo = (offer: Offer) => offer.slug === stayPromo.offerSlug;
+
+/**
+ * The note over an offer: its own badge, or „Cena do 24 grudnia” on the
+ * stationary programme while that price runs. `render` gives it the look of
+ * the place it sits in (the card's or the offer page's).
+ */
+export function OfferBadge({ offer, render }: { offer: Offer; render: (text: string) => ReactNode }) {
+  const own = offer.badge ? render(offer.badge) : null;
+  if (!hasPromo(offer)) return own;
+  return <StayPromo fallback={own}>{render(stayPromo.label)}</StayPromo>;
+}
 
 /** One tariff line: what, the amount on the right, one sentence under it. */
 export function PriceRow({ item }: { item: PriceItem }) {
@@ -75,22 +92,18 @@ export function OfferCards({
             href={offerHref(offer.slug)}
             className="card-surface group flex h-full flex-col p-card transition-colors hover:bg-bone"
           >
-            {offer.badge && (
-              <span className="mb-3 self-start border border-sage-300 px-2.5 py-1 text-eyebrow uppercase tracking-[0.16em] text-sage-700">
-                {offer.badge}
-              </span>
-            )}
+            <OfferBadge
+              offer={offer}
+              render={(text) => (
+                <span className="mb-3 self-start border border-sage-300 px-2.5 py-1 text-eyebrow uppercase tracking-[0.16em] text-sage-700">
+                  {text}
+                </span>
+              )}
+            />
             <Heading className="font-heading text-heading text-ink-900 transition-colors group-hover:text-sage-700">
               {offer.name}
             </Heading>
-            <div className="mt-4 border-t border-line pt-4">
-              <p className="whitespace-nowrap font-heading text-[clamp(30px,2.8vw,40px)] leading-none tracking-[-0.035em] tabular-nums text-ink-900">
-                {amounts(offer.price.amount)}
-              </p>
-              {offer.price.unit && (
-                <p className="mt-2 text-meta text-ink-400">{amounts(offer.price.unit)}</p>
-              )}
-            </div>
+            <CardPrice offer={offer} />
             <p className="mt-4 max-w-[34em] text-pretty text-meta text-ink-400">{offer.short}</p>
             <span className="mt-auto pt-5">
               <span className="link-arrow text-meta text-sage-600 group-hover:text-sage-700">
@@ -105,6 +118,56 @@ export function OfferCards({
   );
 }
 
+/** The card's price: the amount, its unit and, on the stationary programme, the reduced price. */
+function CardPrice({ offer }: { offer: Offer }) {
+  const unit = offer.price.unit && <p className="mt-2 text-meta text-ink-400">{amounts(offer.price.unit)}</p>;
+  const regular = (
+    <div className="mt-4 border-t border-line pt-4">
+      <p className="whitespace-nowrap font-heading text-[clamp(30px,2.8vw,40px)] leading-none tracking-[-0.035em] tabular-nums text-ink-900">
+        {amounts(offer.price.amount)}
+      </p>
+      {unit}
+    </div>
+  );
+  if (!hasPromo(offer)) return regular;
+  return (
+    <StayPromo fallback={regular}>
+      <div className="mt-4 border-t border-line pt-4">
+        <p className="font-heading text-[clamp(30px,2.8vw,40px)] leading-none tracking-[-0.035em] text-ink-900">
+          <PromoAmount regularClassName="text-[0.5em] tracking-[-0.01em]" />
+        </p>
+        {unit}
+        <PromoTerms className="mt-2" />
+      </div>
+    </StayPromo>
+  );
+}
+
+/** The price card's amount, unit and note at the offer's own price. */
+function PriceCardAmount({ offer }: { offer: Offer }) {
+  return (
+    <>
+      {/*
+        The column is 18rem: a range („1 700–2 200 zł”) or an „ok. …”
+        amount does not fit at the full size, so it gets a smaller one and
+        still stays on one line.
+      */}
+      <p
+        className={cn(
+          "mt-3 whitespace-nowrap font-heading leading-none tracking-[-0.035em] tabular-nums text-ink-900",
+          offer.price.amount.length > 9 ? "text-[clamp(28px,2.4vw,36px)]" : "text-[clamp(40px,4vw,58px)]",
+        )}
+      >
+        {amounts(offer.price.amount)}
+      </p>
+      {offer.price.unit && <p className="mt-3 text-body text-ink-900">{amounts(offer.price.unit)}</p>}
+      {offer.price.note && (
+        <p className="mt-1.5 max-w-[24em] text-pretty text-meta text-ink-400">{amounts(offer.price.note)}</p>
+      )}
+    </>
+  );
+}
+
 /** The offer page's opening card: the price on the left, what it buys on the right. */
 export function OfferPriceCard({ offer }: { offer: Offer }) {
   const twoColumns = offer.includes.length > 4;
@@ -116,26 +179,19 @@ export function OfferPriceCard({ offer }: { offer: Offer }) {
       <div className="flex flex-col gap-6">
         <div>
           <p className="text-eyebrow uppercase tracking-[0.2em] text-clay-600">Cena</p>
-          {/*
-            The column is 18rem: a range („1 700–2 200 zł”) or an „ok. …”
-            amount does not fit at the full size, so it gets a smaller one and
-            still stays on one line.
-          */}
-          <p
-            className={cn(
-              "mt-3 whitespace-nowrap font-heading leading-none tracking-[-0.035em] tabular-nums text-ink-900",
-              offer.price.amount.length > 9 ? "text-[clamp(28px,2.4vw,36px)]" : "text-[clamp(40px,4vw,58px)]",
-            )}
-          >
-            {amounts(offer.price.amount)}
-          </p>
-          {offer.price.unit && (
-            <p className="mt-3 text-body text-ink-900">{amounts(offer.price.unit)}</p>
-          )}
-          {offer.price.note && (
-            <p className="mt-1.5 max-w-[24em] text-pretty text-meta text-ink-400">
-              {amounts(offer.price.note)}
-            </p>
+          {hasPromo(offer) ? (
+            <StayPromo fallback={<PriceCardAmount offer={offer} />}>
+              <p className="mt-3 font-heading text-[clamp(40px,4vw,58px)] leading-none tracking-[-0.035em] text-ink-900">
+                <PromoAmount regularClassName="text-[0.42em] tracking-[-0.01em]" />
+              </p>
+              {offer.price.unit && (
+                <p className="mt-3 text-body text-ink-900">{amounts(offer.price.unit)}</p>
+              )}
+              <PromoTerms className="mt-1.5" />
+              <p className="mt-1.5 max-w-[24em] text-pretty text-meta text-ink-400">{amounts(stayPromo.note)}</p>
+            </StayPromo>
+          ) : (
+            <PriceCardAmount offer={offer} />
           )}
         </div>
         {offer.facts.length > 0 && (

@@ -140,4 +140,10 @@ export type IntentPageContent = {
   faq: { label: string; title: string; lead: string; category: string; exclude?: string[] };
   related: { label: string; title: string; linkLabel: string; links: IntentLink[] };
   call: { title: string; body: string; ctaLabel: string };
+  /**
+   * The page states the stationary programme's price, so it shows the
+   * pre-Christmas price note under its short answer (`content/promo.ts`).
+   * Set in code only; the CMS does not edit it.
+   */
+  stayPromo?: boolean;
 };

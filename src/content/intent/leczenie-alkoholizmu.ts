@@ -21,6 +21,8 @@ import type { IntentPageContent } from "./types";
  */
 export const leczenieAlkoholizmuDefaults: IntentPageContent = {
   path: "/leczenie-alkoholizmu",
+  // States the 18 000 zł price: shows the pre-Christmas note (content/promo.ts).
+  stayPromo: true,
   metaTitle: "Odwyk alkoholowy pod Warszawą — prywatny ośrodek | Insieme",
   metaDescription:
     "Odwyk alkoholowy w Magdalence pod Warszawą: 4 tygodnie terapii stacjonarnej za 18 000 zł, nocleg, wyżywienie i całodobowa opieka. Konsultacja od 250 zł.",

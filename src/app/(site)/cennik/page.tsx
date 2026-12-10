@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { SubpageLayout } from "@/components/site/chrome/subpage-layout";
 import { BAND, OfferCards, PriceRow, TEXT_LINK, amounts } from "@/components/site/cennik/offer-ui";
+import { StayPromo } from "@/components/site/promo/promo";
 import { CallbackForm } from "@/components/site/ui/callback-form";
 import { Container } from "@/components/site/ui/container";
 import { Cta } from "@/components/site/ui/cta";
@@ -47,7 +48,7 @@ export default async function CennikPage() {
       title={copy.title}
       lead={
         <>
-          {amounts(copy.lead)}
+          <StayPromo fallback={amounts(copy.lead)}>{amounts(copy.leadPromo)}</StayPromo>
           <span className="mt-4 block text-body text-ink-900">{copy.freeCall}</span>
         </>
       }

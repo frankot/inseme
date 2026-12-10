@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { Breadcrumb } from "@/components/site/chrome/page-intro";
 import { CallbackForm } from "@/components/site/ui/callback-form";
 import { Container } from "@/components/site/ui/container";
@@ -90,10 +92,13 @@ export function IntentIntroSection({
   intro,
   crumbs,
   contact,
+  promo,
 }: {
   intro: IntentIntro;
   crumbs: { label: string; href?: string }[];
   contact: SiteContact;
+  /** Under the short answer: the pre-Christmas price note, where the page states the price. */
+  promo?: ReactNode;
 }) {
   const [first, ...rest] = intro.lead;
 
@@ -134,6 +139,8 @@ export function IntentIntroSection({
                 ))}
               </ul>
             </div>
+
+            {promo && <div className="mt-[clamp(18px,2vw,26px)] max-w-[36em]">{promo}</div>}
 
             <Cta
               href={`tel:${contact.phoneHref}`}

@@ -38,6 +38,8 @@ import type { IntentPageContent } from "./types";
  */
 export const leczenieNarkomaniiDefaults: IntentPageContent = {
   path: "/leczenie-narkomanii",
+  // States the 18 000 zł price: shows the pre-Christmas note (content/promo.ts).
+  stayPromo: true,
   metaTitle: "Odwyk narkotykowy pod Warszawą — prywatny ośrodek | Insieme",
   metaDescription:
     "Odwyk narkotykowy pod Warszawą: minimum 4 tygodnie terapii stacjonarnej za 18 000 zł, bez skierowania, przyjęcie zwykle w tym samym albo kolejnym tygodniu. Konsultacja od 250 zł.",

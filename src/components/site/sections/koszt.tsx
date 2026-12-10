@@ -1,10 +1,30 @@
+import { PromoAmount, PromoNotice, PromoTerms, StayPromo } from "@/components/site/promo/promo";
 import { Cta } from "@/components/site/ui/cta";
 import { Reveal } from "@/components/site/ui/reveal";
 import { Section, type SectionTone } from "@/components/site/ui/section";
 import type { KosztContent } from "@/content/home";
+import { stayPromo } from "@/content/promo";
 
 /** Keeps "18 000 zł" and "2027 r." on one line: no break inside an amount or before "zł" or "r.". */
 const amounts = (text: string) => text.replace(/(\d) (?=\d{3}\b|zł|r\.)/g, "$1 ");
+
+/**
+ * The comparison's Insieme cost cell, with the pre-Christmas price when the
+ * cell states the regular one („18 000 zł”, „18 000 zł za 4 tygodnie w
+ * ośrodku”): the CMS text stays as it is and is right again after Christmas.
+ */
+function CostCell({ label, text }: { label: string; text: string }) {
+  const regular = amounts(text);
+  if (label !== "Koszt" || !text.startsWith(stayPromo.regularPrice)) return regular;
+  const rest = text.slice(stayPromo.regularPrice.length);
+  return (
+    <StayPromo fallback={regular}>
+      <PromoAmount regularClassName="text-meta" />
+      {rest && amounts(rest)}
+      <PromoTerms className="mt-1" />
+    </StayPromo>
+  );
+}
 
 /**
  * „Koszt i terminy” (Dec 8, 2026): what it costs, in the order a caller meets
@@ -17,8 +37,14 @@ export function Koszt({
   content,
   id = "koszt-i-terminy",
   placement,
+  promoNotice = true,
 }: {
   content: KosztContent;
+  /**
+   * The pre-Christmas price note under the steps. Off on the service pages,
+   * which carry it in their opening section already.
+   */
+  promoNotice?: boolean;
   /** The anchor; the service pages use their own. */
   id?: string;
   /** Sheet or ground, where a page alternates them (the intent pages). */
@@ -57,6 +83,8 @@ export function Koszt({
           </Reveal>
         ))}
       </ol>
+
+      {promoNotice && <PromoNotice className="mt-[clamp(16px,2vw,28px)] max-w-[40rem]" />}
 
       <Reveal className="mt-[clamp(32px,4vw,56px)] grid gap-x-16 gap-y-6 desk:[grid-template-columns:minmax(0,4fr)_minmax(0,8fr)]">
         <div>
@@ -99,7 +127,7 @@ export function Koszt({
                     {amounts(row.nfz)}
                   </td>
                   <td className="bg-bone px-[clamp(10px,1.4vw,20px)] py-3 align-top text-meta text-ink-900 tab:text-body">
-                    {amounts(row.insieme)}
+                    <CostCell label={row.label} text={row.insieme} />
                   </td>
                 </tr>
               ))}

@@ -7,6 +7,7 @@ import { PhoneClickCounter } from "@/components/site/chrome/phone-click-counter"
 import { SiteFooter } from "@/components/site/chrome/site-footer";
 import { SiteSettingsRoot } from "@/components/site/chrome/site-settings-root";
 import { StickyCallBar } from "@/components/site/chrome/sticky-call-bar";
+import { StayPromoPopup } from "@/components/site/promo/stay-promo-popup";
 import { JsonLd } from "@/components/site/ui/json-ld";
 import { getSiteSettings } from "@/lib/queries/settings";
 import { BASE_OPEN_GRAPH } from "@/lib/site-url";
@@ -58,6 +59,8 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       <SiteFooter />
       <StickyCallBar />
       <ConsentBanner />
+      {/* The pre-Christmas price, once per browser; ends itself on Dec 24 (content/promo.ts). */}
+      <StayPromoPopup />
       {/*
         Public pages only — /admin sits outside this layout, so staff traffic
         is not counted. Cookieless, so it runs without the consent banner.

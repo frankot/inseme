@@ -49,6 +49,8 @@ import type { IntentPageContent } from "./types";
  */
 export const leczenieLekomaniiDefaults: IntentPageContent = {
   path: "/leczenie-lekomanii",
+  // States the 18 000 zł price: shows the pre-Christmas note (content/promo.ts).
+  stayPromo: true,
   metaTitle: "Leczenie lekomanii pod Warszawą — prywatny ośrodek | Insieme",
   metaDescription:
     "Leczenie uzależnienia od leków uspokajających, nasennych i przeciwbólowych: detoks pod opieką lekarza, potem 4 tygodnie terapii pod Warszawą za 18 000 zł.",
