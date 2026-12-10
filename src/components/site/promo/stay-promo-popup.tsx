@@ -17,7 +17,8 @@ import { cn } from "@/lib/utils";
 const SEEN_KEY = "insieme-promo-2026-12";
 /** Viewing time so far, in ms, carried across pages, reloads and visits. */
 const TIME_KEY = "insieme-promo-2026-12-ms";
-const DELAY_MS = 10_000;
+/** 5 s since Dec 10, 2026 (the user's call; it was 10 s). */
+const DELAY_MS = 5_000;
 /**
  * The cookie banner goes first, but not forever: someone who never answers it
  * still sees the price after this much viewing time.
@@ -53,8 +54,8 @@ function busy(elapsed: number): boolean {
 
 /**
  * The pre-Christmas price, once, for a visitor new to it (Dec 10, 2026, the
- * user's request): after 10 seconds of viewing, counted across pages — leave
- * the first page after 6 seconds and it opens 4 seconds into the next one.
+ * user's request): after 5 seconds of viewing, counted across pages — leave
+ * the first page after 3 seconds and it opens 2 seconds into the next one.
  * Only time with the tab in view counts. Never on the offer's own page (it
  * counts as seen there), and it waits for the cookie banner, an open dialog
  * or menu, or a form being filled in.

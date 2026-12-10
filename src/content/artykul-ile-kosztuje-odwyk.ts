@@ -231,11 +231,11 @@ export const kosztOdwykuArticleSeed: ArticleSeed = {
         <p>Jeśli nie znajdziesz odpowiedzi na stronie ośrodka, zapytaj przez telefon. To ważna decyzja i warto podjąć ją bez pośpiechu.</p>
 
         <h2>Ile kosztuje terapia w Insieme</h2>
-        <p><strong>28-dniowy program terapii stacjonarnej w Insieme kosztuje 18 000 zł.</strong> W tej kwocie są:</p>
+        <p><strong><a href="/cennik/program-stacjonarny">28-dniowy program terapii stacjonarnej</a> w Insieme kosztuje 18 000 zł.</strong> W tej kwocie są:</p>
         <ul>
           <li>ok. 156 godzin terapii: grupa, psychoedukacja i warsztaty, od poniedziałku do soboty, a w niedzielę w mniejszym wymiarze;</li>
           <li>terapeuta prowadzący i co najmniej jedna 50-minutowa sesja indywidualna w tygodniu, a poza nimi sesje wprowadzające i, w razie potrzeby, interwencyjne;</li>
-          <li>konsultacja wstępna u lekarza psychiatry, czyli kwalifikacja, i kolejne konsultacje, gdy są potrzebne;</li>
+          <li><a href="/cennik/konsultacja-wstepna">konsultacja wstępna u lekarza psychiatry</a>, czyli kwalifikacja, i kolejne konsultacje, gdy są potrzebne;</li>
           <li>całodobowa opieka zespołu terapeutycznego;</li>
           <li>zakwaterowanie przez 28 dni i pełne wyżywienie;</li>
           <li>konsultacja z terapeutą dla rodziny lub bliskich;</li>
@@ -245,10 +245,10 @@ export const kosztOdwykuArticleSeed: ArticleSeed = {
         <p>Pokoje są najczęściej trzyosobowe i przestronne. To świadomy wybór: wspólne mieszkanie jest częścią terapii, bo uczy współpracy i pokazuje, jak ktoś funkcjonuje z innymi. Daje też uczestnikom wzajemne wsparcie, które jest ważną częścią zdrowienia. Dlatego nie można wykupić całego pokoju za wyższą cenę. Cena wynika z programu, a nie ze standardu pokoju.</p>
         <p>Osobno płatne są:</p>
         <ul>
-          <li>detoks, jeśli jest potrzebny. Pomagamy go zorganizować we współpracującej placówce, która ustala jego zakres i koszt. Zwykle to ok. 4 500 zł za 3 doby;</li>
+          <li><a href="/cennik/detoks">detoks</a>, jeśli jest potrzebny. Pomagamy go zorganizować we współpracującej placówce, która ustala jego zakres i koszt. Zwykle to ok. 4 500 zł za 3 doby;</li>
           <li>leki zalecone przez psychiatrę, które pacjent wykupuje, i świadczenia medyczne spoza programu;</li>
           <li>rozszerzone wsparcie dla rodziny, pakiet Rodzina PLUS: 1 000 zł;</li>
-          <li>program ambulatoryjny po pobycie.</li>
+          <li><a href="/cennik/terapia-ambulatoryjna">program ambulatoryjny po pobycie</a>.</li>
         </ul>
         <p>Termin rezerwuje zadatek w wysokości połowy ceny, czyli 9 000 zł. Pozostałe 9 000 zł rozliczamy zgodnie z ustaleniami przed rozpoczęciem terapii. W ośrodku prywatnym szybki termin przyjęcia jest często najważniejszą różnicą wobec kilkutygodniowego czekania na NFZ, a zadatek zabezpiecza ten termin dla konkretnego pacjenta. Dlatego przy rezerwacji osoba wpłacająca przyjmuje do wiadomości, że zadatek nie podlega zwrotowi, jeśli pacjent zrezygnuje z podjęcia terapii. Gdy terapia się zaczyna, zadatek jest po prostu częścią ceny.</p>
         <p><strong>Gdy pobyt kończy się wcześniej</strong>, rozliczenie zależy od powodu:</p>

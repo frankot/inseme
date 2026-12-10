@@ -114,6 +114,8 @@ export const programPageDefaults: ProgramPageContent = {
       closing: [
         "Celem nie jest dobre funkcjonowanie tylko podczas pobytu w ośrodku. Pobyt ma przygotować Cię do dalszej zmiany, którą będziesz kontynuować już w swoim codziennym życiu.",
       ],
+      // Links to the offer pages (Dec 10, 2026): they help Google find them.
+      link: { label: "Cena i co obejmuje pobyt", href: "/cennik/program-stacjonarny" },
     },
     {
       id: "ambulatoryjny",
@@ -143,6 +145,7 @@ export const programPageDefaults: ProgramPageContent = {
       closing: [
         "To etap, na którym wypracowane podczas pobytu zmiany są sprawdzane, korygowane i utrwalane w realnym życiu — przy stałym wsparciu terapeutycznym.",
       ],
+      link: { label: "Cena terapii ambulatoryjnej", href: "/cennik/terapia-ambulatoryjna" },
     },
     {
       id: "rodzina",
