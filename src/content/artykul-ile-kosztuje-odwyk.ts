@@ -14,6 +14,12 @@
  * does that through what the price pays for, the hourly comparison, NFZ's own
  * spend per patient and the questions to ask.
  *
+ * Dec 18, 2026 (the owner's e-mail): Insieme's own amounts for the stay
+ * (the price, the 9 000 zł deposit, the price per hour) are out of the live
+ * article and of this file: the price is given on the phone. The market
+ * ranges stay; they are what the article answers. The live text is the
+ * owner's edit in the panel, so this file is older than it; never --reset.
+ *
  * Insieme's own facts come from the centre's two client e-mail templates
  * (Nov 6, 2026): 18 000 zł for 28 days, ~156 h of therapy (Mon–Sat, 9–12 and
  * 15–18), a lead therapist and min. one 50-min individual session a week,
@@ -121,7 +127,7 @@ export const kosztOdwykuArticleSeed: ArticleSeed = {
           <li>Na cenę składa się miesiąc pobytu z pełnym wyżywieniem i praca zespołu terapeutycznego. To ta druga część, czyli liczba godzin terapii, terapeuta prowadzący, kwalifikacje terapeutów i superwizja, najbardziej odróżnia od siebie ośrodki.</li>
           <li>Hotelowy standard podnosi cenę, ale nie mówi nic o jakości terapii.</li>
           <li>Detoks, terapia po wyjeździe i dodatkowe wsparcie dla rodziny są zwykle płatne osobno.</li>
-          <li>28 dni w Insieme kosztuje 18 000 zł. Co obejmuje ta kwota, piszemy niżej i w <a href="/cennik">cenniku</a>.</li>
+          <li>Cenę 28 dni w Insieme podajemy w rozmowie telefonicznej. Co obejmuje, piszemy niżej i w <a href="/cennik">cenniku</a>.</li>
         </ul>
         <p>Stan na 6 listopada 2026 r.</p>
 
@@ -187,7 +193,7 @@ export const kosztOdwykuArticleSeed: ArticleSeed = {
       html: `
         <h2>Miesiąc w ośrodku a miesiąc terapii w gabinecie</h2>
         <p>Pomaga proste porównanie. W prywatnym gabinecie jedna sesja z psychoterapeutą uzależnień kosztuje zwykle 250–300 zł. Przy jednym spotkaniu w tygodniu to ok. 1–1,2 tys. zł miesięcznie za 4 godziny terapii.</p>
-        <p>W Insieme w tym samym miesiącu pacjent ma ok. 156 godzin zajęć, a zespół terapeutyczny jest dostępny przez całą dobę. Przy cenie 18 000 zł godzina zajęć kosztuje ok. 115 zł, razem z noclegiem, wyżywieniem, pracą terapeuty prowadzącego między sesjami i konsultacjami lekarza, gdy są potrzebne.</p>
+        <p>W Insieme w tym samym miesiącu pacjent ma ok. 156 godzin zajęć, a zespół terapeutyczny jest dostępny przez całą dobę. W cenie są też nocleg, wyżywienie, praca terapeuty prowadzącego między sesjami i konsultacje lekarza, gdy są potrzebne.</p>
         <p>To nie znaczy, że terapia w gabinecie jest gorsza. To inna intensywność, dobrana do innej sytuacji, a po pobycie w ośrodku zwykle następny krok.</p>
 
         <h2>Ile kosztuje leczenie na NFZ</h2>
@@ -231,7 +237,7 @@ export const kosztOdwykuArticleSeed: ArticleSeed = {
         <p>Jeśli nie znajdziesz odpowiedzi na stronie ośrodka, zapytaj przez telefon. To ważna decyzja i warto podjąć ją bez pośpiechu.</p>
 
         <h2>Ile kosztuje terapia w Insieme</h2>
-        <p><strong><a href="/cennik/program-stacjonarny">28-dniowy program terapii stacjonarnej</a> w Insieme kosztuje 18 000 zł.</strong> W tej kwocie są:</p>
+        <p><strong>Cenę <a href="/cennik/program-stacjonarny">28-dniowego programu terapii stacjonarnej</a> w Insieme podajemy w rozmowie telefonicznej</strong>, razem z najbliższym wolnym terminem przyjęcia. W cenie są:</p>
         <ul>
           <li>ok. 156 godzin terapii: grupa, psychoedukacja i warsztaty, od poniedziałku do soboty, a w niedzielę w mniejszym wymiarze;</li>
           <li>terapeuta prowadzący i co najmniej jedna 50-minutowa sesja indywidualna w tygodniu, a poza nimi sesje wprowadzające i, w razie potrzeby, interwencyjne;</li>
@@ -250,7 +256,7 @@ export const kosztOdwykuArticleSeed: ArticleSeed = {
           <li>rozszerzone wsparcie dla rodziny, pakiet Rodzina PLUS: 1 000 zł;</li>
           <li><a href="/cennik/terapia-ambulatoryjna">program ambulatoryjny po pobycie</a>.</li>
         </ul>
-        <p>Termin rezerwuje zadatek w wysokości połowy ceny, czyli 9 000 zł. Pozostałe 9 000 zł rozliczamy zgodnie z ustaleniami przed rozpoczęciem terapii. W ośrodku prywatnym szybki termin przyjęcia jest często najważniejszą różnicą wobec kilkutygodniowego czekania na NFZ, a zadatek zabezpiecza ten termin dla konkretnego pacjenta. Dlatego przy rezerwacji osoba wpłacająca przyjmuje do wiadomości, że zadatek nie podlega zwrotowi, jeśli pacjent zrezygnuje z podjęcia terapii. Gdy terapia się zaczyna, zadatek jest po prostu częścią ceny.</p>
+        <p>Termin rezerwuje zadatek w wysokości połowy ceny. Pozostałą kwotę rozliczamy zgodnie z ustaleniami przed rozpoczęciem terapii. W ośrodku prywatnym szybki termin przyjęcia jest często najważniejszą różnicą wobec kilkutygodniowego czekania na NFZ, a zadatek zabezpiecza ten termin dla konkretnego pacjenta. Dlatego przy rezerwacji osoba wpłacająca przyjmuje do wiadomości, że zadatek nie podlega zwrotowi, jeśli pacjent zrezygnuje z podjęcia terapii. Gdy terapia się zaczyna, zadatek jest po prostu częścią ceny.</p>
         <p><strong>Gdy pobyt kończy się wcześniej</strong>, rozliczenie zależy od powodu:</p>
         <ul>
           <li>jeśli pacjent sam decyduje się wyjechać, choć nic nie stoi na przeszkodzie, żeby kontynuował terapię, a zespół zaleca dalszy pobyt, opłata nie jest zwracana;</li>
@@ -311,7 +317,7 @@ export const kosztOdwykuArticleSeed: ArticleSeed = {
         <h3>Ile kosztuje jedna sesja terapii uzależnień prywatnie?</h3>
         <p>W prywatnych gabinetach zwykle 250–300 zł, czasem więcej. Terapia indywidualna to najczęściej jedno spotkanie w tygodniu.</p>
         <h3>Jak wygląda płatność za odwyk?</h3>
-        <p>Zasady są różne, często termin rezerwuje zaliczka albo zadatek. W Insieme jest to zadatek w wysokości połowy ceny, czyli 9 000 zł, a pozostałą kwotę rozliczamy zgodnie z ustaleniami przed rozpoczęciem terapii.</p>
+        <p>Zasady są różne, często termin rezerwuje zaliczka albo zadatek. W Insieme jest to zadatek w wysokości połowy ceny, a pozostałą kwotę rozliczamy zgodnie z ustaleniami przed rozpoczęciem terapii.</p>
         <h3>Co z pieniędzmi, jeśli zrezygnuję albo pobyt skończy się wcześniej?</h3>
         <p>To zależy od umowy i regulaminu ośrodka, dlatego przeczytaj je przed wpłatą. Sprawdź przede wszystkim, czy wpłata rezerwacyjna podlega zwrotowi, jeśli zrezygnujesz. Może być nazwana zaliczką albo zadatkiem, a zasady zwrotu są wtedy różne. Zapytaj też, co się dzieje, gdy pacjent wyjedzie przed czasem na własne życzenie, gdy terapię przerwie coś od niego niezależnego i gdy zostanie wypisany za złamanie regulaminu. Zasady obowiązujące w Insieme opisujemy wyżej, w części o cenie terapii w Insieme.</p>
       `,

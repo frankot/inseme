@@ -1,37 +1,21 @@
-import { PromoAmount, PromoNotice, PromoTerms, StayPromo } from "@/components/site/promo/promo";
+import { PromoNotice } from "@/components/site/promo/promo";
 import { Cta } from "@/components/site/ui/cta";
 import { Reveal } from "@/components/site/ui/reveal";
 import { Section, type SectionTone } from "@/components/site/ui/section";
 import type { KosztContent } from "@/content/home";
-import { stayPromo } from "@/content/promo";
+import { cn } from "@/lib/utils";
 
-/** Keeps "18 000 zł" and "2027 r." on one line: no break inside an amount or before "zł" or "r.". */
+/** Keeps "4 500 zł" and "2027 r." on one line: no break inside an amount or before "zł" or "r.". */
 const amounts = (text: string) => text.replace(/(\d) (?=\d{3}\b|zł|r\.)/g, "$1 ");
-
-/**
- * The comparison's Insieme cost cell, with the pre-Christmas price when the
- * cell states the regular one („18 000 zł”, „18 000 zł za 4 tygodnie w
- * ośrodku”): the CMS text stays as it is and is right again after Christmas.
- */
-function CostCell({ label, text }: { label: string; text: string }) {
-  const regular = amounts(text);
-  if (label !== "Koszt" || !text.startsWith(stayPromo.regularPrice)) return regular;
-  const rest = text.slice(stayPromo.regularPrice.length);
-  return (
-    <StayPromo fallback={regular}>
-      <PromoAmount regularClassName="text-meta" />
-      {rest && amounts(rest)}
-      <PromoTerms className="mt-1" />
-    </StayPromo>
-  );
-}
 
 /**
  * „Koszt i terminy” (Dec 8, 2026): what it costs, in the order a caller meets
  * it — a free call, a consultation, the stay — and how the private path
  * differs from NFZ, in four factual rows (art. 14: facts, no „lepiej”).
- * Straight after „W czym pomagamy”, in the slot the NFZ article used to hold:
- * the price was the first question on the phone and nowhere on the homepage.
+ * Straight after „W czym pomagamy”, in the slot the NFZ article used to hold.
+ * Since Dec 18, 2026 the treatment step has no amount: the owner prices the
+ * stay and the weekend therapy on the phone („Zapytaj o cenę”), so a step's
+ * price may be words, and words may wrap.
  */
 export function Koszt({
   content,
@@ -69,7 +53,12 @@ export function Koszt({
             {/* Two lines reserved from a tablet up, so the three prices line up. */}
             <h3 className="mt-3 font-heading text-heading text-ink-900 tab:min-h-[2.4em]">{step.title}</h3>
             <div className="mt-4 border-t border-line pt-4">
-              <p className="whitespace-nowrap font-heading text-[clamp(28px,2.6vw,38px)] leading-none tracking-[-0.035em] tabular-nums text-ink-900">
+              <p
+                className={cn(
+                  "font-heading text-[clamp(28px,2.6vw,38px)] leading-none tracking-[-0.035em] tabular-nums text-ink-900",
+                  /\d/.test(step.price) && "whitespace-nowrap",
+                )}
+              >
                 {amounts(step.price)}
               </p>
               {step.priceNote && <p className="mt-2 text-meta text-ink-400">{step.priceNote}</p>}
@@ -127,7 +116,7 @@ export function Koszt({
                     {amounts(row.nfz)}
                   </td>
                   <td className="bg-bone px-[clamp(10px,1.4vw,20px)] py-3 align-top text-meta text-ink-900 tab:text-body">
-                    <CostCell label={row.label} text={row.insieme} />
+                    {amounts(row.insieme)}
                   </td>
                 </tr>
               ))}

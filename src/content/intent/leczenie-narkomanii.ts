@@ -38,11 +38,11 @@ import type { IntentPageContent } from "./types";
  */
 export const leczenieNarkomaniiDefaults: IntentPageContent = {
   path: "/leczenie-narkomanii",
-  // States the 18 000 zł price: shows the pre-Christmas note (content/promo.ts).
+  // Talks about the stay: shows the pre-Christmas note (content/promo.ts).
   stayPromo: true,
   metaTitle: "Odwyk narkotykowy pod Warszawą — prywatny ośrodek | Insieme",
   metaDescription:
-    "Odwyk narkotykowy pod Warszawą: minimum 4 tygodnie terapii stacjonarnej za 18 000 zł, bez skierowania, przyjęcie zwykle w tym samym albo kolejnym tygodniu. Konsultacja od 250 zł.",
+    "Odwyk narkotykowy pod Warszawą: minimum 4 tygodnie terapii stacjonarnej, bez skierowania, przyjęcie zwykle w tym samym albo kolejnym tygodniu. Konsultacja od 250 zł.",
   breadcrumbHome: "Strona główna",
   breadcrumbLabel: "Leczenie narkomanii",
 
@@ -267,10 +267,10 @@ export const leczenieNarkomaniiDefaults: IntentPageContent = {
       },
       {
         title: "Leczenie",
-        price: "10–18 tys. zł",
-        priceNote: "zależnie od formy leczenia",
-        body: "Pobyt w ośrodku trwa minimum 4 tygodnie, a 4 tygodnie kosztują 18 000 zł z noclegiem, wyżywieniem i całodobową opieką. Terapia weekendowa w centrum Warszawy to 10 000 zł miesięcznie (start w lutym 2027 r.). Detoks, jeśli jest potrzebny, jest płatny osobno.",
-        link: { label: "Formy leczenia i ceny", href: "/cennik#leczenie" },
+        price: "od 10 tys. zł",
+        priceNote: "dokładną cenę podamy w rozmowie",
+        body: "Pobyt w ośrodku trwa minimum 4 tygodnie, z noclegiem, wyżywieniem i całodobową opieką. Terapia weekendowa w centrum Warszawy rusza w lutym 2027 r. Cenę obu form podamy w rozmowie, razem z najbliższym terminem. Detoks, jeśli jest potrzebny, jest płatny osobno.",
+        link: { label: "Formy leczenia", href: "/cennik#leczenie" },
       },
     ],
     compareTitle: "Odwyk narkotykowy na NFZ i w Insieme",
@@ -291,7 +291,7 @@ export const leczenieNarkomaniiDefaults: IntentPageContent = {
         nfz: "zależnie od oddziału; ośrodki rehabilitacyjne często wiele miesięcy",
         insieme: "minimum 4 tygodnie w ośrodku, potem terapia ambulatoryjna",
       },
-      { label: "Koszt", nfz: "bezpłatnie", insieme: "18 000 zł za 4 tygodnie w ośrodku" },
+      { label: "Koszt", nfz: "bezpłatnie", insieme: "cenę pobytu podamy w rozmowie telefonicznej" },
     ],
     compareNote:
       "Kolejki według danych NFZ dla województwa mazowieckiego za październik 2026 r.; ośrodki rehabilitacyjne w większości przyjmują bez kolejki. Obie ścieżki opierają się na psychoterapii uzależnień.",

@@ -9,8 +9,11 @@
  *    came from. The centre's published price was taken from the live
  *    article „Ile kosztuje odwyk prywatnie”
  *    (/porady/ile-kosztuje-odwyk, as edited in the panel on Nov 11, 2026):
- *    18 000 zł for 4 weeks, ~160 h of therapy (≈112 zł/h), 9 000 zł zadatek,
- *    detox at a partner unit ~4 500 zł / 3 doby, Rodzina PLUS 1 000 zł. How
+ *    ~160 h of therapy for 4 weeks, a zadatek of half the price, detox at a
+ *    partner unit ~4 500 zł / 3 doby, Rodzina PLUS 1 000 zł. Since Dec 18,
+ *    2026 the stay's and the weekend therapy's prices are given only on the
+ *    phone (the owner's e-mail; see `OfferPrice` in oferty.ts): no amount,
+ *    deposit in złoty or price per hour of either on the site. How
  *    the consultations split against the zadatek is not known, so the page
  *    never states the remainder as an amount. The ambulatory programme
  *    („terapia ambulatoryjna”, Insieme's name for terapia podstawowa) costs
@@ -164,15 +167,15 @@ export const KOSZT_ARTICLE_HREF = `/porady/${KOSZT_ARTICLE_SLUG}`;
 export const cennikPageDefaults = {
   metaTitle: "Prywatny ośrodek leczenia uzależnień — cennik | Insieme",
   metaDescription:
-    "Cennik Insieme: konsultacja od 250 zł, minimum 4 tygodnie w ośrodku za 18 000 zł, terapia weekendowa w centrum Warszawy 10 000 zł miesięcznie, terapia ambulatoryjna po pobycie.",
+    "Cennik Insieme: konsultacja od 250 zł, terapia ambulatoryjna od 1 700 zł miesięcznie. Cenę pobytu w ośrodku i terapii weekendowej podamy przez telefon.",
   eyebrow: "Cennik",
   breadcrumbHome: "Strona główna",
   breadcrumbLabel: "Cennik",
   title: "Ile kosztuje prywatny ośrodek leczenia uzależnień.",
-  lead: "Pobyt w ośrodku kosztuje 18 000 zł za 4 tygodnie. Jeśli nie wiesz jeszcze, czy jest potrzebny, zacznij od konsultacji z psychoterapeutą za 250 zł. Od lutego 2027 r. ruszamy też z terapią weekendową w centrum Warszawy.",
+  lead: "Cenę pobytu w ośrodku i terapii weekendowej, która rusza w lutym 2027 r. w centrum Warszawy, podamy w rozmowie telefonicznej, razem z najbliższym wolnym terminem. Jeśli nie wiesz jeszcze, czy pobyt jest potrzebny, zacznij od konsultacji z psychoterapeutą za 250 zł.",
   /** The lead while the pre-Christmas price runs (`content/promo.ts`); `lead` again after it. */
   leadPromo:
-    "Pobyt w ośrodku kosztuje 18 000 zł za 4 tygodnie, a przy przyjęciu do 24 grudnia 2026 r. 14 000 zł. Jeśli nie wiesz jeszcze, czy jest potrzebny, zacznij od konsultacji z psychoterapeutą za 250 zł. Od lutego 2027 r. ruszamy też z terapią weekendową w centrum Warszawy.",
+    "Cenę pobytu w ośrodku i terapii weekendowej, która rusza w lutym 2027 r. w centrum Warszawy, podamy w rozmowie telefonicznej, razem z najbliższym wolnym terminem. Przy przyjęciu do 24 grudnia 2026 r. cena pobytu jest niższa o ponad 20%. Jeśli nie wiesz jeszcze, czy pobyt jest potrzebny, zacznij od konsultacji z psychoterapeutą za 250 zł.",
   freeCall:
     "Pierwsza rozmowa telefoniczna jest bezpłatna i nie zobowiązuje do rozpoczęcia terapii.",
   extrasTitle: "Dodatkowo płatne",
@@ -196,7 +199,7 @@ export const cennikPageDefaults = {
   ],
   paymentTitle: "Płatność",
   paymentBody:
-    "Konsultacje opłacasz przelewem albo na miejscu. Przy programie stacjonarnym termin przyjęcia rezerwuje zadatek 9 000 zł, czyli połowa ceny.",
+    "Konsultacje opłacasz przelewem albo na miejscu. Przy programie stacjonarnym termin przyjęcia rezerwuje zadatek w wysokości połowy ceny.",
   paymentLink: { label: "Zadatek i kroki przed przyjęciem", href: "/cennik/program-stacjonarny#przed-przyjeciem" },
   closingTitle: "Nie wiesz, od czego zacząć?",
   closingBody:

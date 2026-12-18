@@ -6,7 +6,6 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { useSiteContact } from "@/components/site/chrome/site-settings";
-import { PromoAmount, PromoTerms } from "@/components/site/promo/promo";
 import { Cta } from "@/components/site/ui/cta";
 import { WhatsAppIcon } from "@/components/site/ui/whatsapp-icon";
 import { isStayPromoActive, stayPromo } from "@/content/promo";
@@ -65,8 +64,9 @@ function busy(elapsed: number): boolean {
  * readable and scrollable around it: Google demotes mobile pages whose
  * pop-ups cover the content. Closes on ×, Escape or (desktop) the backdrop.
  *
- * Wording and look follow `content/promo.ts`: facts and both prices, no
- * urgency. Calls from it count under the placement „promo-popup”.
+ * Wording and look follow `content/promo.ts`: the reduction as „ponad 20%”,
+ * no amounts (Dec 18, 2026: the price is on the phone), no urgency. Calls
+ * from it count under the placement „promo-popup”.
  */
 export function StayPromoPopup() {
   const pathname = usePathname();
@@ -191,13 +191,16 @@ export function StayPromoPopup() {
         <h2 id={titleId} className="mt-2 pr-8 font-heading text-heading text-ink-900">
           Program stacjonarny: 4 tygodnie w ośrodku
         </h2>
-        <p className="mt-3 font-heading text-[clamp(34px,4vw,46px)] leading-none tracking-[-0.035em] text-ink-900">
-          <PromoAmount regularClassName="text-[0.45em] tracking-[-0.01em]" />
+        <p className="mt-3 font-heading text-[clamp(30px,3.4vw,40px)] leading-[1.05] tracking-[-0.03em] text-ink-900">
+          {stayPromo.headline}
         </p>
-        <PromoTerms className="mt-2" />
-        <p className="mt-3 hidden text-pretty text-meta text-ink-500 tab:block">
-          Cena obejmuje ok. 160 godzin terapii, nocleg, wyżywienie i całodobową opiekę. Przedłużenie pobytu i
-          detoks według zwykłego cennika.
+        <p className="mt-2 text-pretty text-meta text-sage-700">{stayPromo.condition}</p>
+        <p className="mt-3 text-pretty text-meta text-ink-500">
+          {stayPromo.details}
+          <span className="hidden tab:inline">
+            {" "}
+            Program obejmuje ok. 160 godzin terapii, nocleg, wyżywienie i całodobową opiekę.
+          </span>
         </p>
 
         <div className="mt-5 flex items-stretch gap-2.5">
@@ -225,7 +228,7 @@ export function StayPromoPopup() {
           onClick={close}
           className="link-arrow mt-4 text-meta text-sage-600 transition-colors hover:text-sage-700"
         >
-          <span>Szczegóły i warunki</span>
+          <span>Szczegóły programu</span>
           <span aria-hidden>→</span>
         </Link>
       </div>

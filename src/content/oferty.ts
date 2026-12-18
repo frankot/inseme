@@ -18,9 +18,8 @@
  *    psychotherapist of one's own, who it is for, the team. Kept from the
  *    client's earlier text (Dec 8) and the user's answers: the start „w lutym
  *    2027” with the date depending on sign-ups, first come first served, a
- *    free qualifying conversation, 10 000 zł. The price is per month (Dec 9,
- *    the user's correction); the total for the three months is never shown,
- *    nor a price per hour that would give it away. Left out: the programme's
+ *    free qualifying conversation. Its price is given on the phone (Dec 18,
+ *    see `OfferPrice`). Left out: the programme's
  *    own name from that text, its closing slogans and its list of advantages
  *    (art. 14: informing, not advertising). The owner's comments (Dec 9,
  *    2026): it is „Terapia weekendowa”, not „oddział dzienny” (the address
@@ -73,6 +72,20 @@ export type OfferSection =
 
 export type OfferGroup = "leczenie" | "konsultacje" | "inne";
 
+/**
+ * An offer's price: an amount, or „Zapytaj o cenę” and the phone number.
+ * The stationary programme and the weekend therapy are priced on the phone
+ * since Dec 18, 2026 (the owner's e-mail: callers who already know the
+ * price do not call, and the call is where Insieme is strongest). No amount
+ * of either, nor anything that gives one away (a deposit in złoty, a price
+ * per hour, a range ending at it), goes on the site, in the page data or in
+ * a meta description. The consultations, outpatient therapy, detox and
+ * Rodzina PLUS keep their amounts. `note` says where the price is given.
+ */
+export type OfferPrice =
+  | { amount: string; unit?: string; note?: string }
+  | { onCall: true; note: string };
+
 export type Offer = {
   slug: string;
   group: OfferGroup;
@@ -82,7 +95,7 @@ export type Offer = {
   name: string;
   /** A short note over the card, e.g. the start date of a new programme. */
   badge?: string;
-  price: { amount: string; unit?: string; note?: string };
+  price: OfferPrice;
   /** One line on the /cennik card. */
   short: string;
   metaTitle: string;
@@ -117,14 +130,13 @@ export const OFFERS: readonly Offer[] = [
     anchor: "terapia",
     name: "Program stacjonarny",
     price: {
-      amount: "18 000 zł",
-      unit: "za 4 tygodnie (28 dni)",
-      note: "Około 112 zł za godzinę terapii, razem z noclegiem, wyżywieniem i opieką zespołu przez całą dobę.",
+      onCall: true,
+      note: "Podamy ją w rozmowie, razem z najbliższym wolnym terminem przyjęcia.",
     },
     short: "Ok. 160 godzin terapii, nocleg, wyżywienie i opieka zespołu przez całą dobę.",
-    metaTitle: "Program stacjonarny: minimum 4 tygodnie, 18 000 zł | Insieme",
+    metaTitle: "Program stacjonarny: minimum 4 tygodnie w ośrodku | Insieme",
     metaDescription:
-      "Minimum 4 tygodnie terapii uzależnień w ośrodku pod Warszawą, 18 000 zł za 4 tygodnie: ok. 160 godzin terapii, nocleg, wyżywienie i opieka zespołu przez całą dobę.",
+      "Minimum 4 tygodnie terapii uzależnień w ośrodku pod Warszawą: ok. 160 godzin terapii, nocleg, wyżywienie i całodobowa opieka. Cenę podamy przez telefon.",
     title: "Program stacjonarny: minimum 4 tygodnie terapii w ośrodku pod Warszawą",
     lead: "Cztery tygodnie intensywnej terapii uzależnienia w Magdalence pod Warszawą, z noclegiem, wyżywieniem i opieką zespołu przez całą dobę. Po pobycie leczenie można kontynuować w terapii ambulatoryjnej.",
     facts: [
@@ -173,8 +185,7 @@ export const OFFERS: readonly Offer[] = [
           },
           {
             title: "Zadatek",
-            amount: "9 000 zł",
-            amountUnit: "połowa ceny",
+            noAmount: "połowa ceny",
             body: "Rezerwuje termin przyjęcia. Pozostałą kwotę rozliczamy zgodnie z ustaleniami przed rozpoczęciem terapii.",
           },
         ],
@@ -187,8 +198,6 @@ export const OFFERS: readonly Offer[] = [
         columns: ["Gabinet, raz w tygodniu", "Insieme, 4 tygodnie"],
         rows: [
           { label: "Godziny terapii", values: ["ok. 4", "ok. 160"] },
-          { label: "Koszt miesiąca", values: ["ok. 1–1,2 tys. zł", "18 000 zł"] },
-          { label: "Godzina terapii", values: ["250–300 zł", "ok. 112 zł"] },
           { label: "Nocleg i wyżywienie", values: ["—", "w cenie"] },
           { label: "Terapeuci poza sesjami", values: ["—", "przez całą dobę"] },
         ],
@@ -260,7 +269,7 @@ export const OFFERS: readonly Offer[] = [
     ],
     booking: {
       title: "Zanim podejmiesz decyzję, poznasz wszystkie koszty.",
-      body: "W pierwszej rozmowie opowiemy, jak przebiega program, podamy najbliższy wolny termin przyjęcia albo konsultacji i powiemy, czy przed przyjęciem potrzebne są dodatkowe kroki, na przykład detoks. Nie potrzebujesz skierowania, a gdy jest wolne miejsce, przyjęcie bywa możliwe nawet następnego dnia.",
+      body: "W pierwszej rozmowie podamy cenę i najbliższy wolny termin przyjęcia albo konsultacji, opowiemy, jak przebiega program, i powiemy, czy przed przyjęciem potrzebne są dodatkowe kroki, na przykład detoks. Nie potrzebujesz skierowania, a gdy jest wolne miejsce, przyjęcie bywa możliwe nawet następnego dnia.",
       placement: "cennik-program-stacjonarny",
     },
     related: ["terapia-ambulatoryjna", "terapia-weekendowa", "konsultacja-u-psychoterapeuty"],
@@ -271,11 +280,11 @@ export const OFFERS: readonly Offer[] = [
     anchor: "terapia-weekendowa",
     name: "Terapia weekendowa",
     badge: "Start: luty 2027",
-    price: { amount: "10 000 zł", unit: "miesięcznie" },
+    price: { onCall: true, note: "Podamy ją w bezpłatnej rozmowie kwalifikacyjnej." },
     short: "12 weekendów, 192 godziny terapii w centrum Warszawy: zajęcia w soboty i niedziele przez około 3 miesiące. Rusza w lutym 2027 r.",
     metaTitle: "Terapia weekendowa uzależnień w centrum Warszawy | Insieme",
     metaDescription:
-      "Weekendowa terapia uzależnień w centrum Warszawy: 12 weekendów, 192 godziny terapii bez przerywania pracy. 10 000 zł miesięcznie. Start w lutym 2027 r.",
+      "Weekendowa terapia uzależnień w centrum Warszawy: 12 weekendów, 192 godziny terapii bez przerywania pracy. Start w lutym 2027 r. Cenę podamy przez telefon.",
     title: "Weekendowa terapia uzależnień w centrum Warszawy",
     lead: "Intensywne leczenie uzależnień w 12 weekendowych zjazdach: 8 godzin zajęć w sobotę i 8 w niedzielę. To alternatywa dla oddziału dziennego od poniedziałku do piątku: w tygodniu dalej pracujesz, uczysz się i zajmujesz bliskimi.",
     facts: [
@@ -329,7 +338,7 @@ export const OFFERS: readonly Offer[] = [
     ],
     booking: {
       title: "Zapisz się na listę",
-      body: "Osoby zainteresowane programem zapraszamy do kontaktu w celu uzyskania informacji o terminach, zasadach kwalifikacji i warunkach uczestnictwa. Zostaw numer telefonu: oddzwonimy i umówimy bezpłatną rozmowę kwalifikacyjną. O miejscu na liście decyduje kolejność zgłoszeń.",
+      body: "Osoby zainteresowane programem zapraszamy do kontaktu w celu uzyskania informacji o cenie, terminach, zasadach kwalifikacji i warunkach uczestnictwa. Zostaw numer telefonu: oddzwonimy i umówimy bezpłatną rozmowę kwalifikacyjną. O miejscu na liście decyduje kolejność zgłoszeń.",
       // The placement keeps its old key: the inbox and analytics group by it.
       placement: "oddzial-dzienny",
       formHeading: "Zapis na terapię weekendową",

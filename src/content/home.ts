@@ -466,14 +466,14 @@ export const kosztDefaults: Omit<KosztContent, "index"> = {
       link: { label: "Konsultacja wstępna u psychiatry", href: "/cennik/konsultacja-wstepna" },
     },
     {
-      // A range, not one stay's price (the user's call, Dec 8, 2026): from
-      // the weekend therapy (10 000 zł a month) to 28 days in the centre
-      // (18 000 zł).
+      // Since Dec 18, 2026 the stay and the weekend therapy are priced on
+      // the phone (the owner's e-mail). The range „10–18 tys. zł” (Dec 8)
+      // went; only its lower end stays, the user's call the same day.
       title: "Leczenie",
-      price: "10–18 tys. zł",
-      priceNote: "zależnie od formy leczenia",
-      body: "Cena zależy od tego, czego potrzebujesz: od terapii weekendowej po pobyt w ośrodku (minimum 4 tygodnie). Formę leczenia dobieramy wspólnie po rozmowie, a przyjęcie do ośrodka jest zwykle możliwe w tym samym albo w kolejnym tygodniu. Detoks, jeśli jest potrzebny, organizujemy u partnera i jest płatny osobno.",
-      link: { label: "Formy leczenia i ceny", href: "/cennik#leczenie" },
+      price: "od 10 tys. zł",
+      priceNote: "dokładną cenę podamy w rozmowie",
+      body: "Cena zależy od formy leczenia: od terapii weekendowej po pobyt w ośrodku (minimum 4 tygodnie). Formę dobieramy wspólnie po rozmowie, w której podamy też cenę i najbliższy termin. Przyjęcie do ośrodka jest zwykle możliwe w tym samym albo w kolejnym tygodniu. Detoks, jeśli jest potrzebny, organizujemy u partnera i jest płatny osobno.",
+      link: { label: "Formy leczenia", href: "/cennik#leczenie" },
     },
   ],
   compareTitle: "NFZ i Insieme w skrócie",
@@ -485,7 +485,7 @@ export const kosztDefaults: Omit<KosztContent, "index"> = {
       insieme: "przyjęcie zwykle w tym samym albo w kolejnym tygodniu",
     },
     { label: "Długość pobytu", nfz: "zwykle 6–8 tygodni", insieme: "minimum 4 tygodnie, potem terapia ambulatoryjna" },
-    { label: "Koszt", nfz: "bezpłatnie", insieme: "18 000 zł" },
+    { label: "Koszt", nfz: "bezpłatnie", insieme: "cenę podamy w rozmowie telefonicznej" },
   ],
   compareNote:
     "Kolejki NFZ w województwie mazowieckim, stan na koniec października 2026 r. Obie ścieżki opierają się na psychoterapii uzależnień.",

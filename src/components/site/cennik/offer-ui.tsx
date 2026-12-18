@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import { PromoAmount, PromoTerms, StayPromo } from "@/components/site/promo/promo";
+import { PromoTerms, StayPromo } from "@/components/site/promo/promo";
+import { CallCta, PhoneNumber } from "@/components/site/ui/call-link";
 import { Reveal } from "@/components/site/ui/reveal";
 import { offerHref, type Offer, type OfferSection, type PriceItem } from "@/content/oferty";
 import { stayPromo } from "@/content/promo";
@@ -23,6 +24,12 @@ export const amounts = (text: string) => text.replace(/(\d) (?=\d{3}\b|zł|r\.)/
 
 /** Whether the pre-Christmas price applies to this offer (`content/promo.ts`). */
 const hasPromo = (offer: Offer) => offer.slug === stayPromo.offerSlug;
+
+/** Priced on the phone, not on the page (`OfferPrice`, Dec 18, 2026). */
+const onCall = (offer: Offer) => "onCall" in offer.price;
+
+/** What stands where the amount would. */
+const ASK_PRICE = "Zapytaj o cenę";
 
 /**
  * The note over an offer: its own badge, or „Cena do 24 grudnia” on the
@@ -66,9 +73,11 @@ export function PriceRow({ item }: { item: PriceItem }) {
 
 /**
  * Offer cards: name, price and one line, the whole card a link to the
- * offer's page. On /cennik (`anchors`) each card keeps the old one-page
- * anchor as its id, so /cennik#konsultacja-dla-bliskich still lands on it;
- * elsewhere the ids would clash with the page's own sections.
+ * offer's page. The link is the name's, stretched over the card, so a card
+ * priced on the phone can carry its own „Zadzwoń” link beside it (a link
+ * inside a link is not allowed). On /cennik (`anchors`) each card keeps the
+ * old one-page anchor as its id, so /cennik#konsultacja-dla-bliskich still
+ * lands on it; elsewhere the ids would clash with the page's own sections.
  */
 export function OfferCards({
   offers,
@@ -88,10 +97,7 @@ export function OfferCards({
           id={anchors ? offer.anchor : undefined}
           className="scroll-mt-[calc(var(--nav-h-sticky)+12px)]"
         >
-          <Link
-            href={offerHref(offer.slug)}
-            className="card-surface group flex h-full flex-col p-card transition-colors hover:bg-bone"
-          >
+          <div className="card-surface group relative flex h-full flex-col p-card transition-colors hover:bg-bone">
             <OfferBadge
               offer={offer}
               render={(text) => (
@@ -101,50 +107,80 @@ export function OfferCards({
               )}
             />
             <Heading className="font-heading text-heading text-ink-900 transition-colors group-hover:text-sage-700">
-              {offer.name}
+              <Link href={offerHref(offer.slug)} className="after:absolute after:inset-0">
+                {offer.name}
+              </Link>
             </Heading>
             <CardPrice offer={offer} />
             <p className="mt-4 max-w-[34em] text-pretty text-meta text-ink-400">{offer.short}</p>
-            <span className="mt-auto pt-5">
-              <span className="link-arrow text-meta text-sage-600 group-hover:text-sage-700">
-                <span>Szczegóły i cena</span>
-                <span aria-hidden>→</span>
+            <span className="mt-auto flex flex-wrap items-baseline gap-x-6 gap-y-2 pt-5">
+              {onCall(offer) && (
+                // Above the stretched link, so the tap calls instead of opening the page.
+                <span data-track="cennik-karta" className="relative z-10">
+                  <CallCta variant="quiet" withNumber={false} className="text-meta" />
+                </span>
+              )}
+              <span aria-hidden className="link-arrow text-meta text-sage-600 group-hover:text-sage-700">
+                <span>{onCall(offer) ? "Szczegóły" : "Szczegóły i cena"}</span>
+                <span>→</span>
               </span>
             </span>
-          </Link>
+          </div>
         </li>
       ))}
     </ul>
   );
 }
 
-/** The card's price: the amount, its unit and, on the stationary programme, the reduced price. */
+/**
+ * The card's price: the amount and its unit, or „Zapytaj o cenę” with the
+ * number under it; on the stationary programme, while it runs, the
+ * pre-Christmas terms too.
+ */
 function CardPrice({ offer }: { offer: Offer }) {
-  const unit = offer.price.unit && <p className="mt-2 text-meta text-ink-400">{amounts(offer.price.unit)}</p>;
-  const regular = (
-    <div className="mt-4 border-t border-line pt-4">
-      <p className="whitespace-nowrap font-heading text-[clamp(30px,2.8vw,40px)] leading-none tracking-[-0.035em] tabular-nums text-ink-900">
-        {amounts(offer.price.amount)}
-      </p>
-      {unit}
-    </div>
-  );
-  if (!hasPromo(offer)) return regular;
-  return (
-    <StayPromo fallback={regular}>
+  const price = offer.price;
+  if ("onCall" in price) {
+    const ask = (promo: boolean) => (
       <div className="mt-4 border-t border-line pt-4">
         <p className="font-heading text-[clamp(30px,2.8vw,40px)] leading-none tracking-[-0.035em] text-ink-900">
-          <PromoAmount regularClassName="text-[0.5em] tracking-[-0.01em]" />
+          {ASK_PRICE}
         </p>
-        {unit}
-        <PromoTerms className="mt-2" />
+        {promo && <PromoTerms className="mt-2" />}
+        <p className="mt-2 text-meta tabular-nums text-ink-400">
+          <PhoneNumber /> · rozmowa nie zobowiązuje
+        </p>
       </div>
-    </StayPromo>
+    );
+    return hasPromo(offer) ? <StayPromo fallback={ask(false)}>{ask(true)}</StayPromo> : ask(false);
+  }
+  return (
+    <div className="mt-4 border-t border-line pt-4">
+      <p className="whitespace-nowrap font-heading text-[clamp(30px,2.8vw,40px)] leading-none tracking-[-0.035em] tabular-nums text-ink-900">
+        {amounts(price.amount)}
+      </p>
+      {price.unit && <p className="mt-2 text-meta text-ink-400">{amounts(price.unit)}</p>}
+    </div>
   );
 }
 
-/** The price card's amount, unit and note at the offer's own price. */
-function PriceCardAmount({ offer }: { offer: Offer }) {
+/** The price card's amount, unit and note, or „Zapytaj o cenę”, where to ask and a call button. */
+function PriceCardAmount({ offer, promo = false }: { offer: Offer; promo?: boolean }) {
+  const price = offer.price;
+  if ("onCall" in price) {
+    return (
+      <>
+        <p className="mt-3 text-balance font-heading text-[clamp(34px,3.2vw,46px)] leading-[1.02] tracking-[-0.035em] text-ink-900">
+          {ASK_PRICE}
+        </p>
+        {promo && <PromoTerms className="mt-3" />}
+        <p className="mt-3 max-w-[24em] text-pretty text-body text-ink-900">{price.note}</p>
+        <div data-track="cennik-cena" className="mt-5">
+          <CallCta />
+        </div>
+        <p className="mt-2 text-meta text-ink-400">Rozmowa jest bezpłatna i nie zobowiązuje.</p>
+      </>
+    );
+  }
   return (
     <>
       {/*
@@ -155,14 +191,14 @@ function PriceCardAmount({ offer }: { offer: Offer }) {
       <p
         className={cn(
           "mt-3 whitespace-nowrap font-heading leading-none tracking-[-0.035em] tabular-nums text-ink-900",
-          offer.price.amount.length > 9 ? "text-[clamp(28px,2.4vw,36px)]" : "text-[clamp(40px,4vw,58px)]",
+          price.amount.length > 9 ? "text-[clamp(28px,2.4vw,36px)]" : "text-[clamp(40px,4vw,58px)]",
         )}
       >
-        {amounts(offer.price.amount)}
+        {amounts(price.amount)}
       </p>
-      {offer.price.unit && <p className="mt-3 text-body text-ink-900">{amounts(offer.price.unit)}</p>}
-      {offer.price.note && (
-        <p className="mt-1.5 max-w-[24em] text-pretty text-meta text-ink-400">{amounts(offer.price.note)}</p>
+      {price.unit && <p className="mt-3 text-body text-ink-900">{amounts(price.unit)}</p>}
+      {price.note && (
+        <p className="mt-1.5 max-w-[24em] text-pretty text-meta text-ink-400">{amounts(price.note)}</p>
       )}
     </>
   );
@@ -181,14 +217,7 @@ export function OfferPriceCard({ offer }: { offer: Offer }) {
           <p className="text-eyebrow uppercase tracking-[0.2em] text-clay-600">Cena</p>
           {hasPromo(offer) ? (
             <StayPromo fallback={<PriceCardAmount offer={offer} />}>
-              <p className="mt-3 font-heading text-[clamp(40px,4vw,58px)] leading-none tracking-[-0.035em] text-ink-900">
-                <PromoAmount regularClassName="text-[0.42em] tracking-[-0.01em]" />
-              </p>
-              {offer.price.unit && (
-                <p className="mt-3 text-body text-ink-900">{amounts(offer.price.unit)}</p>
-              )}
-              <PromoTerms className="mt-1.5" />
-              <p className="mt-1.5 max-w-[24em] text-pretty text-meta text-ink-400">{amounts(stayPromo.note)}</p>
+              <PriceCardAmount offer={offer} promo />
             </StayPromo>
           ) : (
             <PriceCardAmount offer={offer} />

@@ -41,19 +41,19 @@ import type { IntentPageContent } from "./types";
  *      tolerance builds fast, patients take more and more often.
  *      https://www.mp.pl/pacjent/psychiatria/aktualnosci/376101,to-nie-fentanyl-stanowi-w-polsce-zagrozenie
  *
- *   P  the owner, 3.12.2026: the 18 000 zł stay is the same for medication
- *      dependence; the figures are /cennik's (ok. 160 godzin, nocleg,
+ *   P  the owner, 3.12.2026: the stay (and its price, given on the phone
+ *      since Dec 18) is the same for medication dependence; the figures are /cennik's (ok. 160 godzin, nocleg,
  *      wyżywienie, całodobowa opieka).
  *
  * Photos are the site's placeholders, as on the other intent pages.
  */
 export const leczenieLekomaniiDefaults: IntentPageContent = {
   path: "/leczenie-lekomanii",
-  // States the 18 000 zł price: shows the pre-Christmas note (content/promo.ts).
+  // Talks about the stay: shows the pre-Christmas note (content/promo.ts).
   stayPromo: true,
   metaTitle: "Leczenie lekomanii pod Warszawą — prywatny ośrodek | Insieme",
   metaDescription:
-    "Leczenie uzależnienia od leków uspokajających, nasennych i przeciwbólowych: detoks pod opieką lekarza, potem 4 tygodnie terapii pod Warszawą za 18 000 zł.",
+    "Leczenie uzależnienia od leków uspokajających, nasennych i przeciwbólowych: detoks pod opieką lekarza, potem 4 tygodnie terapii stacjonarnej pod Warszawą.",
   breadcrumbHome: "Strona główna",
   breadcrumbLabel: "Leczenie lekomanii",
 
@@ -74,7 +74,7 @@ export const leczenieLekomaniiDefaults: IntentPageContent = {
       // O
       "Terapię zaczyna się zwykle wtedy, gdy pacjent nie przyjmuje już leków i nie jest w zespole odstawiennym, który po lekach bywa bardzo dotkliwy.",
       // D, W, P
-      "Insieme nie prowadzi detoksu na miejscu. Na detoks od leków wskazujemy szpitalne oddziały detoksykacyjne. Potem 4 tygodnie terapii stacjonarnej kosztują 18 000 zł z noclegiem, wyżywieniem i całodobową opieką.",
+      "Insieme nie prowadzi detoksu na miejscu. Na detoks od leków wskazujemy szpitalne oddziały detoksykacyjne. Potem są 4 tygodnie terapii stacjonarnej z noclegiem, wyżywieniem i całodobową opieką; cenę podamy w rozmowie telefonicznej.",
     ],
     // Gallery photo 4db53ac6 (also on the homepage), Dec 9, 2026.
     image: {
@@ -237,7 +237,7 @@ export const leczenieLekomaniiDefaults: IntentPageContent = {
       // N (feature), W
       "Leczenie rozpoczynamy od rozmowy telefonicznej i wstępnej kwalifikacji. Następnie pacjent spotyka się z lekarzem psychiatrą, który ocenia jego stan zdrowia, przyjmowane leki i to, czy przed terapią potrzebny jest detoks. Jeśli tak, wskazujemy szpitalny oddział detoksykacyjny: detoks od leków jest trudny i wymagający. Po jego zakończeniu ustalamy termin przyjęcia do Insieme.",
       // N (feature), P
-      "Po detoksie przez minimum 4 tygodnie pacjent uczestniczy w intensywnej terapii stacjonarnej w kameralnej grupie. 4 tygodnie pobytu kosztują 18 000 zł. Po zakończeniu pobytu proponujemy kontynuację leczenia ambulatoryjnego.",
+      "Po detoksie przez minimum 4 tygodnie pacjent uczestniczy w intensywnej terapii stacjonarnej w kameralnej grupie. Po zakończeniu pobytu proponujemy kontynuację leczenia ambulatoryjnego.",
     ],
     image: {
       src: "https://pub-7cd457c9efba4cce91cde88695676368.r2.dev/gallery/2026/aaea1051-a31b-46d9-bdf4-6cd24bf0cb25-full.jpg",
