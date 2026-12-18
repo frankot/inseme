@@ -175,7 +175,7 @@ export const cennikPageDefaults = {
   lead: "Cenę pobytu w ośrodku i terapii weekendowej, która rusza w lutym 2027 r. w centrum Warszawy, podamy w rozmowie telefonicznej, razem z najbliższym wolnym terminem. Jeśli nie wiesz jeszcze, czy pobyt jest potrzebny, zacznij od konsultacji z psychoterapeutą za 250 zł.",
   /** The lead while the pre-Christmas price runs (`content/promo.ts`); `lead` again after it. */
   leadPromo:
-    "Cenę pobytu w ośrodku i terapii weekendowej, która rusza w lutym 2027 r. w centrum Warszawy, podamy w rozmowie telefonicznej, razem z najbliższym wolnym terminem. Przy przyjęciu do 24 grudnia 2026 r. cena pobytu jest niższa o ponad 20%. Jeśli nie wiesz jeszcze, czy pobyt jest potrzebny, zacznij od konsultacji z psychoterapeutą za 250 zł.",
+    "Cenę pobytu w ośrodku i terapii weekendowej, która rusza w lutym 2027 r. w centrum Warszawy, podamy w rozmowie telefonicznej, razem z najbliższym wolnym terminem. Przy przyjęciu do 1 stycznia 2027 r. obowiązuje niższa cena pobytu. Jeśli nie wiesz jeszcze, czy pobyt jest potrzebny, zacznij od konsultacji z psychoterapeutą za 250 zł.",
   freeCall:
     "Pierwsza rozmowa telefoniczna jest bezpłatna i nie zobowiązuje do rozpoczęcia terapii.",
   extrasTitle: "Dodatkowo płatne",

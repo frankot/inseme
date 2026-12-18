@@ -1,18 +1,16 @@
 /**
- * The pre-Christmas price of the stationary programme, for an admission by
- * 24 December 2026. It covers the first 4 weeks only; extending the stay,
+ * The holiday price of the stationary programme, for an admission by
+ * 1 January 2027 (it was 24 December 2026 until the user moved the end on
+ * Dec 18, 2026). It covers the first 4 weeks only; extending the stay,
  * detox and Rodzina PLUS keep their usual prices.
  *
  * Since Dec 18, 2026 (the owner's e-mail) the site shows no amounts for the
- * stay at all, so this shows none either: only that the price is more than
- * 20% lower (it is 22%: 14 000 zł instead of 18 000 zł, given on the phone)
- * and that the details are on the phone, in the owner's words „cena niższa
- * o ponad 20% / sprawdź szczegóły dzwoniąc”. The lowest-price line of the
- * Omnibus rule went with the amounts; whether a percentage alone still needs
- * it (art. 4 ust. 2 ustawy o informowaniu o cenach towarów i usług) is for
- * 5M Legal to confirm. Still calm: no red, no countdown, no exclamation
- * marks (art. 14 ustawy o działalności leczniczej: informing, not
- * advertising).
+ * stay at all, so this shows none either, and no percentage (the user's
+ * call the same day: keep it general): only that there is a lower price for
+ * an admission by Jan 1 and that the details are on the phone (14 000 zł
+ * instead of 18 000 zł, given there). The Omnibus lowest-price line went
+ * with the amounts. Still calm: no red, no countdown, no exclamation marks
+ * (art. 14 ustawy o działalności leczniczej: informing, not advertising).
  *
  * Where: the /cennik card, badge and lead, /cennik/program-stacjonarny, the
  * homepage „Koszt i terminy”, a note on the alcohol, drug and medication
@@ -26,15 +24,25 @@ export const stayPromo = {
   /** The offer in `content/oferty.ts` the price belongs to. */
   offerSlug: "program-stacjonarny",
   href: "/cennik/program-stacjonarny",
-  label: "Niższa cena do 24 grudnia",
-  /** The reduction, with no amounts. */
-  headline: "Cena niższa o ponad 20%",
+  /** The badge on the offer card and page. */
+  label: "Niższa cena do 1 stycznia",
+  /** Over the note on the pages, where „Niższa cena” follows in large type. */
+  eyebrow: "Do 1 stycznia",
+  /**
+   * Over the pop-up. The word „promocja” was kept off the site until
+   * Dec 18, 2026 (art. 14); the user asked for it here that day.
+   */
+  popupEyebrow: "Promocja świąteczno-noworoczna",
+  /** The reduction, with no amounts and no percentage. */
+  headline: "Niższa cena",
   /** Who gets it. */
-  condition: "Przy przyjęciu do 24 grudnia 2026 r.",
+  condition: "Przy przyjęciu do 1 stycznia 2027 r.",
+  /** Under the price slot, beside the badge: the two above in one line. */
+  terms: "Przy przyjęciu do 1 stycznia 2027 r. obowiązuje niższa cena.",
   /** Where the details are. */
   details: "Szczegóły podamy w rozmowie telefonicznej.",
-  /** The end of 24 December in Warsaw (CET, UTC+1). */
-  endsAt: "2026-12-24T23:59:59.999+01:00",
+  /** The end of 1 January 2027 in Warsaw (CET, UTC+1). */
+  endsAt: "2027-01-01T23:59:59.999+01:00",
 } as const;
 
 export const STAY_PROMO_ENDS_AT = Date.parse(stayPromo.endsAt);

@@ -64,8 +64,8 @@ function busy(elapsed: number): boolean {
  * readable and scrollable around it: Google demotes mobile pages whose
  * pop-ups cover the content. Closes on ×, Escape or (desktop) the backdrop.
  *
- * Wording and look follow `content/promo.ts`: the reduction as „ponad 20%”,
- * no amounts (Dec 18, 2026: the price is on the phone), no urgency. Calls
+ * Wording and look follow `content/promo.ts`: „Niższa cena”, no amounts or
+ * percentage (Dec 18, 2026: the price is on the phone), no urgency. Calls
  * from it count under the placement „promo-popup”.
  */
 export function StayPromoPopup() {
@@ -187,7 +187,7 @@ export function StayPromoPopup() {
           <span aria-hidden>×</span>
         </button>
 
-        <p className="text-eyebrow uppercase tracking-[0.2em] text-sage-700">{stayPromo.label}</p>
+        <p className="text-eyebrow uppercase tracking-[0.2em] text-sage-700">{stayPromo.popupEyebrow}</p>
         <h2 id={titleId} className="mt-2 pr-8 font-heading text-heading text-ink-900">
           Program stacjonarny: 4 tygodnie w ośrodku
         </h2>

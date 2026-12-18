@@ -59,7 +59,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       <SiteFooter />
       <StickyCallBar />
       <ConsentBanner />
-      {/* The pre-Christmas price, once per browser; ends itself on Dec 24 (content/promo.ts). */}
+      {/* The holiday price, once per browser; ends itself on Jan 1, 2027 (content/promo.ts). */}
       <StayPromoPopup />
       {/*
         Public pages only — /admin sits outside this layout, so staff traffic

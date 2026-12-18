@@ -32,7 +32,7 @@ const onCall = (offer: Offer) => "onCall" in offer.price;
 const ASK_PRICE = "Zapytaj o cenę";
 
 /**
- * The note over an offer: its own badge, or „Cena do 24 grudnia” on the
+ * The note over an offer: its own badge, or „Niższa cena do 1 stycznia” on the
  * stationary programme while that price runs. `render` gives it the look of
  * the place it sits in (the card's or the offer page's).
  */
