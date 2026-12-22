@@ -204,7 +204,7 @@ export const cennikPageDefaults = {
   closingTitle: "Nie wiesz, od czego zacząć?",
   closingBody:
     "Zadzwoń albo zostaw numer. W pierwszej rozmowie powiemy, która forma pomocy pasuje do twojej sytuacji, i podamy najbliższy wolny termin. Nie potrzebujesz skierowania.",
-  articleEyebrow: "Z poradnika",
+  articleEyebrow: "Artykuł",
   articleBody:
     "Ile kosztuje terapia w innych prywatnych ośrodkach i na NFZ, co zwykle nie jest wliczone w cenę, o co zapytać, zanim wybierzesz ośrodek, i zasady rozliczeń w Insieme.",
   articleLinkLabel: "Przeczytaj cały artykuł",

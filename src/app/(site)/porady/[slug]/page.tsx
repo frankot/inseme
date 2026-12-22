@@ -32,7 +32,7 @@ export async function generateMetadata(
   if (!article) return { title: copy.metaTitle };
 
   return {
-    title: article.metaTitle ?? `${article.title} — Poradnik Insieme`,
+    title: article.metaTitle ?? `${article.title} — Insieme`,
     description: article.metaDescription ?? article.excerpt ?? copy.metaDescription,
     alternates: { canonical: `/porady/${article.slug}` },
     // Replaces the layout's openGraph wholesale, so the site-wide fields are

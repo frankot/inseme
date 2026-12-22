@@ -39,7 +39,11 @@ export function Hero({
           src={content.image.src}
           alt={content.image.alt}
           fill
-          preload
+          // The LCP element. Eager with high priority rather than `preload`:
+          // Lighthouse (Dec 22, 2026) flagged the missing fetchpriority, and the
+          // Next 16 docs advise these two over `preload`.
+          loading="eager"
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover object-[50%_56%] saturate-[.84] brightness-[.94]"
         />

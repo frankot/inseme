@@ -106,6 +106,13 @@ const nextConfig: NextConfig = {
       // The category pages' folder has no page of its own; someone trimming
       // /porady/kategoria/alkohol back lands on the full list.
       { source: "/porady/kategoria", destination: "/porady", permanent: false },
+      // A misspelt address of the Esperal article that Google has seen (Search
+      // Console, Dec 2026); it answered 404.
+      {
+        source: "/porady/wszywska-alkoholowa-esperal",
+        destination: "/porady/wszywka-alkoholowa-esperal",
+        permanent: true,
+      },
       ...loadRedirects().map((entry) => ({
         source: entry.from,
         destination: entry.to,

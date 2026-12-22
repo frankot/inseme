@@ -1,7 +1,6 @@
 import {
   contactDefaults,
   GOOGLE_BUSINESS_PROFILE_URL,
-  heroDefaults,
   kontaktDefaults,
   type SiteContact,
 } from "@/content/home";
@@ -20,6 +19,15 @@ import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/site-url";
 
 /** Stable id, so Person and Article can point at the clinic instead of repeating it. */
 export const CLINIC_ID = `${SITE_URL}/#osrodek`;
+
+/**
+ * The house among the pines, the photo the homepage hero shows from the CMS
+ * (its 1600 px copy: the original is a 5.8 MB JPG).
+ * Until Dec 22, 2026 this was the code default's placeholder picture, which
+ * Google could have shown next to the clinic's name.
+ */
+const CLINIC_PHOTO =
+  "https://pub-7cd457c9efba4cce91cde88695676368.r2.dev/media/2026/07617b91-46f1-44ea-b094-6fdd3d174db2-image00060.w1600.webp";
 
 /**
  * `sameAs` is the Google Business Profile plus the social links in Ustawienia.
@@ -51,7 +59,7 @@ export function clinicJsonLd(
     alternateName: SITE_NAME,
     url: SITE_URL,
     logo: absoluteUrl("/brand/logo-insieme.png"),
-    image: absoluteUrl(heroDefaults.image.src),
+    image: CLINIC_PHOTO,
     telephone: contact.phoneHref,
     email: contact.email,
     medicalSpecialty: "Psychiatric",

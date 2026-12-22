@@ -267,7 +267,9 @@
   --on-dark-sage: oklch(0.8454 0.0244 133.49); /* #C6D0C0 */
   --on-dark-sage-2: oklch(0.7968 0.0218 134.12); /* #B7C0B2 */
   --on-dark-muted: oklch(0.7511 0.0251 133.52); /* #A8B2A2 */
-  --on-dark-faint: oklch(0.6219 0.0287 136.39); /* #7F8B7A */
+  /* Was #7F8B7A until Dec 22, 2026: 4.2:1 on ink-950 and 3.6:1 on ink-900, under
+     the 4.5:1 small text needs (Lighthouse). Now 5.4:1 and 4.6:1. */
+  --on-dark-faint: oklch(0.6847 0.028 136.37); /* #929E8D */
 
   --line: oklch(0.9192 0.0141 88.69); /* #E8E4DA */
   --line-strong: oklch(0.9043 0.017 88); /* #E4DFD3 */

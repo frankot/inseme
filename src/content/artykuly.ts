@@ -16,7 +16,7 @@ export type ArticlesTeaserContent = {
 /** The four newest articles on the homepage, between Pytania and Kontakt. */
 export const articlesTeaserDefaults: ArticlesTeaserContent = {
   index: "07",
-  eyebrow: "Poradnik",
+  eyebrow: "Artykuły",
   title: "To, o co pytają najczęściej — spisane na spokojnie.",
   lead: "Teksty pisane przez nasz zespół i sprawdzone przed publikacją. Bez straszenia i bez obiecywania cudów.",
   linkLabel: "Wszystkie artykuły",
@@ -40,7 +40,7 @@ export type LatestArticleContent = {
  */
 export const latestArticleDefaults: LatestArticleContent = {
   index: "04",
-  eyebrow: "Z poradnika",
+  eyebrow: "Artykuł",
   outlineLabel: "W tym tekście",
   reviewerLabel: "Sprawdził(a)",
   readLabel: "Czytaj dalej",
@@ -85,15 +85,15 @@ export type ArticlesPageContent = {
 };
 
 export const artykulyPageDefaults: ArticlesPageContent = {
-  eyebrow: "Poradnik",
+  eyebrow: "Artykuły",
   title: "Co warto wiedzieć, zanim zadzwonisz.",
   lead: "Krótkie teksty o uzależnieniu, leczeniu i o tym, jak rozmawiać z bliską osobą. Każdy sprawdzony przez specjalistów podpisanych pod tekstem.",
   emptyNote: "Przygotowujemy pierwsze teksty. W międzyczasie zadzwoń — odpowiemy na wszystko przez telefon.",
-  metaTitle: "Poradnik — Insieme, ośrodek terapii uzależnień",
+  metaTitle: "Artykuły — Insieme, ośrodek terapii uzależnień",
   metaDescription:
     "Artykuły o leczeniu uzależnień, detoksie i rozmowie z bliską osobą. Pisane przez zespół ośrodka Insieme w Magdalence.",
   breadcrumbHome: "Strona główna",
-  breadcrumbLabel: "Poradnik",
+  breadcrumbLabel: "Artykuły",
   reviewerLabel: "Treść sprawdził(a)",
   updatedLabel: "Zaktualizowano",
   sourcesLabel: "Źródła",

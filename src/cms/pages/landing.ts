@@ -21,7 +21,7 @@ import { FAQ_FEATURED_MAX } from "@/lib/validations/content";
  * The order here is the order on the page and of its numbers. Since Dec 8,
  * 2026 (plans/INSIEME_ZMIANY_STRON_2026-12-03.md): what we treat, the place,
  * the reviews, then the first contact, the team and the questions. The test
- * and „Z poradnika” are switched off in the published doc, not deleted, so
+ * and „Artykuł” (formerly „Z poradnika”) are switched off in the published doc, not deleted, so
  * the owner can switch them back on.
  */
 
@@ -187,9 +187,9 @@ export const landingPage = definePage({
     }),
     defineSection({
       id: "poradnik",
-      label: "Z poradnika",
+      label: "Artykuł",
       numbered: true,
-      fields: f.group("Z poradnika", {
+      fields: f.group("Artykuł", {
         articleId: f.ref("Artykuł", "article", {
           hint: "Puste = najnowszy opublikowany artykuł. Bez artykułów sekcja pokazuje program i ceny.",
         }),

@@ -211,7 +211,7 @@ Artykuły na stronie **/porady**.
 | **Tytuł** | |
 | **Adres (slug)** | `/porady/<adres>`; nie zmieniać po publikacji |
 | **Kategorie** | **co najmniej jedna wymagana do publikacji**, można kilka: Alkohol, Narkotyki, Leki, Hazard, Dla bliskich, Leczenie, Prawo i formalności, Po leczeniu. Artykuł trafia do filtra każdej z nich (`/porady/kategoria/<kategoria>`); kategorie widać nad tytułem i na karcie. Kategoria bez artykułów nie pokazuje się na stronie; z jednym artykułem jest widoczna, ale Google jej nie indeksuje. Nowa kategoria wymaga zmiany w kodzie |
-| **Wstęp (zajawka)** | kilka zdań pod tytułem, przed treścią; także na karcie artykułu, w sekcji „Z poradnika” na stronie głównej i w Google, gdy **Opis meta** jest pusty; do 400 znaków |
+| **Wstęp (zajawka)** | kilka zdań pod tytułem, przed treścią; także na karcie artykułu, w sekcji „Artykuł” na stronie głównej i w Google, gdy **Opis meta** jest pusty; do 400 znaków |
 | **Osoba weryfikująca z zespołu** | **wymagana do publikacji** (albo jedno z dwóch pól niżej); artykuł pokazuje jej zdjęcie, funkcję i link do biogramu |
 | **Osoba spoza zespołu** | imię, nazwisko, funkcja — gdy weryfikował ktoś spoza zespołu |
 | **Współpraca przy artykule** | całe zdanie, np. „Artykuł sporządzony przy udziale Kancelarii Prawnej 5M Legal”; wyróżniona notka pod artykułem; wystarcza do publikacji zamiast osoby weryfikującej |
@@ -237,7 +237,7 @@ Kolejność: **Przenieś wyżej / niżej**. Usunięcie: **Usuń sekcję**.
 
 - **Podgląd** — przycisk w nagłówku szkicu i pozycja w menu **⋯** na liście; otwiera w nowej karcie ostatnio zapisaną wersję tak, jak będzie wyglądać na stronie. Link działa bez logowania, więc można go wysłać np. terapeucie do sprawdzenia. Strona nie jest indeksowana ani nigdzie podlinkowana, ale każdy, kto ma link, przeczyta szkic. Po publikacji link przenosi do artykułu.
 - **Stały artykuł** (oznaczenie na liście) — podlinkowany z innych stron; nie można go ukryć ani zmienić adresu. Treść edytowalna.
-- **Z poradnika** na stronie głównej: wybrany artykuł, a bez wyboru — najnowszy opublikowany.
+- **Artykuł** na stronie głównej: wybrany artykuł, a bez wyboru — najnowszy opublikowany.
 
 ---
 

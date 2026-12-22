@@ -39,7 +39,7 @@ export default async function ArticlesListPage() {
     <>
       <PageHeader
         title="Artykuły"
-        description="Poradnik. Każdy artykuł wymaga wskazania osoby weryfikującej albo współpracy przy artykule przed publikacją."
+        description="Dział „Artykuły” na stronie. Każdy artykuł wymaga wskazania osoby weryfikującej albo współpracy przy artykule przed publikacją."
         actions={<Button render={<Link href="/admin/articles/new" />}>Dodaj artykuł</Button>}
       />
 

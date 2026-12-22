@@ -66,8 +66,11 @@ export const navLinks: NavEntry[] = [
   { label: "Cennik", href: "/cennik" },
   { label: "Pytania", href: "/faq" },
   // A plain link since Dec 9, 2026: the „Poradnik” dropdown held only this
-  // and the tests, which now sit under „Program”.
-  { label: "Porady", href: "/porady" },
+  // and the tests, which now sit under „Program”. Labelled „Artykuły” since
+  // Dec 22, 2026 (the centre found „Porady” misleading, see commit 80481d1);
+  // only the label changed. The URL stays /porady, because the articles there
+  // bring most of the Google traffic.
+  { label: "Artykuły", href: "/porady" },
   { label: "Kontakt", href: "/kontakt" },
 ];
 

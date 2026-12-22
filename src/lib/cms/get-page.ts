@@ -60,6 +60,17 @@ export const getCmsPage = cache(async (key: string): Promise<CmsPage> => {
   return { def, seo: doc.seo, sections, preview: false };
 });
 
+/** Each published CMS page's route and when it was last published, for the sitemap. */
+export async function getCmsSitemapEntries(): Promise<{ route: string; publishedAt: Date }[]> {
+  const rows = await db
+    .select({ key: cmsPages.key, publishedAt: cmsPages.publishedAt })
+    .from(cmsPages);
+  return rows.flatMap((row) => {
+    const def = getPageDef(row.key);
+    return def && row.publishedAt ? [{ route: def.route, publishedAt: row.publishedAt }] : [];
+  });
+}
+
 /** The draft as the editor sees it, for `/admin/preview/[page]`. */
 export async function getCmsPreview(key: string): Promise<CmsPage> {
   const def = requireDef(key);

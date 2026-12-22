@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
  * callback and the facts strip, because that is where almost every tap
  * happens. Below it (since Dec 8, 2026): what you treat, the place, the
  * reviews, what happens if you ring, the people, then the questions and the
- * form. The test and „Z poradnika” are switched off in the CMS. The copy and
+ * form. The test and „Artykuł” (formerly „Z poradnika”) are switched off in the CMS. The copy and
  * the picks come from the CMS (`/admin/cms/strona-glowna`); the order is code.
  */
 export default async function HomePage() {
