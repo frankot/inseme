@@ -1,0 +1,1 @@
+ALTER TYPE "public"."faq_category" ADD VALUE 'hazard';

@@ -124,8 +124,8 @@ export type PomagamyContent = {
  * It is a statement of scope, not a pitch (art. 14 ustawy o działalności
  * leczniczej): no superlatives, no promised results.
  *
- * Hazard has no page yet, so its row carries no link; the editor adds one in
- * the CMS once /leczenie-hazardu exists.
+ * The hazard row links to /leczenie-hazardu since Dec 22, 2026 (the page the
+ * owner asked for on Dec 9); the live CMS row gets the same link.
  */
 export const pomagamyDefaults: PomagamyContent = {
   index: "01",
@@ -152,6 +152,7 @@ export const pomagamyDefaults: PomagamyContent = {
     {
       title: "Hazard i inne uzależnienia behawioralne",
       body: "Pomagamy osobom uzależnionym od hazardu, seksu, pornografii, internetu i innych zachowań. Terapia koncentruje się na mechanizmach uzależnienia i zmianie nawyków.",
+      link: { label: "Leczenie hazardu", href: "/leczenie-hazardu" },
     },
     {
       title: "Detoks i kwalifikacja",
@@ -790,6 +791,7 @@ export const footerDefaults: FooterContent = {
     { label: "Leczenie alkoholizmu", href: "/leczenie-alkoholizmu" },
     { label: "Leczenie narkomanii", href: "/leczenie-narkomanii" },
     { label: "Leczenie lekomanii", href: "/leczenie-lekomanii" },
+    { label: "Leczenie hazardu", href: "/leczenie-hazardu" },
     { label: "Dla rodziny", href: "/dla-rodziny" },
     { label: "Detoks i kwalifikacja", href: "/detoks-i-kwalifikacja" },
     { label: "Odwyk na NFZ", href: NFZ_ARTICLE_HREF },

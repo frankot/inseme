@@ -27,6 +27,7 @@ const STATIC_ROUTES = [
   "/leczenie-alkoholizmu",
   "/leczenie-narkomanii",
   "/leczenie-lekomanii",
+  "/leczenie-hazardu",
   "/dla-rodziny",
   "/detoks-i-kwalifikacja",
   "/zespol",

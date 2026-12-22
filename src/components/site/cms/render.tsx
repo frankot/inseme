@@ -5,6 +5,7 @@ import { ProgramView } from "@/components/site/cms/program-view";
 import { detoksIKwalifikacjaDefaults } from "@/content/intent/detoks-i-kwalifikacja";
 import { dlaRodzinyDefaults } from "@/content/intent/dla-rodziny";
 import { leczenieAlkoholizmuDefaults } from "@/content/intent/leczenie-alkoholizmu";
+import { leczenieHazarduDefaults } from "@/content/intent/leczenie-hazardu";
 import { leczenieLekomaniiDefaults } from "@/content/intent/leczenie-lekomanii";
 import { leczenieNarkomaniiDefaults } from "@/content/intent/leczenie-narkomanii";
 import type { CmsPage } from "@/lib/cms/get-page";
@@ -28,6 +29,8 @@ export function renderCmsPage(page: CmsPage) {
       return <IntentView page={page} defaults={leczenieNarkomaniiDefaults} />;
     case "leczenie-lekomanii":
       return <IntentView page={page} defaults={leczenieLekomaniiDefaults} />;
+    case "leczenie-hazardu":
+      return <IntentView page={page} defaults={leczenieHazarduDefaults} />;
     case "dla-rodziny":
       return <IntentView page={page} defaults={dlaRodzinyDefaults} />;
     case "detoks-i-kwalifikacja":

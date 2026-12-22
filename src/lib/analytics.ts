@@ -128,6 +128,7 @@ export function contentGroup(pathname: string): string {
       "leczenie-alkoholizmu",
       "leczenie-narkomanii",
       "leczenie-lekomanii",
+      "leczenie-hazardu",
       "detoks-i-kwalifikacja",
       "dla-rodziny",
     ].includes(first)

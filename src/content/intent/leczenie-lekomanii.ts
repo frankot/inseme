@@ -74,7 +74,7 @@ export const leczenieLekomaniiDefaults: IntentPageContent = {
       // O
       "Terapię zaczyna się zwykle wtedy, gdy pacjent nie przyjmuje już leków i nie jest w zespole odstawiennym, który po lekach bywa bardzo dotkliwy.",
       // D, W, P
-      "Insieme nie prowadzi detoksu na miejscu. Na detoks od leków wskazujemy szpitalne oddziały detoksykacyjne. Potem są 4 tygodnie terapii stacjonarnej z noclegiem, wyżywieniem i całodobową opieką; cenę podamy w rozmowie telefonicznej.",
+      "Insieme nie prowadzi detoksu na miejscu: na detoks od leków wskazujemy szpitalne oddziały detoksykacyjne. Potem są 4 tygodnie terapii stacjonarnej z noclegiem, wyżywieniem i całodobową opieką; cenę podamy telefonicznie.",
     ],
     // Gallery photo 4db53ac6 (also on the homepage), Dec 9, 2026.
     image: {
