@@ -6,6 +6,7 @@ import {
   leczenieHazarduPage,
   leczenieLekomaniiPage,
   leczenieNarkomaniiPage,
+  terapiaUzaleznienWarszawaPage,
 } from "./pages/intent";
 import { landingPage } from "./pages/landing";
 import { osrodekPage } from "./pages/osrodek";
@@ -24,6 +25,7 @@ export const cmsPageList: PageDef[] = [
   leczenieNarkomaniiPage,
   leczenieLekomaniiPage,
   leczenieHazarduPage,
+  terapiaUzaleznienWarszawaPage,
   dlaRodzinyPage,
   detoksIKwalifikacjaPage,
 ];

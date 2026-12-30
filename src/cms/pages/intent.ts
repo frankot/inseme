@@ -8,6 +8,7 @@ import { leczenieHazarduDefaults } from "@/content/intent/leczenie-hazardu";
 import { leczenieLekomaniiDefaults } from "@/content/intent/leczenie-lekomanii";
 import { leczenieNarkomaniiDefaults } from "@/content/intent/leczenie-narkomanii";
 import type { IntentPageContent } from "@/content/intent/types";
+import { terapiaUzaleznienWarszawaDefaults } from "@/content/intent/terapia-uzaleznien-warszawa";
 
 import { kosztFields, stageBandData, stageBandFields } from "./shared";
 
@@ -83,7 +84,15 @@ const coreSections = [
       title: f.text("Tytuł", { max: 90 }),
       lead: f.textarea("Wstęp", { max: 500 }),
       numbered: f.toggle("Numeruj karty", { hint: "Dla kolejnych etapów, nie dla zbioru." }),
-      cards: f.list("Karty", titled("Karta", 300), { min: 2, max: 6, titleKey: "title" }),
+      cards: f.list(
+        "Karty",
+        f.group("Karta", {
+          title: f.text("Tytuł", { max: 90 }),
+          body: f.textarea("Treść", { max: 300 }),
+          link: f.link("Link", { optional: true, hint: "Opcjonalnie: strona, do której prowadzi karta." }),
+        }),
+        { min: 2, max: 6, titleKey: "title" },
+      ),
       note: f.textarea("Notka", { max: 400, optional: true }),
       link: f.link("Link", { optional: true }),
     }),
@@ -276,6 +285,11 @@ export const leczenieHazarduPage = intentPage(
   "leczenie-hazardu",
   "Leczenie hazardu",
   leczenieHazarduDefaults,
+);
+export const terapiaUzaleznienWarszawaPage = intentPage(
+  "terapia-uzaleznien-warszawa",
+  "Terapia uzależnień Warszawa",
+  terapiaUzaleznienWarszawaDefaults,
 );
 export const dlaRodzinyPage = intentPage("dla-rodziny", "Dla rodziny", dlaRodzinyDefaults);
 export const detoksIKwalifikacjaPage = intentPage(

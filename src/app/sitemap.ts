@@ -28,6 +28,7 @@ const STATIC_ROUTES = [
   "/leczenie-narkomanii",
   "/leczenie-lekomanii",
   "/leczenie-hazardu",
+  "/terapia-uzaleznien-warszawa",
   "/dla-rodziny",
   "/detoks-i-kwalifikacja",
   "/zespol",

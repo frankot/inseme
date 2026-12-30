@@ -10,6 +10,7 @@
  *   detoks     /detoks-i-kwalifikacja and /leczenie-lekomanii
  *   nfz        the article „Odwyk na NFZ”
  *   hazard     /leczenie-hazardu (Dec 22, 2026)
+ *   warszawa   /terapia-uzaleznien-warszawa (Dec 30, 2026)
  *
  * Plain data, no imports: read by the DB schema (drizzle-kit), the admin forms
  * in the browser and the site alike. Adding one means adding it here and
@@ -23,6 +24,7 @@ export const FAQ_CATEGORY_VALUES = [
   "detoks",
   "nfz",
   "hazard",
+  "warszawa",
 ] as const;
 
 export type FaqCategory = (typeof FAQ_CATEGORY_VALUES)[number];
@@ -39,6 +41,11 @@ export const FAQ_CATEGORIES: { value: FaqCategory; label: string; where: string 
   },
   { value: "nfz", label: "NFZ", where: "także w artykule o odwyku na NFZ" },
   { value: "hazard", label: "Hazard", where: "także na stronie Leczenie hazardu" },
+  {
+    value: "warszawa",
+    label: "Warszawa",
+    where: "także na stronie Terapia uzależnień Warszawa",
+  },
 ];
 
 export function isFaqCategory(value: unknown): value is FaqCategory {

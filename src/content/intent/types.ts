@@ -82,7 +82,8 @@ export type IntentCards = {
   lead: string;
   /** Number the cards — for a sequence (a procedure), not a set. */
   numbered?: boolean;
-  cards: { title: string; body: string }[];
+  /** `link`: optional, for a card that leads to its own page (Dec 30, 2026). */
+  cards: { title: string; body: string; link?: IntentLinkTarget }[];
   note?: string;
   link?: IntentLinkTarget;
 };

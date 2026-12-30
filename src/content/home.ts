@@ -788,6 +788,8 @@ export const footerDefaults: FooterContent = {
   ],
   helpColumnTitle: "Leczenie i pomoc",
   helpLinks: [
+    // Dec 30, 2026: the Warsaw page, first — the site's main local query.
+    { label: "Terapia uzależnień Warszawa", href: "/terapia-uzaleznien-warszawa" },
     { label: "Leczenie alkoholizmu", href: "/leczenie-alkoholizmu" },
     { label: "Leczenie narkomanii", href: "/leczenie-narkomanii" },
     { label: "Leczenie lekomanii", href: "/leczenie-lekomanii" },

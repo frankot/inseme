@@ -8,6 +8,7 @@ import { leczenieAlkoholizmuDefaults } from "@/content/intent/leczenie-alkoholiz
 import { leczenieHazarduDefaults } from "@/content/intent/leczenie-hazardu";
 import { leczenieLekomaniiDefaults } from "@/content/intent/leczenie-lekomanii";
 import { leczenieNarkomaniiDefaults } from "@/content/intent/leczenie-narkomanii";
+import { terapiaUzaleznienWarszawaDefaults } from "@/content/intent/terapia-uzaleznien-warszawa";
 import type { CmsPage } from "@/lib/cms/get-page";
 
 /**
@@ -31,6 +32,8 @@ export function renderCmsPage(page: CmsPage) {
       return <IntentView page={page} defaults={leczenieLekomaniiDefaults} />;
     case "leczenie-hazardu":
       return <IntentView page={page} defaults={leczenieHazarduDefaults} />;
+    case "terapia-uzaleznien-warszawa":
+      return <IntentView page={page} defaults={terapiaUzaleznienWarszawaDefaults} />;
     case "dla-rodziny":
       return <IntentView page={page} defaults={dlaRodzinyDefaults} />;
     case "detoks-i-kwalifikacja":

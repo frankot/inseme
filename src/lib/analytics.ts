@@ -129,6 +129,7 @@ export function contentGroup(pathname: string): string {
       "leczenie-narkomanii",
       "leczenie-lekomanii",
       "leczenie-hazardu",
+      "terapia-uzaleznien-warszawa",
       "detoks-i-kwalifikacja",
       "dla-rodziny",
     ].includes(first)

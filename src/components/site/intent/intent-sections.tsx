@@ -376,6 +376,11 @@ export function IntentCardsSection({
               {card.title}
             </h3>
             <p className="text-pretty text-meta text-ink-500">{card.body}</p>
+            {card.link && (
+              <Cta href={card.link.href} className="mt-auto self-start pt-2">
+                {card.link.label}
+              </Cta>
+            )}
           </Reveal>
         ))}
       </div>
