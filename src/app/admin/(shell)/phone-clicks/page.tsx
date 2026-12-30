@@ -73,7 +73,7 @@ export default async function PhoneClicksPage() {
       <SectionTabs tabs={INBOX_TABS(newMessages)} current="/admin/phone-clicks" />
       <PageHeader
         title="Kliknięcia w telefon"
-        description="Ile razy ktoś dotknął numeru telefonu na stronie, u wszystkich odwiedzających, bez plików cookies i bez danych o osobie. Kliknięcie to próba połączenia, nie odebrana rozmowa; z komputera zwykle nie kończy się telefonem. Wejścia z panelu (przeglądarki zespołu) nie są liczone."
+        description="Ile razy ktoś dotknął numeru telefonu na stronie, u wszystkich odwiedzających, bez plików cookies i bez danych o osobie. Kliknięcie to próba połączenia, nie odebrana rozmowa; z komputera zwykle nie kończy się telefonem. Liczy się tylko numer Insieme: od 30 grudnia 2026 r. dotknięcia numeru 112 i telefonów zaufania w artykułach nie są liczone. Wejścia z panelu (przeglądarki zespołu) nie są liczone."
       />
 
       {stats === null ? (

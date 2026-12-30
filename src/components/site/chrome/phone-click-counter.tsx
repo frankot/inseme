@@ -2,7 +2,8 @@
 
 import { useEffect } from "react";
 
-import { ctaLocation } from "@/lib/analytics";
+import { useSiteContact } from "@/components/site/chrome/site-settings";
+import { ctaLocation, isOwnPhoneLink } from "@/lib/analytics";
 import {
   classifySource,
   normalizePath,
@@ -11,8 +12,10 @@ import {
 } from "@/lib/phone-clicks";
 
 /**
- * Counts taps on any `tel:` link, for every visitor — see `src/lib/phone-clicks.ts`
- * for why that needs no consent. Nothing is written to the browser: the entry
+ * Counts taps on the centre's own number, for every visitor — see
+ * `src/lib/phone-clicks.ts` for why that needs no consent. Only `tel:` links to
+ * the site settings' phone count: 112 and the helplines in articles are no
+ * lead (Dec 30, 2026). Nothing is written to the browser: the entry
  * page and its source live in memory for this page load only, and are lost on
  * reload like any other page state.
  *
@@ -42,6 +45,8 @@ function send(payload: PhoneClickPayload) {
 }
 
 export function PhoneClickCounter() {
+  const { phoneHref } = useSiteContact();
+
   useEffect(() => {
     entry ??= {
       landing: normalizePath(window.location.pathname),
@@ -51,6 +56,7 @@ export function PhoneClickCounter() {
     function onClick(event: MouseEvent) {
       const link = (event.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href^="tel:"]');
       if (!link || !entry) return;
+      if (!isOwnPhoneLink(link.getAttribute("href") ?? "", phoneHref)) return;
       const now = Date.now();
       if (now - lastSentAt < 2000) return;
       lastSentAt = now;
@@ -64,7 +70,7 @@ export function PhoneClickCounter() {
 
     document.addEventListener("click", onClick, { capture: true });
     return () => document.removeEventListener("click", onClick, { capture: true });
-  }, []);
+  }, [phoneHref]);
 
   return null;
 }

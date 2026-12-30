@@ -149,12 +149,28 @@ type LinkEvent = {
 const CONTACT_HASHES = new Set(["#kontakt", "#pierwszy-kontakt"]);
 
 /**
+ * Whether a `tel:` link dials the centre's own number (`ownPhone`, the site
+ * settings' `phoneHref`). Compared on the last nine digits, so „+48 669…”,
+ * „0048669…” and „669…” all match. Articles also link 112 and helplines, and
+ * a tap on those is no lead (Dec 30, 2026). With no own number to compare
+ * against, every phone link counts, as before.
+ */
+export function isOwnPhoneLink(href: string, ownPhone: string): boolean {
+  if (!href.startsWith("tel:")) return false;
+  const own = ownPhone.replace(/\D/g, "").slice(-9);
+  if (own.length < 9) return true;
+  return href.replace(/\D/g, "").slice(-9) === own;
+}
+
+/**
  * Names a click on a link, or null when it is not one we measure. Phone links
  * are attributed like CTAs: the nearest `data-track` area, else the section.
+ * Only the centre's own number is a phone click; other numbers are not measured.
  */
-export function eventForLink(link: HTMLAnchorElement): LinkEvent | null {
+export function eventForLink(link: HTMLAnchorElement, ownPhone: string): LinkEvent | null {
   const href = link.getAttribute("href") ?? "";
   if (href.startsWith("tel:")) {
+    if (!isOwnPhoneLink(href, ownPhone)) return null;
     return { name: "phone_click", params: [{ cta_location: ctaLocation(link) }] };
   }
   if (href.startsWith("mailto:")) return { name: "click_email", params: [] };

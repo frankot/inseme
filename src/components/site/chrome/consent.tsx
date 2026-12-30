@@ -4,7 +4,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import Script from "next/script";
 import { Suspense, useEffect, useRef, useSyncExternalStore } from "react";
 
-import { useSiteSettings } from "@/components/site/chrome/site-settings";
+import { useSiteContact, useSiteSettings } from "@/components/site/chrome/site-settings";
 import { footerDefaults } from "@/content/home";
 import { eventForLink, GA_ID, initGa, track, trackPageView } from "@/lib/analytics";
 
@@ -69,6 +69,7 @@ function clearGaCookies() {
 
 export function ConsentBanner() {
   const { consentBannerText } = useSiteSettings();
+  const { phoneHref } = useSiteContact();
   const choice = useSyncExternalStore<Snapshot>(subscribe, read, () => "unknown");
   const reopened = useSyncExternalStore(subscribeOpen, readOpen, () => false);
 
@@ -79,13 +80,13 @@ export function ConsentBanner() {
     function onClick(event: MouseEvent) {
       const link = (event.target as Element | null)?.closest?.("a");
       if (!link) return;
-      const measured = eventForLink(link);
+      const measured = eventForLink(link, phoneHref);
       // The union pairs each name with its own params; TS can't follow that through a spread.
       if (measured) (track as (...args: unknown[]) => void)(measured.name, ...measured.params);
     }
     document.addEventListener("click", onClick, { capture: true });
     return () => document.removeEventListener("click", onClick, { capture: true });
-  }, [choice]);
+  }, [choice, phoneHref]);
 
   if (!GA_ID) return null;
 
