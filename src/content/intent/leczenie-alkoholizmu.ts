@@ -210,7 +210,9 @@ export const leczenieAlkoholizmuDefaults: IntentPageContent = {
     title: "Powiązane tematy",
     linkLabel: "Czytaj",
     // Four at most (CMS limit). /detoks-i-kwalifikacja gave its card to the
-    // Esperal article: the steps band above already links to it.
+    // Esperal article: the steps band above already links to it. „Dla rodziny”
+    // gave its card to /cennik on Dec 30, 2026: the footer links it on every
+    // page, and the price list had no link from this page.
     links: [
       {
         title: "Wszywka (Esperal) niedostępna",
@@ -218,9 +220,9 @@ export const leczenieAlkoholizmuDefaults: IntentPageContent = {
         href: WSZYWKA_ARTICLE_HREF,
       },
       {
-        title: "Dla rodziny",
-        body: "Co możesz zrobić, gdy pije ktoś bliski — także wtedy, gdy nie chce się leczyć.",
-        href: "/dla-rodziny",
+        title: "Cennik",
+        body: "Co obejmuje cena pobytu, ile kosztują konsultacje i terapia po pobycie.",
+        href: "/cennik",
       },
       {
         title: "Odwyk na NFZ",

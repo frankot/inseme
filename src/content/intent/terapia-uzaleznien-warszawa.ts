@@ -352,14 +352,16 @@ export const terapiaUzaleznienWarszawaDefaults: IntentPageContent = {
         href: "/cennik/terapia-weekendowa",
       },
       {
-        title: "Detoks i kwalifikacja",
-        body: "Kiedy przed terapią potrzebny jest detoks i gdzie go zrobić — prywatnie i na NFZ.",
+        // The anchor carries the detox page's query, „detoks alkoholowy warszawa”.
+        title: "Detoks alkoholowy w Warszawie",
+        body: "Kiedy przed terapią potrzebny jest detoks i gdzie go zrobić w Warszawie: prywatnie i na NFZ.",
         href: "/detoks-i-kwalifikacja",
       },
       {
-        title: "Odwyk na NFZ",
-        body: "Jak dostać się na bezpłatne leczenie uzależnienia, kiedy potrzebne jest skierowanie i ile się czeka.",
-        href: NFZ_ARTICLE_HREF,
+        // Article W1, published in December 2026; „Odwyk na NFZ” stays linked from „Koszt i terminy”.
+        title: "Pomoc w uzależnieniu w Warszawie",
+        body: "Gdzie w Warszawie szukać bezpłatnej pomocy: poradnie NFZ w każdej dzielnicy, detoks, mityngi AA i Al-Anon, telefony zaufania.",
+        href: "/porady/pomoc-w-uzaleznieniu-warszawa",
       },
     ],
   },

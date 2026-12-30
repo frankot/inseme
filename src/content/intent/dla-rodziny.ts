@@ -95,6 +95,8 @@ export const dlaRodzinyDefaults: IntentPageContent = {
       },
     ],
     note: "Jeśli rozmowa się nie uda, nie znaczy to, że wszystko stracone. Decyzja o leczeniu często dojrzewa po kilku takich rozmowach.",
+    // Dec 30, 2026: the page had no link to the consultation for relatives.
+    link: { label: "Konsultacja dla bliskich", href: "/cennik/konsultacja-dla-bliskich" },
   },
 
   statement: {
