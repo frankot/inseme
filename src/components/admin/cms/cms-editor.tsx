@@ -78,6 +78,7 @@ export function CmsEditor({
   initialVersion,
   initialErrors,
   hasDraft: initialHasDraft,
+  neverPublished: initialNeverPublished,
   publishedLabel,
   refOptions,
 }: {
@@ -87,6 +88,8 @@ export function CmsEditor({
   initialVersion: number;
   initialErrors: Record<string, string[]>;
   hasDraft: boolean;
+  /** No published version yet: publishing the untouched default content is allowed. */
+  neverPublished: boolean;
   publishedLabel: string;
   refOptions: RefOptions;
 }) {
@@ -98,6 +101,9 @@ export function CmsEditor({
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [errors, setErrors] = useState(initialErrors);
   const [hasDraft, setHasDraft] = useState(initialHasDraft);
+  const [neverPublished, setNeverPublished] = useState(initialNeverPublished);
+  // A page never published can go live as it is: `publish` saves the form first.
+  const canPublish = hasDraft || neverPublished;
   const [confirm, setConfirm] = useState<"publish" | "discard" | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -202,6 +208,7 @@ export function CmsEditor({
       version.current = result.data.version;
       setPublished(structuredClone(form.getValues()));
       setHasDraft(false);
+      setNeverPublished(false);
       toast.success("Opublikowano — strona odświeży się w ciągu kilku sekund.");
       router.refresh();
     } finally {
@@ -293,8 +300,14 @@ export function CmsEditor({
                 </Button>
                 <Button
                   size="sm"
-                  disabled={!hasDraft || hasErrors || busy || status.kind === "conflict"}
-                  title={hasErrors ? "Popraw błędy oznaczone w konspekcie." : undefined}
+                  disabled={!canPublish || hasErrors || busy || status.kind === "conflict"}
+                  title={
+                    hasErrors
+                      ? "Popraw błędy oznaczone w konspekcie."
+                      : !hasDraft && neverPublished
+                        ? "Opublikuj treść domyślną jako pierwszą wersję strony w CMS."
+                        : undefined
+                  }
                   onClick={() => setConfirm("publish")}
                 >
                   Opublikuj
@@ -357,11 +370,17 @@ export function CmsEditor({
             <AlertDialogContent>
               <AlertDialogHeader>
                 <AlertDialogTitle>
-                  {confirm === "publish" ? "Opublikować zmiany?" : "Odrzucić szkic?"}
+                  {confirm === "publish"
+                    ? !hasDraft && neverPublished
+                      ? "Opublikować treść domyślną?"
+                      : "Opublikować zmiany?"
+                    : "Odrzucić szkic?"}
                 </AlertDialogTitle>
                 <AlertDialogDescription>
                   {confirm === "publish"
-                    ? "Szkic zastąpi treść widoczną na stronie."
+                    ? !hasDraft && neverPublished
+                      ? "Strona wygląda tak samo jak teraz, a jej treść zostaje zapisana w CMS jako pierwsza opublikowana wersja."
+                      : "Szkic zastąpi treść widoczną na stronie."
                     : "Zmiany w szkicu zostaną usunięte, a formularz wróci do wersji opublikowanej."}
                 </AlertDialogDescription>
               </AlertDialogHeader>

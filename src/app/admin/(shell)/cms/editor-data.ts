@@ -35,6 +35,12 @@ export async function loadEditorState(def: PageDef) {
     current,
     version: row?.draftVersion ?? 0,
     hasDraft: Boolean(row?.draft),
+    /**
+     * No published version yet: the site shows the seed from code. Publishing
+     * is allowed with no edits, to save that seed as the first version — the
+     * editor's publish saves the form as a draft first (Dec 30, 2026).
+     */
+    neverPublished: !row?.published,
     errors: docErrors(def, current),
     publishedLabel: publishedLabelFor(row?.publishedAt ?? null, publisher?.name ?? publisher?.email),
   };

@@ -29,6 +29,7 @@ export default async function CmsEditorPage({ params }: { params: Promise<{ page
       initialVersion={state.version}
       initialErrors={state.errors}
       hasDraft={state.hasDraft}
+      neverPublished={state.neverPublished}
       publishedLabel={state.publishedLabel}
       refOptions={refOptions}
     />
